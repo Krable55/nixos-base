@@ -163,6 +163,7 @@ in {
 
           echo "Starting Kometa container with secrets..."
           ${pkgs.docker}/bin/docker run --rm --name kometa \
+            --pull always \
             --network host \
             -v ${cfg.dataDir}/config:/config \
             -e PUID="$USER_ID" \

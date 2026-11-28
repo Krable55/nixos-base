@@ -103,20 +103,11 @@ libraries:
         template_variables:
           style: color
       
-      # Award Collections
-      - default: award
-        template_variables:
-          style: winner
-      - default: award
-        template_variables:
-          style: nominee
-          name_format: <<key_name>> Nominees
-      
       # Streaming Service Collections
       - default: streaming
       
       # Trending & New
-      - default: trending
+      - default: tmdb
       - default: actor
         template_variables:
           style: person
@@ -201,25 +192,11 @@ libraries:
         template_variables:
           style: color
       
-      # Award Collections
-      - default: award
-        template_variables:
-          style: winner
-      - default: award
-        template_variables:
-          style: nominee
-          name_format: <<key_name>> Nominees
-      
       # Streaming Service Collections  
       - default: streaming
       
       # Trending & New
-      - default: trending
-      
-      # Seasonal & Holiday Collections
-      - default: seasonal
-        template_variables:
-          style: color
+      - default: tmdb
       
       # Studio Collections  
       - default: studio
