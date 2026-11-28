@@ -156,13 +156,15 @@ in {
           KOMETA_TMDBAPIKEY=$(cat ${config.age.secrets.kometa-tmdb-apikey.path})
           KOMETA_TAUTULLIAPIKEY=$(cat ${config.age.secrets.kometa-tautulli-apikey.path})
 
-          # Always ensure config file exists and is a real file (not symlink)
-          echo "Copying config file..."
-          ${pkgs.coreutils}/bin/cp ${cfg.configFile} ${cfg.dataDir}/config/config.yml
-          ${pkgs.coreutils}/bin/cp ${./tautulli.yml} ${cfg.dataDir}/config/tautulli.yml
-          ${pkgs.coreutils}/bin/chown ${cfg.user}:${cfg.group} ${cfg.dataDir}/config/config.yml
-          ${pkgs.coreutils}/bin/chown ${cfg.user}:${cfg.group} ${cfg.dataDir}/config/tautulli.yml
-          echo "Config file copied and permissions set"
+          # Install writable copies of the read-only Nix store files.
+          echo "Copying config files..."
+          ${pkgs.coreutils}/bin/install -T -m 0644 -- \
+            ${cfg.configFile} \
+            ${lib.escapeShellArg "${cfg.dataDir}/config/config.yml"}
+          ${pkgs.coreutils}/bin/install -T -m 0644 -- \
+            ${./tautulli.yml} \
+            ${lib.escapeShellArg "${cfg.dataDir}/config/tautulli.yml"}
+          echo "Config files copied and permissions set"
 
           echo "Starting Kometa with USER_ID=$USER_ID GROUP_ID=$GROUP_ID"
           echo "Config file exists: $(test -f ${cfg.dataDir}/config/config.yml && echo 'YES' || echo 'NO')"
