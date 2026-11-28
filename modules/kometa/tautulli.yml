@@ -1,0 +1,16 @@
+collections:
+  Popular This Month:
+    tautulli_popular:
+      list_days: 30
+      list_minimum: 1
+      list_size: 20
+    collection_order: custom
+    sync_mode: sync
+
+  Most Watched This Month:
+    tautulli_top:
+      list_days: 30
+      list_minimum: 1
+      list_size: 20
+    collection_order: custom
+    sync_mode: sync

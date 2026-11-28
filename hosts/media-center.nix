@@ -45,6 +45,13 @@
       group = "media";
       mode = "400";
     };
+
+    kometa-tautulli-apikey = {
+      file = ../secrets/media-center/kometa/tautulli-apikey.age;
+      owner = "kometa";
+      group = "media";
+      mode = "400";
+    };
   };
 
   # Tailscale service configuration

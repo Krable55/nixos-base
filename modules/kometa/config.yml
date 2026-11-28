@@ -59,6 +59,10 @@ tmdb:
   cache_expiry: 60
   region: US
 
+tautulli:
+  url: http://127.0.0.1:8181
+  apikey: <<tautulliapikey>>
+
 # Libraries Configuration
 libraries:
   Movies:
@@ -82,6 +86,8 @@ libraries:
     
     # Collection Files - Comprehensive movie collections
     collection_files:
+      - file: config/tautulli.yml
+
       # Core Collections
       - default: basic
       - default: imdb
@@ -127,15 +133,6 @@ libraries:
       
       # Year Collections
       - default: year
-        template_variables:
-          style: color
-          years:
-            - 2025
-            - 2024
-            - 2023
-            - 2022
-            - 2021
-            - 2020
 
     # Operations - Update ratings and metadata
     operations:
@@ -168,6 +165,8 @@ libraries:
     
     # Collection Files - Comprehensive TV collections
     collection_files:
+      - file: config/tautulli.yml
+
       # Core Collections
       - default: basic
       - default: imdb
@@ -205,15 +204,6 @@ libraries:
       
       # Year Collections
       - default: year
-        template_variables:
-          style: color
-          years:
-            - 2025
-            - 2024
-            - 2023
-            - 2022
-            - 2021
-            - 2020
 
     # Operations - Update ratings and metadata
     operations:

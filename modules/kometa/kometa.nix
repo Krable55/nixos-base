@@ -66,6 +66,12 @@ in {
         default = ../../secrets/media-center/kometa/tmdb-apikey.age;
         description = "Path to agenix encrypted TMDb API key file";
       };
+
+      tautulliApiKeyFile = lib.mkOption {
+        type = lib.types.path;
+        default = ../../secrets/media-center/kometa/tautulli-apikey.age;
+        description = "Path to agenix encrypted Tautulli API key file";
+      };
     };
   };
 
@@ -107,6 +113,13 @@ in {
         group = cfg.group;
         mode = "400";
       };
+
+      kometa-tautulli-apikey = {
+        file = lib.mkDefault cfg.secrets.tautulliApiKeyFile;
+        owner = cfg.user;
+        group = cfg.group;
+        mode = "400";
+      };
     };
 
     # Create data directory structure
@@ -141,11 +154,14 @@ in {
           KOMETA_PLEXTOKEN=$(cat ${config.age.secrets.kometa-plex-token.path})
           KOMETA_MDBLISTAPIKEY=$(cat ${config.age.secrets.kometa-mdblist-apikey.path})
           KOMETA_TMDBAPIKEY=$(cat ${config.age.secrets.kometa-tmdb-apikey.path})
+          KOMETA_TAUTULLIAPIKEY=$(cat ${config.age.secrets.kometa-tautulli-apikey.path})
 
           # Always ensure config file exists and is a real file (not symlink)
           echo "Copying config file..."
           ${pkgs.coreutils}/bin/cp ${cfg.configFile} ${cfg.dataDir}/config/config.yml
+          ${pkgs.coreutils}/bin/cp ${./tautulli.yml} ${cfg.dataDir}/config/tautulli.yml
           ${pkgs.coreutils}/bin/chown ${cfg.user}:${cfg.group} ${cfg.dataDir}/config/config.yml
+          ${pkgs.coreutils}/bin/chown ${cfg.user}:${cfg.group} ${cfg.dataDir}/config/tautulli.yml
           echo "Config file copied and permissions set"
 
           echo "Starting Kometa with USER_ID=$USER_ID GROUP_ID=$GROUP_ID"
@@ -175,6 +191,7 @@ in {
             -e KOMETA_PLEXTOKEN="$KOMETA_PLEXTOKEN" \
             -e KOMETA_MDBLISTAPIKEY="$KOMETA_MDBLISTAPIKEY" \
             -e KOMETA_TMDBAPIKEY="$KOMETA_TMDBAPIKEY" \
+            -e KOMETA_TAUTULLIAPIKEY="$KOMETA_TAUTULLIAPIKEY" \
             -e KOMETA_PLEXURL="${cfg.plexUrl}" \
             lscr.io/linuxserver/kometa:latest
         '';

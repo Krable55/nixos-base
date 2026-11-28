@@ -47,6 +47,7 @@ in
   "plex-token"
   "mdblist-apikey"
   "tmdb-apikey"
+  "tautulli-apikey"
 ]) //
 (mkServiceSecrets "trader" trader "supabase" [
   "admin-password"
