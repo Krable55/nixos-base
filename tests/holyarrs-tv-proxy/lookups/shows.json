@@ -1,0 +1,9 @@
+{
+ "shows": [
+  {"name": "Example Harbor", "year": 2022, "overview": "A generic harbor series.", "ids": {"tmdb": "401"},
+   "poster": "https://image.tmdb.org/t/p/w500/harbor401.jpg", "genres": ["Drama"], "ask": {"state": "turned_down"}},
+  {"name": "Harbor Nights", "year": 2019, "overview": "Generic.", "ids": {"tmdb": "402"},
+   "poster": "https://image.tmdb.org/t/p/w342/harbor402.jpg", "genres": ["Comedy"]},
+  {"name": "No Tmdb Harbor", "year": 2019, "ids": {"tvdb": "9"}}
+ ]
+}

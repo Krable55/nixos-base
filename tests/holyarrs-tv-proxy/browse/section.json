@@ -1,0 +1,39 @@
+{
+ "type": "movies",
+ "section": "genres",
+ "tiles": [
+  {
+   "kind": "movie",
+   "genre": 0,
+   "genre_name": "",
+   "name": "Sitcoms",
+   "backdrop": "https://image.tmdb.org/t/p/w1280/cat-sitcoms.jpg",
+   "from": "Example Title",
+   "category": "sitcoms",
+   "section": "genres",
+   "count": 12
+  },
+  {
+   "kind": "movie",
+   "genre": 0,
+   "genre_name": "",
+   "name": "Soaps",
+   "backdrop": "https://image.tmdb.org/t/p/w1280/cat-soaps.jpg",
+   "from": "Example Title",
+   "category": "soaps",
+   "section": "genres",
+   "count": 12
+  },
+  {
+   "kind": "movie",
+   "genre": 0,
+   "genre_name": "",
+   "name": "Kids",
+   "backdrop": "https://image.tmdb.org/t/p/w1280/cat-kids.jpg",
+   "from": "Example Title",
+   "category": "kids",
+   "section": "genres",
+   "count": 12
+  }
+ ]
+}

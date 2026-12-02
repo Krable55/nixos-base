@@ -157,7 +157,7 @@
       defaults = { imports = [ ./modules/common.nix ]; };
 
       pi4 = {
-        imports = [ ./hosts/pi4.nix ./modules/pi4-secrets.nix ./modules/pi4-paperclip.nix ];
+        imports = [ ./hosts/pi4.nix ./modules/pi4-secrets.nix ./modules/agenix.nix ./modules/pi4-paperclip.nix ./modules/pi4-holyarrs-tv-proxy.nix ];
         deployment = {
           targetHost = "pi4.local";
           targetUser = "kyle";

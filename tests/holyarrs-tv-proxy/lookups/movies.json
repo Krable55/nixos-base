@@ -1,0 +1,14 @@
+{
+ "movies": [
+  {"name": "Example Harbor", "year": 2021, "overview": "A generic harbor story.", "ids": {"tmdb": "301", "imdb": "tt0000301"},
+   "poster": "https://image.tmdb.org/t/p/w500/harbor301.jpg", "backdrop": "https://image.tmdb.org/t/p/original/backdrop301.jpg",
+   "genres": ["Drama", "Mystery", "Comedy", "Action"], "title_id": 5},
+  {"name": "Example Harbor Returns", "year": 2024, "overview": "Generic sequel.", "ids": {"tmdb": 302},
+   "poster": "/api/v1/artwork/tmdb/w154/harbor302.jpg", "genres": ["Drama"], "ask": {"state": "asked"}},
+  {"name": "Hidden Harbor", "year": 2020, "ids": {"tmdb": "303"}, "hidden": true},
+  {"name": "No Id Harbor", "year": 2020, "ids": {"imdb": "tt0000304"}},
+  {"name": "Example Harbor", "year": 2021, "ids": {"tmdb": "301"}},
+  {"name": "Quiet Harbor", "year": 1999, "overview": "Generic.", "ids": {"tmdb": "306"},
+   "poster": "/api/v1/artwork/0123456789abcdef0123456789abcdef.jpg", "owned_on": ["plex"], "genres": []}
+ ]
+}

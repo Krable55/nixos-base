@@ -11,6 +11,8 @@ let
   trader = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMzlakBngVBQTzqOkj+N+81Il3xpbtPnBqC9Iu+Ckozd";
   auth = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILHQeLFj0zocOuCwz9tAd0NrumFcSH8btPrlTCAVRg+I";
   lore = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIC1xjp0deXugTcgPgnSvGejShvh9uLGtz5TD8PKmNI/a";
+  # Not in allSystems: pi4 receives only the secrets declared for it below.
+  pi4 = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJrBCu6ZBe+t+JiZiKusb/DAmH3waSn+KoexDTTN9h3G root@pi4";
 
   # Define which keys can edit/decrypt which secrets
   allSystems = [ media-center builder networking powerball trader auth lore ];
@@ -32,6 +34,7 @@ let
   
 in 
 # Combine all secret definitions
+(mkServiceSecrets "pi4" pi4 "holyarrs-tv" [ "api-key" ]) //
 (mkGlobalSecrets "tailscale" [ "authkey" ]) //
 (mkGlobalSecrets "test" [ "secret" ]) //
 (mkServiceSecrets "networking" networking "faasd" [ "basic-auth-password" ]) //

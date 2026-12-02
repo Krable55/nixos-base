@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-01-15T12:00:00Z",
+  "source": "live",
+  "featured": {
+    "id": "movie:1001",
+    "title": "The Last Lighthouse",
+    "summary": "A solitary keeper finds a signal coming from a coast that was abandoned decades ago.",
+    "kind": "movie",
+    "year": 2024,
+    "poster": "/img/poster/movie-1001.jpg",
+    "backdrop": "/img/backdrop/movie-1001.jpg"
+  },
+  "rows": [
+    {
+      "id": "trending",
+      "heading": "Trending",
+      "items": [
+        {
+          "id": "movie:1001",
+          "title": "The Last Lighthouse",
+          "summary": "A solitary keeper finds a signal coming from a coast that was abandoned decades ago.",
+          "kind": "movie",
+          "year": 2024,
+          "poster": "/img/poster/movie-1001.jpg",
+          "backdrop": "/img/backdrop/movie-1001.jpg"
+        },
+        {
+          "id": "show:2001",
+          "title": "Night Freight",
+          "summary": "A dispatcher notices a train that is on no timetable.",
+          "kind": "show",
+          "year": 2023,
+          "poster": "/img/poster/show-2001.jpg",
+          "backdrop": "/img/backdrop/show-2001.jpg"
+        },
+        {
+          "id": "movie:1002",
+          "title": "Low Tide Club",
+          "summary": "Four swimmers meet at dawn and plan an unlikely rescue.",
+          "kind": "movie"
+        }
+      ]
+    },
+    {
+      "id": "popular",
+      "heading": "Popular",
+      "items": [
+        {
+          "id": "show:2001",
+          "title": "Night Freight",
+          "summary": "A dispatcher notices a train that is on no timetable.",
+          "kind": "show",
+          "year": 2023,
+          "poster": "/img/poster/show-2001.jpg",
+          "backdrop": "/img/backdrop/show-2001.jpg"
+        },
+        {
+          "id": "show:2002",
+          "title": "Paper Satellites",
+          "summary": "",
+          "kind": "show",
+          "year": 2025,
+          "poster": "/img/poster/show-2002.jpg",
+          "backdrop": "/img/backdrop/show-2002.jpg"
+        }
+      ]
+    },
+    {
+      "id": "recently_added",
+      "heading": "Recently added",
+      "items": [
+        {
+          "id": "show:2002",
+          "title": "Paper Satellites",
+          "summary": "",
+          "kind": "show",
+          "year": 2025,
+          "poster": "/img/poster/show-2002.jpg",
+          "backdrop": "/img/backdrop/show-2002.jpg"
+        }
+      ]
+    }
+  ]
+}

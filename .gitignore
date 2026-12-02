@@ -1,3 +1,4 @@
 **/secrets/age.key
 **/secrets/*.dec*
 .direnv/
+**/__pycache__/

@@ -1,0 +1,79 @@
+{
+ "id": "example-set",
+ "type": "movies",
+ "name": "Example Collection",
+ "section": "collections",
+ "items": [
+  {
+   "tmdb_id": "501",
+   "kind": "movie",
+   "name": "Example Title 501",
+   "year": 2020,
+   "poster": "https://image.tmdb.org/t/p/w342/poster501.jpg",
+   "backdrop": "https://image.tmdb.org/t/p/w1280/backdrop501.jpg",
+   "overview": "Generic summary 501.",
+   "genres": [
+    "Drama",
+    "Comedy"
+   ],
+   "in_library": true,
+   "ask": null,
+   "card_art": "https://image.tmdb.org/t/p/w780/card501.jpg",
+   "card_logo": "https://image.tmdb.org/t/p/w500/logo501.png",
+   "art_has_title": true,
+   "trailer_key": "SENTINELTRAILER501",
+   "title_id": 7
+  },
+  {
+   "tmdb_id": "502",
+   "kind": "movie",
+   "name": "Example Title 502",
+   "year": 2020,
+   "poster": "https://image.tmdb.org/t/p/w342/poster502.jpg",
+   "backdrop": "https://image.tmdb.org/t/p/w1280/backdrop502.jpg",
+   "overview": "Generic summary 502.",
+   "genres": [
+    "Drama",
+    "Comedy"
+   ],
+   "in_library": false,
+   "ask": null,
+   "fresh": {
+    "kind": "new_release",
+    "text": "New Release"
+   }
+  },
+  {
+   "tmdb_id": "503",
+   "kind": "show",
+   "name": "Example Title 503",
+   "year": 2020,
+   "poster": "https://image.tmdb.org/t/p/w342/poster503.jpg",
+   "backdrop": "https://image.tmdb.org/t/p/w1280/backdrop503.jpg",
+   "overview": "Generic summary 503.",
+   "genres": [
+    "Drama",
+    "Comedy"
+   ],
+   "in_library": false,
+   "ask": {
+    "state": "asked"
+   }
+  },
+  {
+   "tmdb_id": "504",
+   "kind": "movie",
+   "name": "Example Title 504",
+   "year": 2020,
+   "poster": "https://image.tmdb.org/t/p/w342/poster504.jpg",
+   "backdrop": "https://image.tmdb.org/t/p/w1280/backdrop504.jpg",
+   "overview": "Generic summary 504.",
+   "genres": [
+    "Drama",
+    "Comedy"
+   ],
+   "in_library": false,
+   "ask": null
+  }
+ ]
+}

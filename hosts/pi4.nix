@@ -5,7 +5,12 @@
     ../hardware/pi4.nix
     ../modules/pi4-remote-access.nix
     ../modules/pi4-zeroclaw-account.nix
+    ../modules/pi4-couch-tv.nix
+    ../modules/pi4-syslog-receiver.nix
   ];
+
+  # NAS A1: receive tower (192.168.50.154) syslog over UDP 514.
+  services.syslogReceiver = { enable = true; allowedSource = "192.168.50.154"; name = "tower"; };
 
   networking.hostName = "pi4";
   nixpkgs.config.allowUnfreePredicate = pkg: lib.getName pkg == "claude-code";
