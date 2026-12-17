@@ -1,0 +1,34 @@
+[package]
+name = "article-epub"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+# Exposes loopback/stub-DNS constructors for integration tests. Never enable in production
+# builds; the self dev-dependency below turns it on for `cargo test` only.
+test-support = []
+
+[dependencies]
+ammonia = "4.2.5"
+axum = "0.8.9"
+dom_query = "0.30.0"
+dom_smoothie = "0.20.0"
+encoding_rs = "0.8.44"
+epub-builder = "0.8.3"
+futures-util = "0.3.34"
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "gzip"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+thiserror = "2.0.21"
+tokio = { version = "1.54.1", features = ["full"] }
+url = "2.5.9"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+article-epub = { path = ".", features = ["test-support"] }
+http-body-util = "0.1.5"
+roxmltree = "0.21.2"
+tower = "0.5.3"
+zip = "9.9.0"

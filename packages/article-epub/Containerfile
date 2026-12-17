@@ -1,0 +1,17 @@
+# syntax=docker/dockerfile:1
+FROM docker.io/library/rust:1-bookworm AS build
+WORKDIR /src
+COPY Cargo.toml Cargo.lock ./
+COPY src ./src
+RUN cargo build --release --locked
+
+# distroless/cc: glibc + CA certificates, no shell, no package manager, non-root user.
+FROM gcr.io/distroless/cc-debian12:nonroot
+COPY --from=build /src/target/release/article-epub /article-epub
+# The worker must sit next to the main binary (located via current_exe()).
+COPY --from=build /src/target/release/article-epub-extract /article-epub-extract
+USER 65532:65532
+ENV ARTICLE_EPUB_BIND=0.0.0.0:8080
+EXPOSE 8080
+# No HEALTHCHECK binary (no shell/curl); probe GET /healthz from the orchestrator.
+ENTRYPOINT ["/article-epub"]
