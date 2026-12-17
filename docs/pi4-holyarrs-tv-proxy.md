@@ -685,6 +685,46 @@ Turn writes off (reads keep working) by adding this to the pi4 node in `flake.ni
   `IPAddressDeny`.
 - If the Pi's LAN address changes, update `hosts` in `modules/pi4-holyarrs-tv-proxy.nix`.
 
+## Artwork memory under load: measured on the Pi
+
+The Go proxy caps each artwork body at `ImageCap` 5 MiB and the total in-flight artwork
+bytes at `DefaultImageBudget` 32 MiB (`internal/upstream/upstream.go`). The unit's
+`MemoryMax` is 128 MiB. The design invariant, asserted in `internal/upstream/budget_test.go`,
+is `2*DefaultImageBudget + 32 MiB <= 128 MiB`, which leaves room for the GC's 2x heap goal.
+
+Measured against the live service on 192.168.50.238, fetching distinct uncached
+`/img/t/original/...` artwork:
+
+| Run | Concurrency | Sources | Served | Shed (503) | Peak RSS |
+| --- | --- | --- | --- | --- | --- |
+| Baseline (9 days of real traffic) | normal | TVs | — | — | 18.5 MiB |
+| Burst 1 | 32 attempted | 1 | 16 | 0 | 22.0 MiB |
+| Burst 2 | 32 actual | 2 | 17 | 15 | 43.9 MiB |
+| Burst 3 (repeat of 2) | 32 actual | 2 | 15 | 17 | 46.1 MiB |
+
+Findings:
+
+- **One client cannot reach 32 concurrent artwork fetches.** In burst 1 exactly 16 of 32
+  connections were refused at the TCP level, because `perSourceConns` is 16
+  (`internal/server/limit.go`). Reaching true 32-concurrency needed two source addresses,
+  so the LAN burst was paired with a loopback burst on the Pi itself.
+- **Peak RSS stays far under the cap.** 46.1 MiB against `MemoryMax` 128 MiB, about 36%,
+  with roughly 2.8x headroom. `NRestarts` stayed 0 and the journal shows no OOM, kill,
+  panic or fatal entry; `ActiveEnterTimestamp` never moved, so the service did not restart.
+- **Excess load is shed, not queued.** 15 to 17 requests per burst answered 503 rather than
+  holding bodies past the budget. Normal traffic was unaffected during the test:
+  `/tv/v1/home` answered 200 in 63 ms mid-run.
+- **Memory does not ratchet.** RSS is retained after a burst rather than returned promptly
+  (flat at 43.4 MiB for 2 minutes with no traffic, which is ordinary Go heap retention under
+  cgroup accounting). The question that matters is whether repeated bursts climb toward the
+  cap: a second identical 32-concurrent burst moved the peak only 43.9 -> 46.1 MiB, +2.2 MiB,
+  not the ~+43 MiB a non-reusing heap would show. The heap is reused.
+
+Reproduce by fetching 16 distinct uncached `original` artwork paths concurrently from a LAN
+host while fetching 16 more from `127.0.0.1:5410` on the Pi, sampling
+`systemctl show holyarrs-tv-proxy -p MemoryCurrent`. Use artwork not already cached, or the
+cache serves it and the upstream fetch path is never exercised.
+
 ## Go implementation
 
 `packages/holyarrs-tv-proxy-go.nix` builds the static, pure-Go proxy (`CGO_ENABLED=0`, fixed
