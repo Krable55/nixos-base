@@ -1,5 +1,0 @@
---- FAIL: TestHLSParallelTracksBothKept (0.00s)
-    hls_test.go:312: lost a track: v=24 a=0
-FAIL
-FAIL	holyarrs-tv-proxy-go/internal/media/relay	0.011s
-FAIL

@@ -1,5 +1,0 @@
---- FAIL: TestCloseDoesNotDrainAndHangsUpAtOnce (0.00s)
-    cancel_test.go:350: read after close succeeded
-FAIL
-FAIL	holyarrs-tv-proxy-go/internal/media/transport	11.573s
-FAIL

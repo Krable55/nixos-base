@@ -1,4 +1,0 @@
-=== RUN   TestLongTokenMatchesPythonGoldens
---- PASS: TestLongTokenMatchesPythonGoldens (0.26s)
-PASS
-ok  	holyarrs-tv-proxy-go/internal/text	0.273s

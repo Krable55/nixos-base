@@ -1,9 +1,0 @@
-T3c mutation matrix (scratch copies; real tree untouched)
-mutations: 109  compiled+killed: 103  equivalent (documented): 6  survived (unexplained): 0  compile/match failures: 0
-
-M39 EQUIVALENT search.go                7 top matches  [equivalent: the final slice still cuts to the cap; with M40 and M41 the cap is enforced twice]
-M40 EQUIVALENT search.go                the loop does not stop at the cap  [equivalent: the final slice cuts to the cap anyway]
-M41 EQUIVALENT search.go                the final cut is gone  [equivalent: the loop already stops at the cap, and at most two exact hits come first]
-M70 EQUIVALENT search.go                trim search may keep all 20 items  [equivalent: when the full answer does not fit, 20 trimmed items is the full answer plus the word partial, which does not fit either]
-M85 EQUIVALENT people.go                a non-string id is kept  [equivalent: an id that is not a string reads as '' here, which the id pattern refuses]
-M106 EQUIVALENT people.go                a later copy replaces the person  [equivalent: the parser already lists each id once]

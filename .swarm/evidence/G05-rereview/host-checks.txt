@@ -1,7 +1,0 @@
-ok  	holyarrs-tv-proxy-go/internal/catalog	2.702s
-ok  	holyarrs-tv-proxy-go/internal/cache	0.323s
-ok  	holyarrs-tv-proxy-go/internal/upstream	1.172s
-ok  	holyarrs-tv-proxy-go/internal/server	14.653s
-build-linux-arm64-ok
-vet-all-ok
-gofmt-all-done

@@ -1,6 +1,0 @@
-fuzz: elapsed: 45s, execs: 620620 (0/sec), new interesting: 41 (total: 55)
-PASS
-ok  	holyarrs-tv-proxy-go/internal/media/relay	45.118s
-fuzz: elapsed: 46s, execs: 262142 (0/sec), new interesting: 139 (total: 144)
-PASS
-ok  	holyarrs-tv-proxy-go/internal/media/relay	46.029s

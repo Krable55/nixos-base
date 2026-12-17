@@ -1,9 +1,0 @@
-$ go test ./internal/views -run TestBrowseFit -count=1   (size gate deleted)
-# holyarrs-tv-proxy-go/internal/views [holyarrs-tv-proxy-go/internal/views.test]
-./browse_fit_test.go:40:21: undefined: fitBrowse
-./browse_fit_test.go:46:21: undefined: fitBrowse
-./browse_fit_test.go:54:31: undefined: trimBrowse
-./browse_fit_test.go:73:20: undefined: fitBrowse
-./browse_fit_test.go:81:19: undefined: fitBrowse
-FAIL	holyarrs-tv-proxy-go/internal/views [build failed]
-FAIL

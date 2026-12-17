@@ -1,7 +1,0 @@
-$ nix eval --impure --json --expr let n = (builtins.getFlake "git+file:///Users/kyle/Desktop/nixos-base").colmenaHive.nodes.pi4; c = n.config; go = (n.extendModules { modules = [ { services.holyarrs-tv-proxy.implementation = "go"; } ]; }).config;
-  g = n.pkgs.callPackage ((builtins.getFlake "git+file:///Users/kyle/Desktop/nixos-base").outPath + "/packages/holyarrs-tv-proxy-go.nix") { };
-in { goPkg = g.drvPath; goPkgOut = g.outPath; goModules = g.goModules.drvPath; system = g.system;
-     go = g.go.version; vendorHash = g.vendorHash; pyToplevel = c.system.build.toplevel.drvPath;
-     goToplevel = go.system.build.toplevel.drvPath; goExec = go.systemd.services.holyarrs-tv-proxy.serviceConfig.ExecStart; }
-.swarm/evidence/T7/gates.sh: line 4: nix: command not found
-rc=127

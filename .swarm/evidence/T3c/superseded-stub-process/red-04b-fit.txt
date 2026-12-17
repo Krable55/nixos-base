@@ -1,7 +1,0 @@
---- FAIL: TestSearchTrimsItemsPerRowToTheLimitAndKeepsEveryRow (0.00s)
-    search_test.go:565: limit 19286: <nil>, 19287 bytes
---- FAIL: TestSearchNeverSendsMoreThanTheCapEvenWithEscapedText (0.00s)
-    search_test.go:651: 93695 bytes (cap 92160), source live, 3 rows
-FAIL
-FAIL	holyarrs-tv-proxy-go/internal/views	0.013s
-FAIL

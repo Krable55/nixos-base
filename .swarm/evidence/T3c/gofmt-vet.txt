@@ -1,4 +1,0 @@
-$ gofmt -l internal/views
-(exit 0)
-$ go vet ./internal/views
-(exit 0)

@@ -1,6 +1,0 @@
---- FAIL: TestPeopleParserDropsPrivatePeopleAndOnlyDropsPrivateDepartments (0.00s)
-    people_test.go:120: "a.b/c": &{Entries:[{ID:person:1 Person:{Name:a.b/c Department:Acting Portrait:} Note:} {ID:person:2 Person:{Name:Fine Name Department:a.b/c Portrait:} Note:}]}, want the private name dropped and the private department omitted
-    people_test.go:129: departments ["Acting" "Visual Effects Superviso" "" ""]
-FAIL
-FAIL	holyarrs-tv-proxy-go/internal/views	0.023s
-FAIL

@@ -1,9 +1,0 @@
---- FAIL: TestListenPort0AllowedHosts (0.00s)
-    run_test.go:42: run ended before listening: 0 ""
---- FAIL: TestListenLogsBoundAddress (0.00s)
-    run_test.go:42: run ended before listening: 0 ""
---- FAIL: TestListenTCP4Only (0.00s)
-    run_test.go:42: run ended before listening: 0 ""
-FAIL
-FAIL	holyarrs-tv-proxy-go/cmd/holyarrs-tv-proxy-go	0.013s
-FAIL

@@ -1,4 +1,0 @@
-=== RUN   TestDownloadsFitSourceFlipParity
---- PASS: TestDownloadsFitSourceFlipParity (0.03s)
-PASS
-ok  	holyarrs-tv-proxy-go/internal/views	0.042s

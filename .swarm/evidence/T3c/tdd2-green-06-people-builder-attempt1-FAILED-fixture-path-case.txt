@@ -1,5 +1,0 @@
---- FAIL: TestPeopleSearchBuildsOneRowOfPortraits (0.00s)
-    people_test.go:241: views: unavailable
-FAIL
-FAIL	holyarrs-tv-proxy-go/internal/views	0.031s
-FAIL

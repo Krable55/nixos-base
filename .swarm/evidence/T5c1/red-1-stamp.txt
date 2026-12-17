@@ -1,6 +1,0 @@
-# holyarrs-tv-proxy-go/internal/media/source [holyarrs-tv-proxy-go/internal/media/source.test]
-internal/media/source/stamp_test.go:27:14: undefined: parseStamp
-internal/media/source/stamp_test.go:39:12: undefined: parseStamp
-internal/media/source/stamp_test.go:59:17: undefined: parseStamp
-FAIL	holyarrs-tv-proxy-go/internal/media/source [build failed]
-FAIL

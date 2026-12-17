@@ -1,4 +1,0 @@
-T3d mutation matrix (scratch copies; real tree untouched)
-mutations: 7  compiled+killed: 6  equivalent (documented): 0  survived (unexplained): 1  compile/match failures: 0
-
-M31 SURVIVED   title_parse.go           an overflowing number is not an error but Infinity

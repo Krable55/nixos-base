@@ -1,9 +1,0 @@
-== gofmt -l
-== go vet
-vet-ok
-== CGO_ENABLED=0 go build ./...
-build-ok
-== go test -race -count=3
-ok  	holyarrs-tv-proxy-go/internal/catalog	77.170s
-== go test -count=1 -v (summary)
-60

@@ -1,6 +1,0 @@
-$ M40 re-run: pending stamped stale (mutated copy), tests: TestNewPopularPendingPartIsNeverStale
---- FAIL: TestNewPopularPendingPartIsNeverStale (0.00s)
-    new_test.go:642: page 0: <nil> &{SchemaVersion:2 GeneratedAt:2026-01-15T11:59:00Z Source:stale Type:all Building:false Titles:map[movie:2:{Title:Title 2 Kind:movie Summary: Year:0 Genres:[] Poster: Backdrop: CardArt: CardLogo: ArtHasTitle:<nil> Mark: Trailer:false}] Hero:[] Rows:[{ID:np_picks RowMeta:{Type:np_picks Layout:wide Heading:P Subtitle: Service:<nil> Attribution:} Items:[{ID:movie:2 Extra:{Fresh:<nil> Badge: Rank:0}}]}] More:true}
-FAIL
-FAIL	holyarrs-tv-proxy-go/internal/views	0.007s
-FAIL

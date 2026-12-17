@@ -1,3 +1,0 @@
-+(eval):1> go test -race '-count=1' -timeout 60m ./internal/views/
-ok  	holyarrs-tv-proxy-go/internal/views	1589.797s
-exit=0

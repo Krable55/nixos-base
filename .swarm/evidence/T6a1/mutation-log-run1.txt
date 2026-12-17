@@ -1,9 +1,0 @@
-mutants 135 {'survived': 8, 'killed': 126, 'nocompile': 1}
-SURVIVED answer.go:21 return cache.Forever -> return 5 * second
-SURVIVED catalog.go:85 s.cache.Wait() -> _ = s
-SURVIVED answer.go:97 if i < len(r.Args) { -> if i <= len(r.Args) {
-SURVIVED homev1.go:20 q.setFault(err) -> _ = err
-SURVIVED limits.go:12 titleCapacity, titleRate, titleSlots    = 24, 6.0, 12 -> titleCapacity, titleRate, titleSlots    = 23, 6.0, 12
-SURVIVED answer.go:32 if ctx == nil { -> if ctx != nil {
-SURVIVED limits.go:12 titleCapacity, titleRate, titleSlots    = 24, 6.0, 12 -> titleCapacity, titleRate, titleSlots    = 24, 5.0, 12
-SURVIVED loader.go:134 q.deliver(out) -> _ = out

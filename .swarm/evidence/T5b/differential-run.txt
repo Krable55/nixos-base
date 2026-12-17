@@ -1,2 +1,0 @@
-ok  	holyarrs-tv-proxy-go/internal/media/transport	28.247s
-    differential_test.go:279: python 3.11.9: 3000 cases, classes map[error::30 ok-with-redirects:281 ok::349 refused:address:227 refused:destination:1427 refused:no address:511 refused:redirects:64 resolve::111], documented deviations map[escape:124 fragment:122 scheme-nohost:34 table:113]

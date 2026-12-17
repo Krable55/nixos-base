@@ -1,4 +1,0 @@
-    differential_test.go:203: check: divergence-framing-crosscheck=63 match-encoding=775 match-framing=1546 match-header=905 match-length=1441 match-ok=6179 match-status=2421 match-type=10670 
-    differential_test.go:270: transport: divergence-normalized-values=76 divergence-transport-stricter=11 match=11746 transport-refuses-python-check-refuses=2078 
-    differential_test.go:529: copy: copy-canceled=102 copy-complete=919 copy-revoked=128 copy-spent=554 copy-truncated=54 copy-upstream-failure=158 divergence-charged-partial-failed-read=314 divergence-chunked-read-zero=23 refused-0=128 refused-404=349 refused-429=847 refused-502=738 
-ok  	holyarrs-tv-proxy-go/internal/media/stream	0.443s

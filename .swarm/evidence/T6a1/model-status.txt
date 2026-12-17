@@ -1,5 +1,0 @@
-model: claude-opus-5-5 (Opus 5.5) per session system context 'exact model ID is claude-opus-5-5'
-effort: transcript local-command '/effort medium' -> stdout 'Set effort level to medium (saved as your default for new sessions)', submitted before this task
-not observable in-session: launch argv
-Fri Dec  4 20:07:54 UTC 2026
-go version go1.26.1 darwin/arm64

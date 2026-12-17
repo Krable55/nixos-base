@@ -1,6 +1,0 @@
-$ go test ./internal/views -run TestBrowse -count=1 -v   (size gate rewritten from the test)
---- PASS: TestBrowseFitIsExactAndMaximal (0.01s)
---- PASS: TestBrowseFitThroughTheBuilderStaysWithinTheCap (0.03s)
-PASS
-ok  	holyarrs-tv-proxy-go/internal/views	0.052s
-ok  	holyarrs-tv-proxy-go/internal/views	3.496s

@@ -1,2 +1,0 @@
-ok  	holyarrs-tv-proxy-go/internal/server	20.768s
-ok  	holyarrs-tv-proxy-go/internal/media/relay	3.057s

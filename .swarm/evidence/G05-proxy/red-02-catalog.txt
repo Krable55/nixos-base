@@ -1,7 +1,0 @@
-+(eval):1> go test ./internal/catalog/ -run 'TestDownloadsGo|TestPartitionTablePinned' '-count=1'
-# holyarrs-tv-proxy-go/internal/catalog [holyarrs-tv-proxy-go/internal/catalog.test]
-internal/catalog/downloads_go_test.go:50:18: undefined: partDownloadsTitle
-internal/catalog/partitions_test.go:26:3: undefined: partDownloadsTitle
-FAIL	holyarrs-tv-proxy-go/internal/catalog [build failed]
-FAIL
-exit=1

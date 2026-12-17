@@ -1,2 +1,0 @@
-ok  	holyarrs-tv-proxy-go/internal/views	328.651s
-go test -race -count=1 ./internal/views  321.96s user 8.83s system 100% cpu 5:30.25 total

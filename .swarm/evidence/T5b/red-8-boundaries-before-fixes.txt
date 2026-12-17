@@ -1,9 +1,0 @@
---- FAIL: TestEveryFailedAnswerHangsUp (5.00s)
-    boundary_test.go:152: truncated: resp=<nil> err=timeout
---- FAIL: TestTheHeaderBlockIsBoundedAsPythonBoundsIt (0.01s)
-    boundary_test.go:203: a 5000 byte header: response
-    boundary_test.go:203: a 30000 byte header: response
-    boundary_test.go:203: block of exactly 65536: response
-FAIL
-FAIL	holyarrs-tv-proxy-go/internal/media/transport	9.473s
-FAIL

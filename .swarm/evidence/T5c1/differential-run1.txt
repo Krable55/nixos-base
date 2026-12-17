@@ -1,8 +1,0 @@
-=== RUN   TestMatchesProtectedPythonSources
-    differential_test.go:209: matched 3251 accepted and 2827 refused source bodies against protected Python (9 deeper than MaxDepth refused on purpose)
---- PASS: TestMatchesProtectedPythonSources (0.32s)
-=== RUN   TestMatchesProtectedPythonHLS
-    differential_test.go:300: matched 3341 python state machines: map[error:10368 master over cap:7 no offer:1095 nomatch:2060 offer:2239 reply:2647 segment:1808]
---- PASS: TestMatchesProtectedPythonHLS (1.33s)
-PASS
-ok  	holyarrs-tv-proxy-go/internal/media/source	1.664s

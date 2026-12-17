@@ -1,6 +1,0 @@
---- FAIL: TestAZeroOrNilHLSOriginRefusesInsteadOfPanicking (0.00s)
-    origin_test.go:857: nil: <nil>, panicked; want config refusal
-    origin_test.go:857: zero: <nil>, panicked; want config refusal
-FAIL
-FAIL	holyarrs-tv-proxy-go/internal/media/transport	0.015s
-FAIL

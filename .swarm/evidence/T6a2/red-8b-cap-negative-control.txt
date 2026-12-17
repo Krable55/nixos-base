@@ -1,6 +1,0 @@
-    cancel_test.go:210: requests served at once 74, want exactly 64
-    cancel_test.go:228: served at once 74, started in all 74, FDs 153
---- FAIL: TestConnectionCapServed (0.33s)
-FAIL
-FAIL	holyarrs-tv-proxy-go/internal/server	0.345s
-FAIL

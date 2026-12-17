@@ -1,5 +1,0 @@
-=== RUN   TestMatchesProtectedPythonTokensStateMachine
-    differential_test.go:188: matched 400 sequences, 18583 operations against protected Python
---- PASS: TestMatchesProtectedPythonTokensStateMachine (0.15s)
-PASS
-ok  	holyarrs-tv-proxy-go/internal/media/token	0.161s

@@ -1,7 +1,0 @@
-# holyarrs-tv-proxy-go/internal/media/token [holyarrs-tv-proxy-go/internal/media/token.test]
-internal/media/token/reuse_test.go:67:18: tb.Reusable undefined (type *Table has no field or method Reusable)
-internal/media/token/reuse_test.go:222:17: tb.Reusable undefined (type *Table has no field or method Reusable)
-internal/media/token/reuse_test.go:226:16: tb.Reusable undefined (type *Table has no field or method Reusable)
-internal/media/token/reuse_test.go:230:17: tb.Reusable undefined (type *Table has no field or method Reusable)
-FAIL	holyarrs-tv-proxy-go/internal/media/token [build failed]
-FAIL

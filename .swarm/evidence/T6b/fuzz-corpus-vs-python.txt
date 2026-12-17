@@ -1,5 +1,0 @@
-=== RUN   TestArgsMatchPython
-    args_test.go:354: compared 6330 argv lists with Python: map[D1:25 help:1156 invalid:4272 run:877]
---- PASS: TestArgsMatchPython (1.47s)
-PASS
-ok  	holyarrs-tv-proxy-go/cmd/holyarrs-tv-proxy-go	1.859s

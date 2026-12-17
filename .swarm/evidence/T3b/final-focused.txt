@@ -1,3 +1,0 @@
-$ final: gofmt/vet/test after adding the M40 test
-vet-ok
-ok  	holyarrs-tv-proxy-go/internal/views	16.058s

@@ -1,9 +1,0 @@
-$ gofmt -l internal/server internal/media/relay difftest
-$ go vet ./...
-ok
-$ CGO_ENABLED=0 go build ./...
-ok
-$ go test -race -count=3 -run 'TestCommitted|Rejections|TestCanonFailsClosed|TestGenerateDeterministic|TestOracle' ./difftest
-ok  	holyarrs-tv-proxy-go/difftest	40.062s
-$ go test -count=1 ./difftest (PYTHON unset, -short)
-ok  	holyarrs-tv-proxy-go/difftest	0.847s

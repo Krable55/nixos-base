@@ -1,5 +1,0 @@
---- FAIL: TestWriteBucket (0.01s)
---- FAIL: TestWriteInFlight (2.01s)
-FAIL
-FAIL	holyarrs-tv-proxy-go/internal/server	2.029s
-FAIL

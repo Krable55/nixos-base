@@ -1,6 +1,0 @@
-# holyarrs-tv-proxy-go/internal/views [holyarrs-tv-proxy-go/internal/views.test]
-internal/views/search_support_test.go:56:51: undefined: SearchResult
-internal/views/search_support_test.go:62:17: undefined: SearchResult
-internal/views/search_support_test.go:69:17: undefined: SearchResult
-FAIL	holyarrs-tv-proxy-go/internal/views [build failed]
-FAIL

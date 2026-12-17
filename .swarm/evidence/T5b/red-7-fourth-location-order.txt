@@ -1,7 +1,0 @@
---- FAIL: TestTheLastAllowedAnswerOnlyNeedsAPrintableLocationBeforeTheLimitIsReported (0.03s)
-    redirect_test.go:298: "https://evil.test/v": resp=<nil> err=destination (want redirects) after 4 connections, 4 lookups
-    redirect_test.go:298: "http://b.googlevideo.com/": resp=<nil> err=destination (want redirects) after 4 connections, 4 lookups
-    redirect_test.go:298: "//evil.test/": resp=<nil> err=destination (want redirects) after 4 connections, 4 lookups
-FAIL
-FAIL	holyarrs-tv-proxy-go/internal/media/transport	0.039s
-FAIL

@@ -1,3 +1,0 @@
-$ nix eval --impure --no-write-lock-file --json --file tests/pi4-holyarrs-tv-proxy.nix
-.swarm/evidence/T7/gates.sh: line 4: nix: command not found
-rc=127

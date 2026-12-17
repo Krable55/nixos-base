@@ -1,8 +1,0 @@
-=== RUN   TestListenPort0AllowedHosts
---- PASS: TestListenPort0AllowedHosts (0.01s)
-=== RUN   TestListenLogsBoundAddress
---- PASS: TestListenLogsBoundAddress (0.01s)
-=== RUN   TestListenTCP4Only
---- PASS: TestListenTCP4Only (0.01s)
-PASS
-ok  	holyarrs-tv-proxy-go/cmd/holyarrs-tv-proxy-go	0.034s

@@ -1,8 +1,0 @@
-=== RUN   TestLongTokenMatchesOldReference
---- PASS: TestLongTokenMatchesOldReference (91.91s)
-=== RUN   TestLongTokenIsLinear
-    longtoken_test.go:144: longToken on 80k letters took 3.457466292s
---- FAIL: TestLongTokenIsLinear (3.46s)
-FAIL
-FAIL	holyarrs-tv-proxy-go/internal/text	95.375s
-FAIL

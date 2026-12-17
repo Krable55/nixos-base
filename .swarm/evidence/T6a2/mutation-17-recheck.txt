@@ -1,5 +1,0 @@
---- FAIL: TestCloseEndsPreviewAndWaits (0.00s)
-    gaps_test.go:88: handlers counted 0 during a held preview, want 1
-FAIL
-FAIL	holyarrs-tv-proxy-go/internal/server	0.014s
-FAIL

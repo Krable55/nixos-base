@@ -1,2 +1,0 @@
-ok  	holyarrs-tv-proxy-go/internal/server	21.029s
-exit 0

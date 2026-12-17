@@ -1,8 +1,0 @@
-131 Counter({'killed': 116, 'nocompile': 9, 'survived': 6})
-SURVIVED hls.go:59 return Answer{}, ErrNotFound  ->  return Answer{}, ErrUnavailable
-SURVIVED hls.go:84 return nil, ErrNotFound  ->  return nil, ErrUnavailable
-SURVIVED media.go:113 closeBody(resp)  ->  _ = resp
-SURVIVED preview.go:84 Type   string // "hls" or "mp4"  ->  Type   string // "HLS" or "mp4"
-SURVIVED preview.go:147 return V2{}, ErrNotFound  ->  return V2{}, ErrUnavailable
-SURVIVED state.go:34 if track == "a" {  ->  if track != "a" {
-late-answer test vs media.go:113 mutant in scratch copy: FAIL (killed)

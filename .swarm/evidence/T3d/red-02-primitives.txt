@@ -1,7 +1,0 @@
-# holyarrs-tv-proxy-go/internal/views [holyarrs-tv-proxy-go/internal/views.test]
-internal/views/title_prim_test.go:28:14: undefined: titleWhole
-internal/views/title_prim_test.go:52:14: undefined: titleNumber
-internal/views/title_prim_test.go:70:13: undefined: titleDay
-internal/views/title_prim_test.go:90:13: undefined: titleSameNumber
-FAIL	holyarrs-tv-proxy-go/internal/views [build failed]
-FAIL

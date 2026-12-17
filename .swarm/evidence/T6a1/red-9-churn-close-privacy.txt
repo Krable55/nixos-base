@@ -1,7 +1,0 @@
---- FAIL: TestTimeoutLogged (0.00s)
-    churn_test.go:28: logs []
---- FAIL: TestFormattingIsFixed (0.00s)
-    churn_test.go:165: %v of *catalog.Catalog = "&{{0x630871bb8420 {0x10273c270 0x10273c2b0 0x10273c2f0} 0x10273c210 0x102736070 0x102735f50 0x102735e60} [0x630871d1e600 0x630871d1e640 0x630871d1e680 0x630871d1e6c0 0x630871d1e700 0x630871d1e740 0x630871d1e780] {{} {{} 0} {{} {0 0}}} 0x630871f02558 0x630871f02588}"
-FAIL
-FAIL	holyarrs-tv-proxy-go/internal/catalog	0.673s
-FAIL
