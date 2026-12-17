@@ -1,0 +1,90 @@
+== M0-control
+FAIL	./internal/views/ ./internal/catalog [setup failed]
+FAIL
+== M1-no-tvmaze
+FAIL	./internal/views/ ./internal/catalog [setup failed]
+FAIL
+== M2-no-tvdb
+FAIL	./internal/views/ ./internal/catalog [setup failed]
+FAIL
+== M3-trust-all-kinds
+FAIL	./internal/views/ ./internal/catalog [setup failed]
+FAIL
+== M4-ids-null-uncached
+FAIL	./internal/views/ ./internal/catalog [setup failed]
+FAIL
+== M5-idtext-int-dropped
+--- FAIL: TestParseDownloadTitle (0.00s)
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/views	0.009s
+FAIL
+== M6-log-partName
+--- FAIL: TestDownloadsGoKeepsRequestDeadline (0.00s)
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/catalog	0.240s
+FAIL
+== M7-auth-fallback
+--- FAIL: TestDownloadsGoRefusedKeyDropsMapping (0.00s)
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/catalog	0.236s
+FAIL
+== M8-all-revoke
+--- FAIL: TestDownloadsGoMappedThroughCatalog (0.00s)
+--- FAIL: TestDownloadsGoStaleBoundary (0.00s)
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/catalog	0.243s
+FAIL
+== M9-stale-minus1s
+--- FAIL: TestDownloadsGoStaleBoundary (0.00s)
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/catalog	0.014s
+FAIL
+== M10-stale-plus1s
+--- FAIL: TestDownloadsGoStaleBoundary (0.00s)
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/catalog	0.015s
+FAIL
+== M11-fresh-23h
+--- FAIL: TestDownloadsGoMappedThroughCatalog (0.01s)
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/catalog	0.248s
+FAIL
+== M12-warn-id
+--- FAIL: TestDownloadsGoMappedThroughCatalog (0.00s)
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/catalog	0.242s
+FAIL
+## rerun M0-M4 (first pass passed both packages as one arg: setup failed)
+== M0-control
+ok  	holyarrs-tv-proxy-go/internal/views	0.013s
+ok  	holyarrs-tv-proxy-go/internal/catalog	0.239s
+== M1-no-tvmaze
+--- FAIL: TestParseDownloadTitle (0.00s)
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/views	0.012s
+--- FAIL: TestDownloadsGoUntrustedShowTMDB (0.00s)
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/catalog	0.238s
+FAIL
+== M2-no-tvdb
+--- FAIL: TestParseDownloadTitle (0.00s)
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/views	0.012s
+--- FAIL: TestDownloadsGoUntrustedShowTMDB (0.00s)
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/catalog	0.240s
+FAIL
+== M3-trust-all-kinds
+--- FAIL: TestParseDownloadTitle (0.00s)
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/views	0.014s
+ok  	holyarrs-tv-proxy-go/internal/catalog	0.243s
+FAIL
+== M4-ids-null-uncached
+--- FAIL: TestParseDownloadTitle (0.00s)
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/views	0.016s
+--- FAIL: TestDownloadsGoFailuresNotCached (0.02s)
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/catalog	0.249s
+FAIL

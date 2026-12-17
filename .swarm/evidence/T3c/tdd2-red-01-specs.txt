@@ -1,0 +1,12 @@
+# holyarrs-tv-proxy-go/internal/views [holyarrs-tv-proxy-go/internal/views.test]
+internal/views/search_support_test.go:7:18: undefined: SearchLabeler
+internal/views/search_support_test.go:7:41: undefined: NewSearchLabeler
+internal/views/search_test.go:35:5: undefined: NewSearchLabeler
+internal/views/search_test.go:59:23: undefined: SearchSpecs
+internal/views/search_test.go:85:23: undefined: SearchSpecs
+internal/views/search_test.go:89:18: undefined: SearchSpecs
+internal/views/search_test.go:92:18: undefined: SearchSpecs
+internal/views/search_test.go:95:18: undefined: SearchSpecs
+internal/views/search_test.go:95:67: undefined: ErrNoLabeler
+FAIL	holyarrs-tv-proxy-go/internal/views [build failed]
+FAIL

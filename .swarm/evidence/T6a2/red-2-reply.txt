@@ -1,0 +1,44 @@
+--- FAIL: TestReplyHeaderSets (0.00s)
+    reply_test.go:67: plain: header names ["Date" "Content-Length"], want "Content-Type Content-Length X-Content-Type-Options"
+    reply_test.go:70: plain: head "HTTP/1.1 200 OK\r\nDate: Fri, 04 Dec 2026 21:08:40 GMT\r\nContent-Length: 0\r\n\r\n" body ""
+    reply_test.go:74: plain: header map[Content-Length:[0] Date:[Fri, 04 Dec 2026 21:08:40 GMT]]
+    reply_test.go:67: no-store: header names ["Date" "Content-Length"], want "Content-Type Content-Length X-Content-Type-Options Cache-Control"
+    reply_test.go:70: no-store: head "HTTP/1.1 200 OK\r\nDate: Fri, 04 Dec 2026 21:08:40 GMT\r\nContent-Length: 0\r\n\r\n" body ""
+    reply_test.go:74: no-store: header map[Content-Length:[0] Date:[Fri, 04 Dec 2026 21:08:40 GMT]]
+    reply_test.go:77: no-store: cache-control ""
+    reply_test.go:67: cors: header names ["Date" "Content-Length"], want "Content-Type Content-Length X-Content-Type-Options Access-Control-Allow-Origin Vary"
+    reply_test.go:70: cors: head "HTTP/1.1 200 OK\r\nDate: Fri, 04 Dec 2026 21:08:40 GMT\r\nContent-Length: 0\r\n\r\n" body ""
+    reply_test.go:74: cors: header map[Content-Length:[0] Date:[Fri, 04 Dec 2026 21:08:40 GMT]]
+    reply_test.go:80: cors: cors map[Content-Length:[0] Date:[Fri, 04 Dec 2026 21:08:40 GMT]]
+    reply_test.go:67: both: header names ["Date" "Content-Length"], want "Content-Type Content-Length X-Content-Type-Options Cache-Control Access-Control-Allow-Origin Vary"
+    reply_test.go:70: both: head "HTTP/1.1 200 OK\r\nDate: Fri, 04 Dec 2026 21:08:40 GMT\r\nContent-Length: 0\r\n\r\n" body ""
+    reply_test.go:74: both: header map[Content-Length:[0] Date:[Fri, 04 Dec 2026 21:08:40 GMT]]
+    reply_test.go:77: both: cache-control ""
+    reply_test.go:80: both: cors map[Content-Length:[0] Date:[Fri, 04 Dec 2026 21:08:40 GMT]]
+--- FAIL: TestReplyOtherTypeAndError (0.00s)
+    reply_test.go:108: image "HTTP/1.1 200 OK\r\nDate: Fri, 04 Dec 2026 21:08:40 GMT\r\nContent-Length: 0\r\n\r\n" ""
+--- FAIL: TestReplyHead (0.00s)
+    reply_test.go:121: HEAD "HTTP/1.1 200 OK\r\nDate: Fri, 04 Dec 2026 21:08:40 GMT\r\n\r\n" ""
+2026/12/04 13:08:40 http: panic serving 127.0.0.1:57971: not answered
+goroutine 32 [running]:
+net/http.(*conn).serve.func1()
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/net/http/server.go:1907 +0xac
+panic({0x100a68bc0?, 0x100af2060?})
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/runtime/panic.go:860 +0x12c
+holyarrs-tv-proxy-go/internal/server.TestReplyAnsweredOnce.func1(0x5c89854cfaf8?)
+	/Users/kyle/Desktop/nixos-base/packages/holyarrs-tv-proxy-go/internal/server/reply_test.go:135 +0x40
+holyarrs-tv-proxy-go/internal/server.replyServer.func1({0x100af75d0, 0x5c89855220f0}, 0x5c8985418780)
+	/Users/kyle/Desktop/nixos-base/packages/holyarrs-tv-proxy-go/internal/server/reply_test.go:26 +0x78
+net/http.HandlerFunc.ServeHTTP(0x0?, {0x100af75d0?, 0x5c89855220f0?}, 0x5c89854cfb50?)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/net/http/server.go:2286 +0x38
+net/http.serverHandler.ServeHTTP({0x5c8985966b80?}, {0x100af75d0?, 0x5c89855220f0?}, 0x1?)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/net/http/server.go:3311 +0xb0
+net/http.(*conn).serve(0x5c89855ee7e0, {0x100af7c48, 0x5c89854bc3f0})
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/net/http/server.go:2073 +0x51c
+created by net/http.(*Server).Serve in goroutine 31
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/net/http/server.go:3464 +0x37c
+--- FAIL: TestReplyAnsweredOnce (0.00s)
+    reply_test.go:139: reading head: EOF (got "")
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/server	0.216s
+FAIL

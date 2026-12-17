@@ -1,0 +1,12 @@
+# holyarrs-tv-proxy-go/internal/views [holyarrs-tv-proxy-go/internal/views.test]
+internal/views/downloads_page_test.go:53:18: undefined: DownloadsPage
+internal/views/downloads_page_test.go:76:18: undefined: DownloadsPage
+internal/views/downloads_page_test.go:83:15: undefined: DownloadsPage
+internal/views/downloads_page_test.go:89:16: undefined: DownloadsPage
+internal/views/downloads_page_test.go:97:18: undefined: DownloadsPage
+internal/views/downloads_page_test.go:100:18: undefined: DownloadsPage
+internal/views/downloads_page_test.go:100:83: undefined: ErrNoDownloadIDs
+internal/views/downloads_page_test.go:103:18: undefined: DownloadsPage
+internal/views/downloads_page_test.go:103:77: undefined: ErrNoLoader
+internal/views/downloads_page_test.go:106:18: undefined: DownloadsPage
+internal/views/downloads_page_test.go:106:18: too many errors

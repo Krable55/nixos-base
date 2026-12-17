@@ -1,0 +1,15 @@
+{
+ "hls": 3341,
+ "sources": 6079,
+ "stats": {
+  "hls.no-offer": 1099,
+  "hls.offer": 2242,
+  "route.error.404": 9226,
+  "route.error.502": 1154,
+  "route.nomatch": 2063,
+  "route.reply": 2649,
+  "route.segment": 1811,
+  "sources.err": 2827,
+  "sources.ok": 3252
+ }
+}

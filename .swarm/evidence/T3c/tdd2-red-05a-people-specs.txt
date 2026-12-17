@@ -1,0 +1,7 @@
+# holyarrs-tv-proxy-go/internal/views [holyarrs-tv-proxy-go/internal/views.test]
+internal/views/people_test.go:13:21: undefined: PeopleSearchSpec
+internal/views/people_test.go:20:9: undefined: PeopleLibrarySpec
+internal/views/people_test.go:25:22: undefined: PeopleSearchSpec
+internal/views/people_test.go:29:18: undefined: PeopleSearchSpec
+FAIL	holyarrs-tv-proxy-go/internal/views [build failed]
+FAIL

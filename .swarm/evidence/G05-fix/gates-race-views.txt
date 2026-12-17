@@ -1,0 +1,2 @@
+ok  	holyarrs-tv-proxy-go/internal/views	1635.165s
+exit 0

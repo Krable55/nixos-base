@@ -1,0 +1,112 @@
+T3c mutation matrix (scratch copies; real tree untouched)
+mutations: 109  compiled+killed: 103  equivalent (documented): 6  survived (unexplained): 0  compile/match failures: 0
+
+M01 KILLED     search.go                label digest 15 hex digits  <- TestSearchLabelIsKeyedCaseInsensitiveAndNeverTheTerm
+M02 KILLED     search.go                label is case sensitive  <- TestSearchLabelIsKeyedCaseInsensitiveAndNeverTheTerm
+M03 KILLED     search.go                label ignores its key  <- TestSearchLabelIsKeyedCaseInsensitiveAndNeverTheTerm
+M04 KILLED     search.go                label drops the kind  <- TestDifferentialAgainstPythonSearch,TestSearchLabelIsKeyedCaseInsensitiveAndNeverTheTerm,TestSearchAllBuildsTopMoviesAndShowsRows,TestSearchScopeSelectsTheGroupsAsked,TestSearchNothingFoundIsAnAnswerW
+M05 KILLED     search.go                label prefix  <- TestSearchLabelIsKeyedCaseInsensitiveAndNeverTheTerm
+M06 KILLED     search.go                movie lookup path  <- TestDifferentialAgainstPythonSearch,TestSearchCorpusAnswersCarryNothingPrivate,TestSearchSpecsNamePathAndOrder,TestSearchAllBuildsTopMoviesAndShowsRows,TestSearchScopeSelectsTheGroupsAsked,TestSearchN
+M07 KILLED     search.go                show lookup path  <- TestDifferentialAgainstPythonSearch,TestSearchCorpusAnswersCarryNothingPrivate,TestSearchSpecsNamePathAndOrder,TestSearchAllBuildsTopMoviesAndShowsRows,TestSearchScopeSelectsTheGroupsAsked,TestSearchN
+M08 KILLED     search.go                all asks shows first  <- TestDifferentialAgainstPythonSearch,TestSearchSpecsNamePathAndOrder,TestSearchParserRefusesWhatIsNotALookupAnswer,TestSearchParserEmptyAnswersAreUsable,TestSearchParserIDsKindAndOwnership,TestSearchPa
+M09 KILLED     search.go                movies also asks shows  <- TestDifferentialAgainstPythonSearch,TestSearchSpecsNamePathAndOrder,TestSearchScopeSelectsTheGroupsAsked,TestSearchMissingAndStaleParts
+M10 KILLED     search.go                quote encodes ~  <- TestSearchSpecsNamePathAndOrder
+M11 KILLED     search.go                quote writes lower-case hex  <- TestDifferentialAgainstPythonSearch,TestSearchCorpusAnswersCarryNothingPrivate,TestSearchSpecsNamePathAndOrder
+M12 KILLED     search.go                quote encodes -  <- TestSearchSpecsNamePathAndOrder
+M13 KILLED     search.go                quote encodes .  <- TestDifferentialAgainstPythonSearch,TestSearchCorpusAnswersCarryNothingPrivate,TestSearchSpecsNamePathAndOrder
+M14 KILLED     search.go                an unknown type is not refused  <- TestSearchSpecsRefuseWhatPythonRefuses,TestSearchRefusesBeforeAskingAnything
+M15 KILLED     search.go                a nil labeler is not refused  <- TestSearchSpecsRefuseWhatPythonRefuses
+M16 KILLED     search.go                the raw q is not percent-decoded  <- TestDifferentialAgainstPythonSearch,TestSearchCorpusAnswersCarryNothingPrivate,TestSearchSpecsNamePathAndOrder,TestSearchSpecsRefuseWhatPythonRefuses,TestSearchAllBuildsTopMoviesAndShowsRows,TestSearc
+M17 KILLED     search.go                a missing key is a usable empty answer  <- TestDifferentialAgainstPythonSearch,TestSearchParserRefusesWhatIsNotALookupAnswer
+M18 KILLED     search.go                null is not an empty list  <- TestDifferentialAgainstPythonSearch,TestSearchCorpusAnswersCarryNothingPrivate,TestSearchParserEmptyAnswersAreUsable,TestSearchNothingFoundIsAnAnswerWithEmptyCollections
+M19 KILLED     search.go                a non-list is a usable empty answer  <- TestDifferentialAgainstPythonSearch,TestSearchParserRefusesWhatIsNotALookupAnswer,TestSearchMissingAndStaleParts,TestSearchWithoutAnyPartIsUnavailable
+M20 KILLED     search.go                21 titles kept  <- TestDifferentialAgainstPythonSearch,TestSearchCorpusAnswersCarryNothingPrivate,TestSearchParserKeepsTheFirstCopyAndTwentyTitles
+M21 KILLED     search.go                duplicate ids are kept  <- TestDifferentialAgainstPythonSearch,TestSearchParserKeepsTheFirstCopyAndTwentyTitles
+M22 KILLED     search.go                any hidden value hides  <- TestDifferentialAgainstPythonSearch,TestSearchParserOwnedAndHiddenItems
+M23 KILLED     search.go                hidden:false hides, hidden:true does not  <- TestDifferentialAgainstPythonSearch,TestSearchParserOwnedAndHiddenItems
+M24 KILLED     search.go                title_id 0 is owned  <- TestDifferentialAgainstPythonSearch,TestSearchParserOwnedAndHiddenItems
+M25 KILLED     search.go                negative title_id is owned  <- TestDifferentialAgainstPythonSearch,TestSearchParserOwnedAndHiddenItems
+M26 KILLED     search.go                an empty string title_id is owned  <- TestDifferentialAgainstPythonSearch,TestSearchParserOwnedAndHiddenItems
+M27 KILLED     search.go                integer tmdb ids get a trailing 0  <- TestDifferentialAgainstPythonSearch,TestSearchParserIDsKindAndOwnership,TestSearchParserOwnedAndHiddenItems,TestSearchParserKeepsTheFirstCopyAndTwentyTitles,TestSearchParserCopiesOnlyAllowlistedFields
+M28 KILLED     search.go                the ask field is not handed on  <- TestDifferentialAgainstPythonSearch,TestSearchParserOwnedAndHiddenItems
+M29 KILLED     search.go                the owned_on field is not handed on  <- TestDifferentialAgainstPythonSearch,TestSearchParserOwnedAndHiddenItems
+M30 KILLED     search.go                the poster is not handed on  <- TestDifferentialAgainstPythonSearch,TestSearchParserCopiesOnlyAllowlistedFields,TestSearchNeverSendsMoreThanTheCapEvenWithEscapedText
+M31 KILLED     search.go                the year is not handed on  <- TestDifferentialAgainstPythonSearch,TestSearchParserCopiesOnlyAllowlistedFields
+M32 KILLED     search.go                trailer_key is handed on  <- TestDifferentialAgainstPythonSearch,TestSearchCorpusAnswersCarryNothingPrivate,TestSearchParserCopiesOnlyAllowlistedFields
+M33 KILLED     search.go                card_art is handed on  <- TestDifferentialAgainstPythonSearch,TestSearchCorpusAnswersCarryNothingPrivate,TestSearchParserCopiesOnlyAllowlistedFields
+M34 KILLED     search.go                fresh is handed on  <- TestDifferentialAgainstPythonSearch,TestSearchCorpusAnswersCarryNothingPrivate,TestSearchParserCopiesOnlyAllowlistedFields
+M35 KILLED     search.go                the item's own kind is used  <- TestDifferentialAgainstPythonSearch,TestSearchParserIDsKindAndOwnership,TestSearchParserOwnedAndHiddenItems,TestSearchParserKeepsTheFirstCopyAndTwentyTitles,TestSearchParserCopiesOnlyAllowlistedFields
+M36 KILLED     search.go                ownership is lost  <- TestDifferentialAgainstPythonSearch,TestSearchParserOwnedAndHiddenItems,TestSearchParserCopiesOnlyAllowlistedFields
+M37 KILLED     search.go                a top-level tmdb_id is used  <- TestDifferentialAgainstPythonSearch,TestSearchParserIDsKindAndOwnership,TestSearchParserOwnedAndHiddenItems,TestSearchParserKeepsTheFirstCopyAndTwentyTitles,TestSearchParserCopiesOnlyAllowlistedFields
+M38 KILLED     search.go                exact hits are not taken out of the rest  <- TestDifferentialAgainstPythonSearch,TestDifferentialAgainstPythonTopMatches,TestSearchTopRanksExactNamesThenInterleaves
+M39 EQUIVALENT search.go                7 top matches  [equivalent: the final slice still cuts to the cap; with M40 and M41 the cap is enforced twice]
+M40 EQUIVALENT search.go                the loop does not stop at the cap  [equivalent: the final slice cuts to the cap anyway]
+M41 EQUIVALENT search.go                the final cut is gone  [equivalent: the loop already stops at the cap, and at most two exact hits come first]
+M42 KILLED     search.go                the term's space is not trimmed  <- TestDifferentialAgainstPythonTopMatches,TestSearchTopRanksExactNamesThenInterleaves
+M43 KILLED     search.go                a title's space is not trimmed  <- TestDifferentialAgainstPythonTopMatches,TestSearchTopRanksExactNamesThenInterleaves
+M44 KILLED     search.go                simple lower casing of the term  <- TestDifferentialAgainstPythonTopMatches
+M45 KILLED     search.go                simple lower casing of titles  <- TestDifferentialAgainstPythonTopMatches
+M46 KILLED     search.go                upper casing of the term  <- TestDifferentialAgainstPythonSearch,TestDifferentialAgainstPythonTopMatches,TestSearchTopRanksExactNamesThenInterleaves
+M47 KILLED     search.go                every exact hit of a group is taken, not the first  <- TestDifferentialAgainstPythonSearch,TestDifferentialAgainstPythonTopMatches,TestSearchTopRanksExactNamesThenInterleaves
+M48 KILLED     search.go                the longest group is the last  <- TestDifferentialAgainstPythonSearch,TestDifferentialAgainstPythonTopMatches,TestSearchTopRanksExactNamesThenInterleaves
+M49 KILLED     search.go                the separator controls are not space  <- TestDifferentialAgainstPythonTopMatches
+M50 KILLED     search.go                shows rank before movies  <- TestDifferentialAgainstPythonSearch,TestDifferentialAgainstPythonTopMatches,TestSearchTopRanksExactNamesThenInterleaves,TestSearchAllBuildsTopMoviesAndShowsRows
+M51 KILLED     search.go                the top row needs one group  <- TestDifferentialAgainstPythonSearch,TestSearchScopeSelectsTheGroupsAsked,TestSearchMissingAndStaleParts
+M52 KILLED     search.go                the top row needs no shows  <- TestDifferentialAgainstPythonSearch,TestSearchScopeSelectsTheGroupsAsked
+M53 KILLED     search.go                top heading  <- TestDifferentialAgainstPythonSearch,TestSearchAllBuildsTopMoviesAndShowsRows
+M54 KILLED     search.go                top layout  <- TestDifferentialAgainstPythonSearch,TestSearchAllBuildsTopMoviesAndShowsRows
+M55 KILLED     search.go                group layout  <- TestDifferentialAgainstPythonSearch,TestSearchAllBuildsTopMoviesAndShowsRows
+M56 KILLED     search.go                top row id  <- TestDifferentialAgainstPythonSearch
+M57 KILLED     search.go                group heading  <- TestDifferentialAgainstPythonSearch,TestSearchAllBuildsTopMoviesAndShowsRows
+M58 KILLED     search.go                a whole answer is partial  <- TestDifferentialAgainstPythonSearch,TestSearchAllBuildsTopMoviesAndShowsRows,TestSearchScopeSelectsTheGroupsAsked,TestSearchNothingFoundIsAnAnswerWithEmptyCollections,TestSearchMissingAndStaleParts,Te
+M59 KILLED     search.go                no part is an answer  <- TestDifferentialAgainstPythonSearch,TestSearchWithoutAnyPartIsUnavailable,TestSearchIgnoresPartsItCannotUse
+M60 KILLED     search.go                a nil result is used  <- TestSearchIgnoresPartsItCannotUse
+M61 KILLED     search.go                schema version 1  <- TestDifferentialAgainstPythonSearch,TestSearchAllBuildsTopMoviesAndShowsRows
+M62 KILLED     search.go                q is the raw term  <- TestDifferentialAgainstPythonSearch,TestSearchAllBuildsTopMoviesAndShowsRows
+M63 KILLED     search.go                type is always all  <- TestDifferentialAgainstPythonSearch,TestSearchScopeSelectsTheGroupsAsked
+M64 KILLED     search.go                cap 96 KiB  <- TestDifferentialAgainstPythonSearch,TestSearchNeverSendsMoreThanTheCapEvenWithEscapedText
+M65 KILLED     search.go                Search never trims  <- TestSearchNeverSendsMoreThanTheCapEvenWithEscapedText
+M66 KILLED     search.go                a trimmed answer stays live  <- TestDifferentialAgainstPythonSearch,TestSearchTrimsItemsPerRowToTheLimitAndKeepsEveryRow,TestSearchNeverSendsMoreThanTheCapEvenWithEscapedText
+M67 KILLED     search.go                a trimmed answer keeps every title  <- TestDifferentialAgainstPythonSearch,TestSearchTrimsItemsPerRowToTheLimitAndKeepsEveryRow,TestSearchNeverSendsMoreThanTheCapEvenWithEscapedText
+M68 KILLED     search.go                trimming leaves the rows  <- TestDifferentialAgainstPythonSearch,TestSearchTrimsItemsPerRowToTheLimitAndKeepsEveryRow,TestSearchNeverSendsMoreThanTheCapEvenWithEscapedText
+M69 KILLED     search.go                at most 18 items survive a trim  <- TestDifferentialAgainstPythonSearch,TestSearchTrimsItemsPerRowToTheLimitAndKeepsEveryRow
+M70 EQUIVALENT search.go                trim search may keep all 20 items  [equivalent: when the full answer does not fit, 20 trimmed items is the full answer plus the word partial, which does not fit either]
+M71 KILLED     search.go                a search answer may be stored  <- TestSearchAllBuildsTopMoviesAndShowsRows
+M72 KILLED     people.go                97 people  <- TestPeopleParserKeepsTheFirstCopyAndNinetySixPeople,TestDifferentialAgainstPythonSearch
+M73 KILLED     people.go                name cap 61  <- TestPeopleParserNameIsPublicAndCapped,TestDifferentialAgainstPythonSearch
+M74 KILLED     people.go                department cap 25  <- TestPeopleParserDropsPrivatePeopleAndOnlyDropsPrivateDepartments,TestDifferentialAgainstPythonSearch
+M75 KILLED     people.go                person id may start with 0  <- TestPeopleParserIDsMustBeStringsOfAPositiveNumber,TestPeopleNothingFoundIsAnAnswerWithEmptyCollections,TestDifferentialAgainstPythonSearch,TestSearchCorpusAnswersCarryNothingPrivate
+M76 KILLED     people.go                person id of 19 digits  <- TestPeopleParserIDsMustBeStringsOfAPositiveNumber,TestDifferentialAgainstPythonSearch,TestSearchCorpusAnswersCarryNothingPrivate
+M77 KILLED     people.go                note of seven digits  <- TestPeopleParserNoteIsAWellFormedCountOrNothing,TestDifferentialAgainstPythonSearch
+M78 KILLED     people.go                note of 0 titles  <- TestPeopleParserNoteIsAWellFormedCountOrNothing,TestDifferentialAgainstPythonSearch
+M79 KILLED     people.go                note '1 title' refused  <- TestPeopleParserNoteIsAWellFormedCountOrNothing,TestDifferentialAgainstPythonSearch
+M80 KILLED     people.go                portrait size  <- TestPeopleParserPortraitIsLocalAndTileSized,TestPeopleParserCopiesOnlyAllowlistedFields,TestPeopleSearchBuildsOneRowOfPortraits,TestDifferentialAgainstPythonSearch
+M81 KILLED     people.go                a private name is shown  <- TestPeopleParserDropsPrivatePeopleAndOnlyDropsPrivateDepartments,TestPeopleAnswerCarriesNothingPrivate,TestDifferentialAgainstPythonSearch,TestSearchCorpusAnswersCarryNothingPrivate
+M82 KILLED     people.go                a private department is shown  <- TestPeopleParserDropsPrivatePeopleAndOnlyDropsPrivateDepartments,TestPeopleAnswerCarriesNothingPrivate,TestDifferentialAgainstPythonSearch,TestSearchCorpusAnswersCarryNothingPrivate
+M83 KILLED     people.go                a nameless person is kept  <- TestPeopleParserNameIsPublicAndCapped,TestPeopleParserDropsPrivatePeopleAndOnlyDropsPrivateDepartments,TestPeopleAnswerCarriesNothingPrivate,TestDifferentialAgainstPythonSearch,TestSearchCorpusAnswers
+M84 KILLED     people.go                the 97th person is kept  <- TestPeopleParserKeepsTheFirstCopyAndNinetySixPeople,TestPeopleAnswerAtTheCapsStaysUnderTheSearchLimitAndIsNeverTrimmed,TestDifferentialAgainstPythonSearch,TestSearchCorpusAnswersCarryNothingPrivate
+M85 EQUIVALENT people.go                a non-string id is kept  [equivalent: an id that is not a string reads as '' here, which the id pattern refuses]
+M86 KILLED     people.go                duplicate people are kept  <- TestPeopleParserKeepsTheFirstCopyAndNinetySixPeople,TestDifferentialAgainstPythonSearch
+M87 KILLED     people.go                null people is unusable  <- TestPeopleParserRefusesWhatIsNotAPeopleAnswer,TestPeopleNothingFoundIsAnAnswerWithEmptyCollections,TestDifferentialAgainstPythonSearch,TestSearchCorpusAnswersCarryNothingPrivate
+M88 KILLED     people.go                a non-list people is a usable empty answer  <- TestPeopleParserRefusesWhatIsNotAPeopleAnswer,TestDifferentialAgainstPythonSearch
+M89 KILLED     people.go                a missing people key is a usable empty answer  <- TestPeopleParserRefusesWhatIsNotAPeopleAnswer,TestPeopleWithoutAUsablePartIsUnavailable,TestDifferentialAgainstPythonSearch
+M90 KILLED     people.go                the profile is not read  <- TestPeopleParserPortraitIsLocalAndTileSized,TestPeopleParserCopiesOnlyAllowlistedFields,TestPeopleSearchBuildsOneRowOfPortraits,TestDifferentialAgainstPythonSearch
+M91 KILLED     people.go                the note is not read  <- TestPeopleParserNoteIsAWellFormedCountOrNothing,TestPeopleParserCopiesOnlyAllowlistedFields,TestPeopleSearchBuildsOneRowOfPortraits,TestDifferentialAgainstPythonSearch
+M92 KILLED     people.go                any note is kept  <- TestPeopleParserNoteIsAWellFormedCountOrNothing,TestPeopleAnswerCarriesNothingPrivate,TestDifferentialAgainstPythonSearch
+M93 KILLED     people.go                people search path  <- TestPeopleSpecsAreTheSearchAndTheLibraryShelf,TestPeopleSearchBuildsOneRowOfPortraits,TestPeopleNothingFoundIsAnAnswerWithEmptyCollections,TestPeopleSourceIsLiveOrStaleNeverPartial,TestPeopleAnswerAtT
+M94 KILLED     people.go                library path  <- TestPeopleSpecsAreTheSearchAndTheLibraryShelf,TestPeopleLibraryHasNoTermAndItsOwnRow,TestPeopleSourceIsLiveOrStaleNeverPartial,TestDifferentialAgainstPythonSearch,TestSearchCorpusAnswersCarryNothingPr
+M95 KILLED     people.go                library part name  <- TestPeopleSpecsAreTheSearchAndTheLibraryShelf,TestPeopleLibraryHasNoTermAndItsOwnRow
+M96 KILLED     people.go                people q is not percent-decoded  <- TestPeopleSpecsAreTheSearchAndTheLibraryShelf,TestPeopleSearchBuildsOneRowOfPortraits,TestPeopleSearchRefusesBeforeAskingAnything,TestDifferentialAgainstPythonSearch,TestSearchCorpusAnswersCarryNothin
+M97 KILLED     people.go                people name uses the movie kind  <- TestPeopleSpecsAreTheSearchAndTheLibraryShelf,TestPeopleSearchBuildsOneRowOfPortraits
+M98 KILLED     people.go                a nil people labeler is not refused  <- TestPeopleSpecsAreTheSearchAndTheLibraryShelf
+M99 KILLED     people.go                a people answer is partial  <- TestPeopleSearchBuildsOneRowOfPortraits,TestPeopleAnswerAtTheCapsStaysUnderTheSearchLimitAndIsNeverTrimmed,TestDifferentialAgainstPythonSearch
+M100 KILLED     people.go                library row id is people  <- TestPeopleLibraryHasNoTermAndItsOwnRow,TestDifferentialAgainstPythonSearch
+M101 KILLED     people.go                people layout  <- TestPeopleSearchBuildsOneRowOfPortraits,TestPeopleLibraryHasNoTermAndItsOwnRow,TestDifferentialAgainstPythonSearch
+M102 KILLED     people.go                library row type  <- TestPeopleLibraryHasNoTermAndItsOwnRow,TestDifferentialAgainstPythonSearch
+M103 KILLED     people.go                library heading  <- TestPeopleLibraryHasNoTermAndItsOwnRow,TestDifferentialAgainstPythonSearch
+M104 KILLED     people.go                an empty answer has a row  <- TestPeopleNothingFoundIsAnAnswerWithEmptyCollections,TestDifferentialAgainstPythonSearch,TestSearchCorpusAnswersCarryNothingPrivate
+M105 KILLED     people.go                notes are not listed  <- TestPeopleSearchBuildsOneRowOfPortraits,TestDifferentialAgainstPythonSearch
+M106 EQUIVALENT people.go                a later copy replaces the person  [equivalent: the parser already lists each id once]
+M107 KILLED     people.go                q is x  <- TestPeopleSearchBuildsOneRowOfPortraits,TestPeopleLibraryHasNoTermAndItsOwnRow,TestDifferentialAgainstPythonSearch
+M108 KILLED     people.go                a nil people result is used  <- TestPeopleWithoutAUsablePartIsUnavailable
+M109 KILLED     people.go                a people answer may be stored  <- TestPeopleSearchBuildsOneRowOfPortraits

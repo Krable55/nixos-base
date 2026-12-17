@@ -1,0 +1,85 @@
+==================
+WARNING: DATA RACE
+Read at 0x00c0001379c0 by goroutine 16097:
+  holyarrs-tv-proxy-go/internal/media/transport.(*oServer).accept.func1()
+      /Users/kyle/Desktop/nixos-base/packages/holyarrs-tv-proxy-go/internal/media/transport/origin_test.go:71 +0x2ec
+
+Previous write at 0x00c0001379c0 by goroutine 16088:
+  holyarrs-tv-proxy-go/internal/media/transport.TestHLSOriginRefusesBadTLSBeforeSendingAnything.func1()
+      /Users/kyle/Desktop/nixos-base/packages/holyarrs-tv-proxy-go/internal/media/transport/origin_test.go:609 +0x30
+  holyarrs-tv-proxy-go/internal/media/transport.tlsServer()
+      /Users/kyle/Desktop/nixos-base/packages/holyarrs-tv-proxy-go/internal/media/transport/origin_test.go:567 +0x200
+  holyarrs-tv-proxy-go/internal/media/transport.TestHLSOriginRefusesBadTLSBeforeSendingAnything()
+      /Users/kyle/Desktop/nixos-base/packages/holyarrs-tv-proxy-go/internal/media/transport/origin_test.go:612 +0x6b0
+  testing.tRunner()
+      /nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/testing/testing.go:2036 +0x164
+  testing.(*T).Run.gowrap1()
+      /nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/testing/testing.go:2101 +0x34
+
+Goroutine 16097 (running) created at:
+  holyarrs-tv-proxy-go/internal/media/transport.(*oServer).accept()
+      /Users/kyle/Desktop/nixos-base/packages/holyarrs-tv-proxy-go/internal/media/transport/origin_test.go:65 +0x8c
+  holyarrs-tv-proxy-go/internal/media/transport.newOServer.gowrap1()
+      /Users/kyle/Desktop/nixos-base/packages/holyarrs-tv-proxy-go/internal/media/transport/origin_test.go:49 +0x2c
+
+Goroutine 16088 (running) created at:
+  testing.(*T).Run()
+      /nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/testing/testing.go:2101 +0x7bc
+  testing.runTests.func1()
+      /nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/testing/testing.go:2585 +0x78
+  testing.tRunner()
+      /nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/testing/testing.go:2036 +0x164
+  testing.runTests()
+      /nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/testing/testing.go:2583 +0x7a0
+  testing.(*M).Run()
+      /nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/testing/testing.go:2443 +0xb38
+  main.main()
+      _testmain.go:250 +0x100
+==================
+--- FAIL: TestHLSOriginRefusesBadTLSBeforeSendingAnything (0.04s)
+    testing.go:1712: race detected during execution of test
+==================
+WARNING: DATA RACE
+Write at 0x00c000182010 by goroutine 41140:
+  holyarrs-tv-proxy-go/internal/media/transport.TestHLSOriginEverySetupPhaseIsBoundedByOneDeadline()
+      /Users/kyle/Desktop/nixos-base/packages/holyarrs-tv-proxy-go/internal/media/transport/origin_test.go:745 +0x504
+  testing.tRunner()
+      /nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/testing/testing.go:2036 +0x164
+  testing.(*T).Run.gowrap1()
+      /nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/testing/testing.go:2101 +0x34
+
+Previous read at 0x00c000182010 by goroutine 43312:
+  holyarrs-tv-proxy-go/internal/media/transport.(*oServer).accept()
+      /Users/kyle/Desktop/nixos-base/packages/holyarrs-tv-proxy-go/internal/media/transport/origin_test.go:57 +0x98
+  holyarrs-tv-proxy-go/internal/media/transport.newOServer.gowrap1()
+      /Users/kyle/Desktop/nixos-base/packages/holyarrs-tv-proxy-go/internal/media/transport/origin_test.go:49 +0x2c
+
+Goroutine 41140 (running) created at:
+  testing.(*T).Run()
+      /nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/testing/testing.go:2101 +0x7bc
+  testing.runTests.func1()
+      /nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/testing/testing.go:2585 +0x78
+  testing.tRunner()
+      /nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/testing/testing.go:2036 +0x164
+  testing.runTests()
+      /nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/testing/testing.go:2583 +0x7a0
+  testing.(*M).Run()
+      /nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/testing/testing.go:2443 +0xb38
+  main.main()
+      _testmain.go:250 +0x100
+
+Goroutine 43312 (finished) created at:
+  holyarrs-tv-proxy-go/internal/media/transport.newOServer()
+      /Users/kyle/Desktop/nixos-base/packages/holyarrs-tv-proxy-go/internal/media/transport/origin_test.go:49 +0x2ec
+  holyarrs-tv-proxy-go/internal/media/transport.TestHLSOriginEverySetupPhaseIsBoundedByOneDeadline()
+      /Users/kyle/Desktop/nixos-base/packages/holyarrs-tv-proxy-go/internal/media/transport/origin_test.go:729 +0x324
+  testing.tRunner()
+      /nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/testing/testing.go:2036 +0x164
+  testing.(*T).Run.gowrap1()
+      /nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/testing/testing.go:2101 +0x34
+==================
+--- FAIL: TestHLSOriginEverySetupPhaseIsBoundedByOneDeadline (0.45s)
+    testing.go:1712: race detected during execution of test
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/media/transport	53.876s
+FAIL

@@ -1,0 +1,10 @@
+[
+ {
+  "id": "H-range-found",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "slots.go",
+  "kind": "hand",
+  "mutation": "if _ = found; !ok {"
+ }
+]

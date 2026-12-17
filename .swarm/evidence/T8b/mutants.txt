@@ -1,0 +1,7 @@
+M1-ascii-tail-only: FAIL failing-assertions=0
+M2-threshold-41: FAIL failing-assertions=292
+M3-eos-ignores-digit: FAIL failing-assertions=1060
+M4-digit-not-reset: FAIL failing-assertions=105
+M5-tail-ignores-run-digit: FAIL failing-assertions=255
+M6-isdigit-to-isnumber: FAIL failing-assertions=213
+M1-ascii-tail-only-compiles: FAIL failing-assertions=381

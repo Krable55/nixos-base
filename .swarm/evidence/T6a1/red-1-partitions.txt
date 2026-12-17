@@ -1,0 +1,17 @@
+--- FAIL: TestPartitionTablePinned (0.00s)
+    partitions_test.go:24: partitions = [{name: policy:{Fresh:0 Stale:0 Timeout:0} entries:0} {name: policy:{Fresh:0 Stale:0 Timeout:0} entries:0} {name: policy:{Fresh:0 Stale:0 Timeout:0} entries:0} {name: policy:{Fresh:0 Stale:0 Timeout:0} entries:0} {name: policy:{Fresh:0 Stale:0 Timeout:0} entries:0} {name: policy:{Fresh:0 Stale:0 Timeout:0} entries:0} {name: policy:{Fresh:0 Stale:0 Timeout:0} entries:0}]
+        want [{name:home policy:{Fresh:120000000000 Stale:86400000000000 Timeout:5000000000} entries:512} {name:browse policy:{Fresh:120000000000 Stale:86400000000000 Timeout:5000000000} entries:64} {name:search policy:{Fresh:300000000000 Stale:3600000000000 Timeout:5000000000} entries:256} {name:shelf policy:{Fresh:300000000000 Stale:3600000000000 Timeout:60000000000} entries:1} {name:title policy:{Fresh:120000000000 Stale:86400000000000 Timeout:5000000000} entries:128} {name:downloads-live policy:{Fresh:5000000000 Stale:120000000000 Timeout:5000000000} entries:1} {name:downloads-slow policy:{Fresh:300000000000 Stale:86400000000000 Timeout:5000000000} entries:2}]
+--- FAIL: TestNewRefusesIncompleteConfig (0.00s)
+    partitions_test.go:46: mono: New = &{[<nil> <nil> <nil> <nil> <nil> <nil> <nil>]}, <nil>; want nil, ErrConfig
+    partitions_test.go:46: wall: New = &{[<nil> <nil> <nil> <nil> <nil> <nil> <nil>]}, <nil>; want nil, ErrConfig
+    partitions_test.go:46: afterfunc: New = &{[<nil> <nil> <nil> <nil> <nil> <nil> <nil>]}, <nil>; want nil, ErrConfig
+    partitions_test.go:46: log: New = &{[<nil> <nil> <nil> <nil> <nil> <nil> <nil>]}, <nil>; want nil, ErrConfig
+    partitions_test.go:46: searchlabel: New = &{[<nil> <nil> <nil> <nil> <nil> <nil> <nil>]}, <nil>; want nil, ErrConfig
+    partitions_test.go:46: titlelabel: New = &{[<nil> <nil> <nil> <nil> <nil> <nil> <nil>]}, <nil>; want nil, ErrConfig
+    partitions_test.go:46: downloadids: New = &{[<nil> <nil> <nil> <nil> <nil> <nil> <nil>]}, <nil>; want nil, ErrConfig
+    partitions_test.go:46: upstream: New = &{[<nil> <nil> <nil> <nil> <nil> <nil> <nil>]}, <nil>; want nil, ErrConfig
+--- FAIL: TestPartitionsBuiltFromTable (0.00s)
+    partitions_test.go:63: partition 0 missing
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/catalog	0.009s
+FAIL

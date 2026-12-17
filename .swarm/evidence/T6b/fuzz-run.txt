@@ -1,0 +1,8 @@
+== 2026-12-05T00:47:16Z go test -run '^$' -fuzz '^FuzzArgs$' -fuzztime 60s ./cmd/holyarrs-tv-proxy-go
+fuzz: elapsed: 0s, gathering baseline coverage: 0/221 completed
+fuzz: elapsed: 1s, gathering baseline coverage: 221/221 completed, now fuzzing with 12 workers
+fuzz: elapsed: 1m0s, execs: 6564180 (103992/sec), new interesting: 316 (total: 537)
+fuzz: elapsed: 1m0s, execs: 6564180 (0/sec), new interesting: 316 (total: 537)
+PASS
+ok  	holyarrs-tv-proxy-go/cmd/holyarrs-tv-proxy-go	60.944s
+]8;;file:///Users/kyle/Desktop/nixos-base/packages/holyarrs-tv-proxy-go/cmd/holyarrs-tv-proxy-go/testdata/argv_oracle.py\argv_oracle.py]8;;\

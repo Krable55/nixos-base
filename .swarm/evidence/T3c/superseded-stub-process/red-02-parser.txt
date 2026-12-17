@@ -1,0 +1,17 @@
+--- FAIL: TestSearchParserEmptyAnswersAreUsable (0.00s)
+    search_test.go:119: movie {"movies":[]}: <nil>, want usable and empty
+    search_test.go:119: movie {"movies":null}: <nil>, want usable and empty
+    search_test.go:119: show {"shows":null}: <nil>, want usable and empty
+    search_test.go:119: show {"shows":[1,"x",null,[],true]}: <nil>, want usable and empty
+    search_test.go:119: movie {"movies":[{"name":"No id"}]}: <nil>, want usable and empty
+--- FAIL: TestSearchParserIDsKindAndOwnership (0.00s)
+    search_test.go:146: ids <nil>, want [movie:603 movie:604 movie:999999999999999999 movie:610]
+--- FAIL: TestSearchParserOwnedAndHiddenItems (0.00s)
+    search_test.go:190: ids [], want [movie:2 movie:3 movie:4 movie:5 movie:6 movie:7 movie:8 movie:9 movie:10 movie:11 movie:12 movie:13 movie:14 movie:15 movie:16 movie:17] (only hidden:true is dropped)
+--- FAIL: TestSearchParserKeepsTheFirstCopyAndTwentyTitles (0.00s)
+    search_test.go:213: <nil> entries, want 20
+--- FAIL: TestSearchParserCopiesOnlyAllowlistedFields (0.00s)
+    search_test.go:232: got <nil>
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/views	0.008s
+FAIL

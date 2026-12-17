@@ -1,0 +1,106 @@
+[
+ {
+  "id": "H-budget-zero",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-later-part",
+  "status": "KILLED",
+  "by": "--- FAIL: TestMoreSniffingBoundaries (0.00s)",
+  "file": "sniff.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-passed-ar",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckPassedHeaders (0.00s)",
+  "file": "check.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-passed-cr",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckPassedHeaders (0.00s)",
+  "file": "check.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-range-found",
+  "status": "INVALID",
+  "why": "internal/media/stream/slots.go:89:14: declared and not used: found",
+  "file": "slots.go",
+  "kind": "hand",
+  "mutation": "if !ok {"
+ },
+ {
+  "id": "H-range-len",
+  "status": "KILLED",
+  "by": "--- FAIL: TestValidRangesAreForwardedVerbatim (0.00s)",
+  "file": "slots.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-range-prefix",
+  "status": "KILLED",
+  "by": "--- FAIL: TestMoreRangeAndWhitespaceBoundaries (0.00s)",
+  "file": "slots.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-semicolon",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckSegmentTypes (0.00s)",
+  "file": "check.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-slash",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-slash-present",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "check.go",
+  "kind": "hand",
+  "mutation": "strings.Count(v, \"/\") > 1"
+ },
+ {
+  "id": "H-soft",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-soft2",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.01s)",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-video-prefix",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCheck (0.07s)",
+  "file": "check.go",
+  "kind": "hand",
+  "mutation": ""
+ }
+]

@@ -1,0 +1,30 @@
+$ go test -count=1 -run "TestOfferV2ReportsMasterOutcome|TestMasterReasonAllowlist" ./internal/media/relay
+# holyarrs-tv-proxy-go/internal/media/relay [holyarrs-tv-proxy-go/internal/media/relay.test]
+internal/media/relay/master_event_test.go:15:8: undefined: MasterEvent
+internal/media/relay/master_event_test.go:18:33: undefined: MasterEvent
+internal/media/relay/master_event_test.go:20:32: undefined: MasterEvent
+internal/media/relay/master_event_test.go:23:18: undefined: MasterEvent
+internal/media/relay/master_event_test.go:35:12: undefined: MasterEvent
+internal/media/relay/master_event_test.go:37:50: undefined: MasterEvent
+internal/media/relay/master_event_test.go:37:72: undefined: MasterSelected
+internal/media/relay/master_event_test.go:39:6: undefined: MasterEvent
+internal/media/relay/master_event_test.go:39:28: undefined: MasterUnusable
+internal/media/relay/master_event_test.go:42:24: undefined: MasterEvent
+internal/media/relay/master_event_test.go:42:24: too many errors
+FAIL	holyarrs-tv-proxy-go/internal/media/relay [build failed]
+FAIL
+$ go test -count=1 -run TestHLSMaster ./internal/server
+--- FAIL: TestHLSMasterLogClasses (0.01s)
+    master_log_test.go:38: selected: logs [], want ["INFO hls: master selected audio"]
+    master_log_test.go:38: no usable variant: logs ["WARNING upstream preview: not_found"], want ["WARNING hls: no usable variant" "WARNING upstream preview: not_found"]
+    master_log_test.go:38: refused: logs ["WARNING upstream preview: not_found"], want ["WARNING hls: master refused: reference" "WARNING upstream preview: not_found"]
+--- FAIL: TestHLSMasterLoggedOncePerRead (0.00s)
+    master_log_test.go:56: master lines 0: []
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/server	0.021s
+FAIL
+difftest/oracle_pin_test.go:13:13: undefined: CheckOracleVersion
+difftest/oracle_pin_test.go:20:15: undefined: oracleBinary
+difftest/oracle_pin_test.go:23:15: undefined: oracleBinary
+FAIL	holyarrs-tv-proxy-go/difftest [build failed]
+FAIL

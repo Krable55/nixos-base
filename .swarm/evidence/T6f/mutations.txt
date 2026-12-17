@@ -1,0 +1,9 @@
+M1-no-selected-event KILLED
+M2-reason-unfiltered KILLED
+M3-unusable-as-refused KILLED
+M4-server-logs-dimensions KILLED
+M5-server-no-unusable-line KILLED
+M6-server-unwired KILLED
+M7-python-path-fallback SURVIVED
+M8-version-prefix-accepted KILLED
+M7-python-path-fallback (rerun after test tightened) KILLED

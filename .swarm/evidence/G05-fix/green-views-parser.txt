@@ -1,0 +1,4 @@
+=== RUN   TestParseDownloadTitle
+--- PASS: TestParseDownloadTitle (0.00s)
+PASS
+ok  	holyarrs-tv-proxy-go/internal/views	0.008s

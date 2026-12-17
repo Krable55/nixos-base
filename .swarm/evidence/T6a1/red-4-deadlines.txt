@@ -1,0 +1,7 @@
+--- FAIL: TestParserPanicIs500 (0.00s)
+    deadline_test.go:100: logs ["ERROR internal error: cache"]
+--- FAIL: TestClosedIs500 (0.00s)
+    deadline_test.go:117: logs ["ERROR internal error: cache"]
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/catalog	0.159s
+FAIL

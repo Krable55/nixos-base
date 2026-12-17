@@ -1,0 +1,36 @@
+--- FAIL: TestReleaseSearchWrite (0.00s)
+    writes_releases_test.go:73: got 500 "HTTP/1.1 500 Internal Server Error\r\nAccess-Control-Allow-Origin: null\r\nCache-Control: no-store\r\nContent-Length: 96\r\nContent-Type: application/json; charset=utf-8\r\nVary: Origin\r\nX-Content-Type-Options: nosniff\r\n\r\n" {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}
+--- FAIL: TestReleaseSearchRefusals (0.00s)
+    writes_releases_test.go:112: {"scope":"movie:0"}: 500 {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}, want bad_request
+    writes_releases_test.go:112: {"scope":"show:90228"}: 500 {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}, want bad_request
+    writes_releases_test.go:112: {"scope":"movie:438631?x"}: 500 {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}, want bad_request
+    writes_releases_test.go:112: {"scope":"movie:438631/"}: 500 {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}, want bad_request
+    writes_releases_test.go:112: {"scope":"download/dl-ZZZ"}: 500 {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}, want bad_request
+    writes_releases_test.go:112: {"scope":438631}: 500 {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}, want bad_request
+    writes_releases_test.go:112: {"scope":"show:90228/season/1/episode/2"}: 500 {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}, want unsupported
+    writes_releases_test.go:112: {"scope":"movie:5"}: 500 {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}, want gone
+    writes_releases_test.go:112: {"scope":"download/dl-0123456789abcdef"}: 500 {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}, want gone
+    writes_releases_test.go:116: got 500 {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}, want not_allowed
+--- FAIL: TestReleaseSearchBucket (0.00s)
+    writes_releases_test.go:147: got 500 "HTTP/1.1 500 Internal Server Error\r\nAccess-Control-Allow-Origin: null\r\nCache-Control: no-store\r\nContent-Length: 96\r\nContent-Type: application/json; charset=utf-8\r\nVary: Origin\r\nX-Content-Type-Options: nosniff\r\n\r\n" {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}
+--- FAIL: TestReleaseReleaseWrites (0.00s)
+    writes_releases_test.go:180: got 500 "HTTP/1.1 500 Internal Server Error\r\nAccess-Control-Allow-Origin: null\r\nCache-Control: no-store\r\nContent-Length: 96\r\nContent-Type: application/json; charset=utf-8\r\nVary: Origin\r\nX-Content-Type-Options: nosniff\r\n\r\n" {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}
+--- FAIL: TestReleasePickDownloadScope (0.00s)
+    writes_releases_test.go:221: got 500 "HTTP/1.1 500 Internal Server Error\r\nAccess-Control-Allow-Origin: null\r\nCache-Control: no-store\r\nContent-Length: 96\r\nContent-Type: application/json; charset=utf-8\r\nVary: Origin\r\nX-Content-Type-Options: nosniff\r\n\r\n" {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}
+--- FAIL: TestReleaseReleaseRefusals (0.01s)
+    writes_releases_test.go:238: /tv/v2/releases/pick {"release":"rl-XYZ"}: 500 {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}, want bad_request
+    writes_releases_test.go:238: /tv/v2/releases/pick {"release":"dl-0123456789abcdef"}: 500 {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}, want bad_request
+    writes_releases_test.go:238: /tv/v2/releases/pick {"release":true}: 500 {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}, want bad_request
+    writes_releases_test.go:238: /tv/v2/releases/pick {"release":"rl-0123456789abcdef"}: 500 {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}, want gone
+    writes_releases_test.go:238: /tv/v2/releases/never {"release":"rl-XYZ"}: 500 {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}, want bad_request
+    writes_releases_test.go:238: /tv/v2/releases/never {"release":"dl-0123456789abcdef"}: 500 {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}, want bad_request
+    writes_releases_test.go:238: /tv/v2/releases/never {"release":true}: 500 {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}, want bad_request
+    writes_releases_test.go:238: /tv/v2/releases/never {"release":"rl-0123456789abcdef"}: 500 {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}, want gone
+    writes_releases_test.go:238: /tv/v2/releases/block-group {"release":"rl-XYZ"}: 500 {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}, want bad_request
+    writes_releases_test.go:238: /tv/v2/releases/block-group {"release":"dl-0123456789abcdef"}: 500 {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}, want bad_request
+    writes_releases_test.go:238: /tv/v2/releases/block-group {"release":true}: 500 {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}, want bad_request
+    writes_releases_test.go:238: /tv/v2/releases/block-group {"release":"rl-0123456789abcdef"}: 500 {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}, want gone
+    writes_releases_test.go:245: got 500 {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}, want not_allowed
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/server	0.040s
+FAIL

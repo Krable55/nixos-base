@@ -1,0 +1,10 @@
+    t8b_scale_test.go:18: letters=   10000 new longToken=  18.417µs  Public=   2.626ms  old longToken=54ms
+    t8b_scale_test.go:18: letters=   20000 new longToken=  36.917µs  Public=5.117917ms  old longToken=216ms
+    t8b_scale_test.go:18: letters=   40000 new longToken=  73.667µs  Public=10.402291ms  old longToken=914ms
+    t8b_scale_test.go:18: letters=   80000 new longToken= 147.584µs  Public=20.578542ms  old longToken=-
+    t8b_scale_test.go:18: letters=  160000 new longToken= 307.083µs  Public=41.429917ms  old longToken=-
+    t8b_scale_test.go:18: letters=  320000 new longToken= 592.042µs  Public=82.985958ms  old longToken=-
+    t8b_scale_test.go:18: letters=  640000 new longToken=  1.1785ms  Public=165.823333ms  old longToken=-
+    t8b_scale_test.go:18: letters= 1280000 new longToken=2.356666ms  Public=328.863125ms  old longToken=-
+    t8b_scale_test.go:18: letters= 2097152 new longToken=3.859875ms  Public=538.92075ms  old longToken=-
+ok  	holyarrs-tv-proxy-go/internal/text	4.837s

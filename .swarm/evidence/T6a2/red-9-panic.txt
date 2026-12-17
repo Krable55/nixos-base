@@ -1,0 +1,7 @@
+--- FAIL: TestPanicBeforeHead (0.00s)
+    panic_test.go:32: reading head: EOF (got "")
+--- FAIL: TestPanicAfterHead (2.01s)
+    panic_test.go:86: no log "ERROR internal error: panic" in ["INFO media: 200" "WARNING connection error"]
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/server	5.942s
+FAIL

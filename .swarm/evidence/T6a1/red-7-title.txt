@@ -1,0 +1,25 @@
+--- FAIL: TestTitleServesFromTitlePartition (0.00s)
+    title_test.go:39: /tv/v2/title/movie:501: status 500, want 200 (body "")
+--- FAIL: TestTitleFinalAbsent (0.00s)
+    title_test.go:61: /tv/v2/title/movie:501: status 500, want 200 (body "")
+--- FAIL: TestTitleHidden (0.00s)
+    title_test.go:81: /tv/v2/title/movie:501: status 500, want 200 (body "")
+--- FAIL: TestTitleOptionalMissingIsPartial (0.00s)
+    title_test.go:97: /tv/v2/title/movie:501: status 500, want 200 (body "")
+--- FAIL: TestTitleUnavailableAndRefused (0.00s)
+    title_test.go:104: /tv/v2/title/movie:501: status 500, want 503 (body "")
+--- FAIL: TestTitleBucket (0.00s)
+    title_test.go:122: /tv/v2/title/movie:1: status 500, want 200 (body "")
+--- FAIL: TestTitleBucketIndependentOfSearch (0.00s)
+    title_test.go:144: /tv/v2/title/movie:501: status 500, want 200 (body "")
+--- FAIL: TestTitleSlots (5.00s)
+    title_test.go:158: no upstream call started
+--- FAIL: TestSeason (0.00s)
+    title_test.go:188: /tv/v2/title/show:601/season/1: status 500, want 200 (body "")
+--- FAIL: TestSeasonRefusals (0.00s)
+    title_test.go:210: status 500, want 429
+--- FAIL: TestDeadlinesTitle (5.00s)
+    title_test.go:220: timed out waiting for waiter timer at start+5s
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/catalog	10.472s
+FAIL

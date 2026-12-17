@@ -1,0 +1,12 @@
+# holyarrs-tv-proxy-go/internal/media/token [holyarrs-tv-proxy-go/internal/media/token.test]
+internal/media/token/revoke_test.go:24:8: tb.Revoke undefined (type *Table has no field or method Revoke)
+internal/media/token/revoke_test.go:30:9: tb.Revoke undefined (type *Table has no field or method Revoke)
+internal/media/token/revoke_test.go:36:8: tb.Live undefined (type *Table has no field or method Live)
+internal/media/token/revoke_test.go:39:8: tb.Revoke undefined (type *Table has no field or method Revoke)
+internal/media/token/revoke_test.go:48:5: tb.Revoke undefined (type *Table has no field or method Revoke)
+internal/media/token/revoke_test.go:62:8: tb.Revoke undefined (type *Table has no field or method Revoke)
+internal/media/token/revoke_test.go:65:15: e.Revoked undefined (type Entry has no field or method Revoked)
+internal/media/token/revoke_test.go:74:5: tb.Revoke undefined (type *Table has no field or method Revoke)
+internal/media/token/revoke_test.go:86:5: tb.RevokeAll undefined (type *Table has no field or method RevokeAll)
+internal/media/token/revoke_test.go:88:5: tb.RevokeAll undefined (type *Table has no field or method RevokeAll)
+internal/media/token/revoke_test.go:88:5: too many errors

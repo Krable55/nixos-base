@@ -1,0 +1,4 @@
+$ tests/pi4-tracked-source.sh
+== pi4-holyarrs-tv-proxy
+tests/pi4-tracked-source.sh: line 16: nix: command not found
+rc=127

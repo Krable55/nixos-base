@@ -1,0 +1,40 @@
+--- FAIL: TestThreeRedirectsAreFollowedEachRevalidatedWithTheRange (0.00s)
+    redirect_test.go:42: status 301 after 0 redirects
+--- FAIL: TestEveryRedirectStatusIsFollowedAndNoOtherIs (0.01s)
+    redirect_test.go:84: 301: &{301 map[Content-Length:[0] Location:[/next]] 0 false 0x7b90eddbd140 0} <nil>
+    redirect_test.go:84: 302: &{302 map[Content-Length:[0] Location:[/next]] 0 false 0x7b90edd0b500 0} <nil>
+    redirect_test.go:84: 303: &{303 map[Content-Length:[0] Location:[/next]] 0 false 0x7b90eddbd780 0} <nil>
+    redirect_test.go:84: 307: &{307 map[Content-Length:[0] Location:[/next]] 0 false 0x7b90ede23b40 0} <nil>
+    redirect_test.go:84: 308: &{308 map[Content-Length:[0] Location:[/next]] 0 false 0x7b90ede22340 0} <nil>
+--- FAIL: TestAFourthRedirectIsRefusedAfterFourConnections (0.00s)
+    redirect_test.go:94: resp=&{302 map[Content-Length:[0] Location:[/again]] 0 false 0x7b90eddbc600 0} err=<nil>, want redirects
+--- FAIL: TestOtherDestinationsAreRefusedBeforeAnyLookupOrConnection (0.04s)
+    redirect_test.go:116: "http://b.googlevideo.com/v": resp=&{302 map[Content-Length:[0] Location:[http://b.googlevideo.com/v]] 0 false 0x7b90edd0b140 0} err=<nil>
+    redirect_test.go:116: "https://evil.test/v": resp=&{302 map[Content-Length:[0] Location:[https://evil.test/v]] 0 false 0x7b90eddbcd40 0} err=<nil>
+    redirect_test.go:116: "https://googlevideo.com.evil/v": resp=&{302 map[Content-Length:[0] Location:[https://googlevideo.com.evil/v]] 0 false 0x7b90eddbd4c0 0} err=<nil>
+    redirect_test.go:116: "https://evilgooglevideo.com/v": resp=&{302 map[Content-Length:[0] Location:[https://evilgooglevideo.com/v]] 0 false 0x7b90ede22d40 0} err=<nil>
+    redirect_test.go:116: "https://u@b.googlevideo.com/v": resp=&{302 map[Content-Length:[0] Location:[https://u@b.googlevideo.com/v]] 0 false 0x7b90edd0bcc0 0} err=<nil>
+    redirect_test.go:116: "https://u:p@b.googlevideo.com/v": resp=&{302 map[Content-Length:[0] Location:[https://u:p@b.googlevideo.com/v]] 0 false 0x7b90ede235c0 0} err=<nil>
+    redirect_test.go:116: "https://b.googlevideo.com:8443/v": resp=&{302 map[Content-Length:[0] Location:[https://b.googlevideo.com:8443/v]] 0 false 0x7b90eddbdbc0 0} err=<nil>
+    redirect_test.go:116: "https://142.250.1.1/v": resp=&{302 map[Content-Length:[0] Location:[https://142.250.1.1/v]] 0 false 0x7b90ede23d00 0} err=<nil>
+    redirect_test.go:116: "//evil.test/v": resp=&{302 map[Content-Length:[0] Location:[//evil.test/v]] 0 false 0x7b90ee1006c0 0} err=<nil>
+    redirect_test.go:116: "https://evil.test\\.b.googlevideo.com/v": resp=&{302 map[Content-Length:[0] Location:[https://evil.test\.b.googlevideo.com/v]] 0 false 0x7b90edbcc740 0} err=<nil>
+    redirect_test.go:116: "https://b.googlevideo.com/a b": resp=&{302 map[Content-Length:[0] Location:[https://b.googlevideo.com/a b]] 0 false 0x7b90ee100180 0} err=<nil>
+    redirect_test.go:116: "/a b": resp=&{302 map[Content-Length:[0] Location:[/a b]] 0 false 0x7b90eddbc500 0} err=<nil>
+    redirect_test.go:116: "\x00": resp=&{302 map[Content-Length:[0]] 0 false 0x7b90ee1008c0 0} err=<nil>
+    redirect_test.go:116: "": resp=&{302 map[Content-Length:[0] Location:[]] 0 false 0x7b90eddbcc80 0} err=<nil>
+    redirect_test.go:116: "https://b.googlevideo.com/v#frag": resp=&{302 map[Content-Length:[0] Location:[https://b.googlevideo.com/v#frag]] 0 false 0x7b90ee21a4c0 0} err=<nil>
+    redirect_test.go:116: "/v#frag": resp=&{302 map[Content-Length:[0] Location:[/v#frag]] 0 false 0x7b90edbcc540 0} err=<nil>
+    redirect_test.go:116: "https://b.googlevideo.com/%zz": resp=&{302 map[Content-Length:[0] Location:[https://b.googlevideo.com/%zz]] 0 false 0x7b90ee21ab00 0} err=<nil>
+    redirect_test.go:116: "/p%": resp=&{302 map[Content-Length:[0] Location:[/p%]] 0 false 0x7b90edbccc40 0} err=<nil>
+    redirect_test.go:116: "/p?q=%1": resp=&{302 map[Content-Length:[0] Location:[/p?q=%1]] 0 false 0x7b90eddbd400 0} err=<nil>
+    redirect_test.go:116: "https:path": resp=&{302 map[Content-Length:[0] Location:[https:path]] 0 false 0x7b90edd0a000 0} err=<nil>
+    redirect_test.go:116: "ftp://b.googlevideo.com/v": resp=&{302 map[Content-Length:[0] Location:[ftp://b.googlevideo.com/v]] 0 false 0x7b90ee21a540 0} err=<nil>
+    redirect_test.go:116: "javascript:alert(1)": resp=&{302 map[Content-Length:[0] Location:[javascript:alert(1)]] 0 false 0x7b90edd0b240 0} err=<nil>
+    redirect_test.go:116: "data:text/plain,x": resp=&{302 map[Content-Length:[0] Location:[data:text/plain,x]] 0 false 0x7b90edbcc640 0} err=<nil>
+    redirect_test.go:116: "https://b.googlevideo.com\\@evil.test/": resp=&{302 map[Content-Length:[0] Location:[https://b.googlevideo.com\@evil.test/]] 0 false 0x7b90edbccac0 0} err=<nil>
+    redirect_test.go:116: "//b.googlevideo.com@evil.test/": resp=&{302 map[Content-Length:[0] Location:[//b.googlevideo.com@evil.test/]] 0 false 0x7b90edd0b900 0} err=<nil>
+    redirect_test.go:116: "https://b.googlevideo.com:443@evil.test/": resp=&{302 map[Content-Length:[0] Location:[https://b.googlevideo.com:443@evil.test/]] 0 false 0x7b90edbcd240 0} err=<nil>
+    redirect_test.go:116: "\r\nX: y": resp=&{302 map[Content-Length:[0] Location:[] X:[y]] 0 false 0x7b90ee21af80 0} err=<nil>
+    redirect_test.go:116: "/v\r\nX: y": resp=&{302 map[Content-Length:[0] Location:[/v] X:[y]] 0 false 0x7b90edbcd880 0} err=<nil>
+    redirect_test.go:116: "https://[::1]/v": resp=&{302 map[Content-Length:[0] Location:[https://[::1]/v]] 0 false 0x7b90edbcdec0 0} err=<nil>

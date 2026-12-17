@@ -1,0 +1,21 @@
+--- FAIL: TestHomeAndPagesUseHomePartition (0.00s)
+    explore_test.go:41: /tv/v2/home?type=all: status 500, want 200 (body "")
+--- FAIL: TestHomeWithoutHead (0.00s)
+    explore_test.go:69: /tv/v2/home?type=movies: status 500, want 503 (body "")
+--- FAIL: TestHomeV1Rows (0.00s)
+    explore_test.go:77: /tv/v1/home: status 500, want 200 (body "")
+--- FAIL: TestHomeV1Unusable (0.00s)
+    explore_test.go:105: /tv/v1/home: status 500, want 503 (body "")
+--- FAIL: TestHomeV1StaleAndAuth (0.00s)
+    explore_test.go:125: /tv/v1/home: status 500, want 200 (body "")
+--- FAIL: TestPartitionIsolation (0.00s)
+    explore_test.go:144: /tv/v2/home?type=all: status 500, want 200 (body "")
+--- FAIL: TestNewPagesUsePlainLoad (0.00s)
+    explore_test.go:176: /tv/v2/new/rows?type=all&page=1: status 500, want 503 (body "")
+--- FAIL: TestDeadlinesHomeFamily (5.00s)
+    explore_test.go:202: timed out waiting for waiter timer at start+5s
+--- FAIL: TestHomeWindowDeadlineIsAbsolute (5.00s)
+    explore_test.go:225: timed out waiting for first waiter
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/catalog	10.169s
+FAIL

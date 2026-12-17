@@ -1,0 +1,128 @@
+[
+ {
+  "id": "A5",
+  "status": "SURVIVED",
+  "by": "",
+  "note": "EQUIVALENT: refunding 0 is a no-op either way"
+ },
+ {
+  "id": "A10",
+  "status": "KILLED",
+  "by": "WARNING: DATA RACE",
+  "note": ""
+ },
+ {
+  "id": "A12",
+  "status": "KILLED",
+  "by": "--- FAIL: TestAllowanceRefundOfMinusOneChangesNothing (0.00s)",
+  "note": ""
+ },
+ {
+  "id": "H17",
+  "status": "SURVIVED",
+  "by": "",
+  "note": "EQUIVALENT: with nothing held the zero record's ticket is 0 and uint64 < 0 is never true"
+ },
+ {
+  "id": "H28",
+  "status": "KILLED",
+  "by": "--- FAIL: TestTokensUseTheURLSafeAlphabetNotStandardBase64 (0.00s)",
+  "note": ""
+ },
+ {
+  "id": "E11",
+  "status": "KILLED",
+  "by": "--- FAIL: TestEveryRedactionPathOfEntryAndSourceIsCalledDirectly (0.00s)",
+  "note": ""
+ },
+ {
+  "id": "E12",
+  "status": "KILLED",
+  "by": "--- FAIL: TestEveryRedactionPathOfEntryAndSourceIsCalledDirectly (0.00s)",
+  "note": ""
+ },
+ {
+  "id": "E15",
+  "status": "KILLED",
+  "by": "--- FAIL: TestEveryRedactionPathOfEntryAndSourceIsCalledDirectly (0.00s)",
+  "note": ""
+ },
+ {
+  "id": "E17",
+  "status": "KILLED",
+  "by": "--- FAIL: TestEveryRedactionPathOfEntryAndSourceIsCalledDirectly (0.00s)",
+  "note": ""
+ },
+ {
+  "id": "E18",
+  "status": "KILLED",
+  "by": "--- FAIL: TestEveryRedactionPathOfEntryAndSourceIsCalledDirectly (0.00s)",
+  "note": ""
+ },
+ {
+  "id": "E19",
+  "status": "KILLED",
+  "by": "--- FAIL: TestEveryRedactionPathOfEntryAndSourceIsCalledDirectly (0.00s)",
+  "note": ""
+ },
+ {
+  "id": "E20",
+  "status": "KILLED",
+  "by": "--- FAIL: TestEveryRedactionPathOfEntryAndSourceIsCalledDirectly (0.00s)",
+  "note": ""
+ },
+ {
+  "id": "E21",
+  "status": "KILLED",
+  "by": "--- FAIL: TestEveryRedactionPathOfEntryAndSourceIsCalledDirectly (0.00s)",
+  "note": ""
+ },
+ {
+  "id": "E22",
+  "status": "SURVIVED",
+  "by": "",
+  "note": ""
+ },
+ {
+  "id": "E23",
+  "status": "INVALID",
+  "note": "",
+  "why": "internal/media/token/entry.go:35:82: unknown field leak in struct literal of type Entry"
+ },
+ {
+  "id": "E26",
+  "status": "KILLED",
+  "by": "--- FAIL: TestSentinelErrorsAreDistinct (0.00s)",
+  "note": ""
+ },
+ {
+  "id": "N2b",
+  "status": "INVALID",
+  "note": "",
+  "why": "internal/media/token/table.go:7:2: \"crypto/rand\" imported and not used"
+ },
+ {
+  "id": "N3b",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentTokensAreIndependentOfTheirMaterial (0.00s)",
+  "note": ""
+ },
+ {
+  "id": "H5b",
+  "status": "KILLED",
+  "by": "--- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.38s)",
+  "note": ""
+ },
+ {
+  "id": "V12b",
+  "status": "KILLED",
+  "by": "--- FAIL: TestRevokeStopsNewUseOfExactlyThatToken (0.00s)",
+  "note": ""
+ },
+ {
+  "id": "E27b",
+  "status": "INVALID",
+  "note": "",
+  "why": "internal/media/token/table.go:8:2: \"crypto/subtle\" imported and not used"
+ }
+]

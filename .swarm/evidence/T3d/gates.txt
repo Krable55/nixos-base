@@ -1,0 +1,7 @@
+== go test ./internal/views (all, count=1): ok 65.755s (run earlier this turn)
+== go test -race (title/season tests except the 5142-case differential)
+ok  	holyarrs-tv-proxy-go/internal/views	50.692s
+== go vet ./...
+vet rc=0
+== gofmt -l internal
+gofmt done

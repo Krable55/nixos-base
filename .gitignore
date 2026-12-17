@@ -2,3 +2,12 @@
 **/secrets/*.dec*
 .direnv/
 **/__pycache__/
+
+# Swarm evidence: the reports, ledgers and the protected-manifest baseline are tracked;
+# the bulk raw fixture dumps they were derived from are not (about 17 MiB of generated
+# differential cases and argv captures). Regenerate with the commands in each report.
+.swarm/evidence/**/out/
+.swarm/evidence/**/out-*/
+.swarm/evidence/**/raw/
+.swarm/evidence/**/cases-*.json
+.swarm/evidence/T6b/red-1-argv.txt

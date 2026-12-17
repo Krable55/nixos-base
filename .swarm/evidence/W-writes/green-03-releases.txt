@@ -1,0 +1,8 @@
+--- PASS: TestReleasesRoute (0.00s)
+--- PASS: TestReleaseSearchWrite (0.00s)
+--- PASS: TestReleaseSearchRefusals (0.01s)
+--- PASS: TestReleaseSearchBucket (0.00s)
+--- PASS: TestReleaseReleaseWrites (0.00s)
+--- PASS: TestReleasePickDownloadScope (0.00s)
+--- PASS: TestReleaseReleaseRefusals (0.01s)
+ok  	holyarrs-tv-proxy-go/internal/server	0.048s

@@ -1,0 +1,11 @@
+--- FAIL: TestParseDownloadTitle (0.00s)
+    downloads_go_test.go:86: ids missing: got <nil>, want &{Kind:movie TMDB:}
+    downloads_go_test.go:86: ids null: got <nil>, want &{Kind:movie TMDB:}
+    downloads_go_test.go:86: show ids null: got <nil>, want &{Kind:show TMDB:}
+    downloads_go_test.go:86: show tmdb is tvdb: got &{Kind:show TMDB:81189}, want &{Kind:show TMDB:}
+    downloads_go_test.go:86: show tmdb is tvmaze: got &{Kind:show TMDB:169}, want &{Kind:show TMDB:}
+    downloads_go_test.go:86: show tmdb int is tvdb: got &{Kind:show TMDB:81189}, want &{Kind:show TMDB:}
+    downloads_go_test.go:86: show tmdb is tvdb int: got &{Kind:show TMDB:81189}, want &{Kind:show TMDB:}
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/views	0.009s
+FAIL

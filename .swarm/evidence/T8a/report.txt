@@ -1,0 +1,108 @@
+T8a — fix F-T8-01 (unbounded artwork buffering under MemoryMax=128M), strict TDD
+Date 2026-12-04. Host aarch64-darwin, go1.26.1. Oracle Python /nix/store/llk2h8rx...-python3-3.14.6.
+Model: claude-opus-5-5 (Opus 5.5), effort medium. No deploy, no commit, no secret read (synthetic key "hak_"+43xB
+in the session scratchpad).
+
+VERDICT
+  F-T8-01 FIXED in Go code only. The T7 hardening-parity gate is untouched (no cmd/Nix/unit/docs edit).
+  Peak RSS of the real binary, 64 concurrent clients x 2 rounds of 5 MiB artwork: 95.7 / 93.3 MiB (two runs), all 128
+  answers full 200s, process alive. Before the fix (T8): 649.4 MiB. Python under the same load: 110.5 MiB.
+
+SCOPE / FILES (sha256 in raw/t8a-files-sha256.txt)
+  modified internal/upstream/upstream.go     (diff: raw/diff-upstream.go.txt, against T8's kept pre-fix copy)
+  modified internal/server/handler.go        (one line: defer resp.Release(); raw/diff-handler.go.txt)
+  new      internal/upstream/{alloc_test,budget_test,readbody_fuzz_test,race_on_test,race_off_test}.go
+  new      internal/server/{artwork_load_test,race_on_test,race_off_test}.go
+  Not touched: cmd, text, route, media, Nix, docs, protected Python.
+
+DESIGN
+  (a) Exact allocation. readBody: a known Content-Length (already checked <= cap) is read into make([]byte, CL) with
+      io.ReadFull. No io.ReadAll doubling. One more byte is then looked for, so a body longer than its claim is still
+      refused, as before. Short body or clean EOF: refused (length mismatch), as before. Read error: ended(), so
+      timeout/unavailable/cancel, as before. Unknown length: JSON keeps ReadAll(LimitReader(cap+1)); a budgeted image
+      reads into one cap+1 buffer. Status, Content-Type, Content-Encoding and duplicate-header checks still run first,
+      unchanged.
+  (b) Byte budget for artwork (no generic semaphore type: an unexported imageBudget in upstream, used only by
+      Client.Image). Config.ImageBudget defaults to DefaultImageBudget = 32 MiB (six capped images). New refuses
+      values below ImageCap+1. Admission happens after the response head and before the body is read. It reserves
+      Content-Length (or cap+1 when unknown). Waiters are served FIFO, so a 5 MiB image is not starved by small ones.
+      A waiter waits under the call context (caller ctx + the existing 5 s call deadline) and is never refused:
+        deadline -> KindTimeout -> 503, the status Python gives a slow upstream
+        caller cancel -> KindUnavailable wrapping context.Canceled (existing behaviour)
+      Every failure after admission (short, broken, over cap, deadline in the read) gives the bytes back.
+      Response.Release is idempotent (sync.Once) and nil-safe.
+  (c) server.artwork: defer resp.Release() runs after p.send. Bytes come back once the body is written, or once the
+      write fails or hits the existing ReplyWrite deadline (10 s). So a TV that leaves frees its share.
+  Sizing: 32 MiB live; with the GC's 2x heap goal, about 64 MiB of heap, leaving ~64 MiB under 128M for the runtime
+  and the rest of the process. 64 conns x a 5 MiB image can no longer be live at once.
+
+TDD EVIDENCE
+  RED (production code unchanged; tests compile against the existing API):
+    raw/red-upstream-alloc.txt    TestKnownLengthIsAllocatedExactly: n=0 -> cap 512 (ReadAll slack).
+    raw/red-server-load.txt       TestArtworkLoadHeapIsBounded (32 then 64 in-process clients, 5 MiB, slow readers):
+                                  live heap grew 483.1 MiB (bound 96 MiB).
+    raw/red-server-release.txt    after upstream budget, before handler Release: TestArtworkReleasesBudgetAfterSend
+                                  "fetch 6: 503"; TestArtworkBudgetFreedWhenClientsLeave "503". Shows waiting (not
+                                  refusing) until the deadline, and why the server must release.
+  GREEN:
+    raw/green-server-artwork.txt  3 runs: heap peak 72.5 / 72.5 / 76.5 MiB (bound 96); release and cancel tests pass.
+    budget_test.go (upstream)     bounded held bodies (16 callers, budget 2 caps: peak 2, none refused); small images
+                                  not serialised (32 x 1000 B held together); unknown length reserves the cap;
+                                  deadline -> KindTimeout under 2 s; cancel -> Canceled; waiters keep no bytes;
+                                  double Release gives no double credit; bytes returned on short/broken/over-cap;
+                                  JSON never waits on the budget; 64-way load heap peak 65.3 MiB.
+  Test-only listener wrapper: in the server tests every client is 127.0.0.1, but a parallel change (F-T8-03,
+  limit.go perSourceConns=16, not mine) caps one source at 16. The load and leave tests use distinctSources, which
+  hides the remote IP, so they model up to 64 hosts against the global MaxConns only.
+
+LOAD PROBE (real static binary, fake upstream: 5 MiB image/jpeg after 0.5 s; T8 tools)
+  raw/tools/run_probe.sh, p5_upstream.py (T8, unchanged), p5_load_t8a.py (T8 p5_load.py, plus it counts resets
+  instead of crashing threads).
+  B  scratch copy with perSourceConns=64 (probe only, models distinct hosts; the only change is that constant):
+       raw/probe-b-persource64-distinct-hosts-model.txt  4: 48.0  16: 78.9  32: 79.4  64: 95.7 MiB, all full 200
+       raw/probe-b2-repeat.txt                            4: 39.4  16: 70.5  32: 88.6  64: 93.3 MiB, all full 200
+       Proxy alive after every load; SIGTERM -> exit 0, pid gone; stderr: listening + shutting down only.
+  A  candidate tree as-is (single loopback source):
+       raw/probe-a-candidate-single-source.txt  16: 79.5 MiB, 32 full 200. At 32/64 clients the per-source cap
+       resets every connection past 16; 80.1 MiB peak; alive; exit 0.
+  T8 reference: Go before the fix 32: 259.3, 64: 649.4 MiB; Python 32: 100.5, 64: 110.5 MiB.
+  So 32 and 64 clients no longer produce >128M of live buffering, and the candidate is not restarted.
+  macOS RSS only; the Pi/cgroup falsification still belongs to T9 (same check as T8 F-T8-01).
+
+GATES (.swarm/evidence/T8a/gates.sh -> raw/gates/*.txt; PYTHON pinned to the 3.14.6 oracle)
+  ok   focused (new tests), race-upstream (the gate run hit the loopback timeout in TestWireRaceManyCallsRotatingKeys,
+       see below; isolated rerun ok: raw/gates/rerun-isolated.txt),
+       race-server-skip-foreign, fuzz FuzzReadBody 60 s (new: old ReadAll verdict == new verdict, same bytes, under
+       one-byte/half readers, budgeted or not; known length never allocates past itself) + an earlier 60 s run
+       (8.2M execs), FuzzPathConfinement 30 s, FuzzBaseURL 30 s, vet, gofmt, CGO_ENABLED=0 build,
+       static linux/arm64 ELF.
+  full module (pinned Python), final: raw/gates/full-module-final.txt rc=0 for all 18 packages with
+       -skip '^TestGuardOrder$'.
+  Failures NOT caused by T8a (recorded, not fixed: out of scope):
+    TestGuardOrder (internal/server): connection reset. Cause: the parallel F-T8-03 perSourceConns=16 in limit.go
+      (the test keeps more than 16 connections open from 127.0.0.1). It passes in the scratch copy with the cap at 64,
+      which includes all T8a changes.
+    Loopback "dial ... i/o timeout" in TestDifferential, TestWireRaceManyCallsRotatingKeys, cmd Listen tests, and
+      the server load test during gate runs at load average 78 (other agents' views.test running). T8's kept pre-fix
+      copy fails TestWireRaceManyCallsRotatingKeys the same way under the same conditions (raw/load-control.txt).
+      In isolation at load ~7: difftest, upstream, cmd and upstream -race all pass. Same class as T8 R-08 / T6d F2.
+    internal/text longtoken tests failed in the first gate run (another agent's in-progress F-T8-02 work, missing
+      testdata). They pass in the final run.
+  Protected Python: raw/protected-hashes.txt; manifest 8c2d1a3b...7fd24b, 73 files, 0 changed.
+
+RESIDUAL / NOTES
+  N-1 A status can differ from Python's under sustained load. If more than 32 MiB of artwork stays in flight past one
+      call's 5 s deadline (several multi-MB images held by slow TVs, up to ReplyWrite 10 s each), the late requests
+      get 503 (timeout); Python would have buffered and answered 200 at higher memory. TV-sized art (~600 KiB) fits
+      about 50 at once, so normal use is unaffected. Accept or tune DefaultImageBudget after T9.
+  N-2 A waiter holds its open upstream connection while it waits (at most MaxConns of them). No extra fds beyond
+      today's worst case.
+  N-3 No debug.SetMemoryLimit was added: that is in cmd, out of scope. Optional.
+  N-4 Pi verification belongs to T9: 32 concurrent 5 MiB fetches against the switched unit; no oom-kill in journalctl
+      and NRestarts unchanged.
+
+PROCESS / FILES
+  Probe processes (fake upstream, hap-a, hap-b) each stopped by exact pid with SIGTERM and waited on; recorded as
+  gone in the probe files. No process of this task remains (pgrep empty).
+  Scratch: /private/tmp/claude-501/s/033748002824/scratchpad/{hap-a,hap-b,modB/,cred/,budget_test.go.hold}.
+  The T8 scratch copy was only read and tested, never edited.

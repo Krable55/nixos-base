@@ -1,0 +1,30 @@
+$ go test -run '^$' -fuzz '^FuzzCanon$' -fuzztime 20s ./difftest
+FAIL
+exit status 1
+FAIL	holyarrs-tv-proxy-go/difftest	21.067s
+exit=0
+$ go test -run '^$' -fuzz '^FuzzInventory$' -fuzztime 20s ./difftest
+fuzz: elapsed: 21s, execs: 680994 (0/sec), new interesting: 80 (total: 177)
+PASS
+ok  	holyarrs-tv-proxy-go/difftest	21.141s
+exit=0
+$ go test -run '^$' -fuzz '^FuzzAdmit$' -fuzztime 20s ./difftest
+fuzz: elapsed: 20s, execs: 763085 (60623/sec), new interesting: 12 (total: 181)
+PASS
+ok  	holyarrs-tv-proxy-go/difftest	20.096s
+exit=0
+$ go test -run '^$' -fuzz '^FuzzRequestBytes$' -fuzztime 20s ./internal/server
+fuzz: elapsed: 21s, execs: 1107216 (0/sec), new interesting: 39 (total: 492)
+PASS
+ok  	holyarrs-tv-proxy-go/internal/server	21.098s
+exit=0
+$ go test -run '^$' -fuzz '^FuzzHLSRoute$' -fuzztime 20s ./internal/media/relay
+fuzz: elapsed: 20s, execs: 260573 (13498/sec), new interesting: 0 (total: 55)
+PASS
+ok  	holyarrs-tv-proxy-go/internal/media/relay	20.102s
+exit=0
+$ go test -run '^$' -fuzz '^FuzzPreviewBody$' -fuzztime 20s ./internal/media/relay
+fuzz: elapsed: 21s, execs: 126212 (0/sec), new interesting: 27 (total: 171)
+PASS
+ok  	holyarrs-tv-proxy-go/internal/media/relay	21.052s
+exit=0

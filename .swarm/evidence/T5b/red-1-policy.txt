@@ -1,0 +1,14 @@
+# holyarrs-tv-proxy-go/internal/media/transport [holyarrs-tv-proxy-go/internal/media/transport.test]
+internal/media/transport/helpers_test.go:260:23: undefined: Config
+internal/media/transport/helpers_test.go:261:9: undefined: Config
+internal/media/transport/helpers_test.go:264:39: undefined: Client
+internal/media/transport/helpers_test.go:266:12: undefined: New
+internal/media/transport/policy_test.go:11:49: undefined: Response
+internal/media/transport/policy_test.go:14:38: undefined: Request
+internal/media/transport/policy_test.go:19:36: undefined: Config
+internal/media/transport/policy_test.go:24:16: undefined: New
+internal/media/transport/policy_test.go:28:15: undefined: New
+internal/media/transport/policy_test.go:28:19: undefined: Config
+internal/media/transport/policy_test.go:28:19: too many errors
+FAIL	holyarrs-tv-proxy-go/internal/media/transport [build failed]
+FAIL

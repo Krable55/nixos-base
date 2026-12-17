@@ -1,0 +1,34 @@
+== 2026-12-05T01:01:24Z rerun after lazy test build (process_test.go) and mutate.py TMPDIR isolation
+== gofmt/vet
+vet ok
+== go test -count=1 -v ./cmd/...
+--- PASS: TestArgs (0.00s)
+--- PASS: TestArgsText (0.00s)
+    args_test.go:365: compared 6048 argv lists with Python: map[D1:25 help:1146 invalid:3999 run:878]
+--- PASS: TestArgsMatchPython (1.61s)
+--- PASS: TestKeyMissingStartsNotReady (0.03s)
+--- PASS: TestKeyRotation (0.01s)
+--- PASS: TestProcessSignals (0.49s)
+--- PASS: TestProcessBindFailure (0.01s)
+--- PASS: TestProcessArgv (0.04s)
+--- PASS: TestProcessClosedStderr (0.01s)
+--- PASS: TestListenPort0AllowedHosts (0.01s)
+--- PASS: TestListenLogsBoundAddress (0.01s)
+--- PASS: TestListenTCP4Only (0.01s)
+--- PASS: TestSignalExitZero (0.01s)
+--- PASS: TestSignalDrainsInFlight (1.61s)
+--- PASS: TestSignalBounded (5.01s)
+--- PASS: TestServeFailureExitsOne (0.00s)
+--- PASS: TestRunLeavesNothing (0.01s)
+--- PASS: FuzzArgs (0.00s)
+PASS
+ok  	holyarrs-tv-proxy-go/cmd/holyarrs-tv-proxy-go	8.884s
+== go test -race -count=3 ./cmd/...
+ok  	holyarrs-tv-proxy-go/cmd/holyarrs-tv-proxy-go	27.021s
+== fuzz 20s
+fuzz: elapsed: 20s, execs: 1988165 (95414/sec), new interesting: 27 (total: 569)
+PASS
+ok  	holyarrs-tv-proxy-go/cmd/holyarrs-tv-proxy-go	20.166s
+(eval):7: no matches found: /private/var/folders/g3/42xsdhn51w5_9314j8xvf9vh0000gn/T/holyarrs-cli-*
+== leftover holyarrs-cli-* dirs in TMPDIR: 0
+== stray binary at module root: none

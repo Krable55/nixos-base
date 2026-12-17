@@ -1,0 +1,40 @@
++(eval):49> go test ./internal/views/ -run 'TestParseDownloadTitle|TestDownloadsGo|TestDownloadsPageGo' '-count=1'
+--- FAIL: TestParseDownloadTitle (0.00s)
+    downloads_go_test.go:70: live 2897: got <nil>, want &{Kind:movie TMDB:52015}
+    downloads_go_test.go:70: show string: got <nil>, want &{Kind:show TMDB:1399}
+    downloads_go_test.go:70: 12 digits: got <nil>, want &{Kind:movie TMDB:999999999999}
+    downloads_go_test.go:70: 12 digit string: got <nil>, want &{Kind:movie TMDB:100000000000}
+    downloads_go_test.go:70: tmdb missing: got <nil>, want &{Kind:movie TMDB:}
+    downloads_go_test.go:70: tmdb null: got <nil>, want &{Kind:movie TMDB:}
+    downloads_go_test.go:70: tmdb zero: got <nil>, want &{Kind:movie TMDB:}
+    downloads_go_test.go:70: tmdb negative: got <nil>, want &{Kind:movie TMDB:}
+    downloads_go_test.go:70: tmdb float: got <nil>, want &{Kind:movie TMDB:}
+    downloads_go_test.go:70: tmdb exponent: got <nil>, want &{Kind:movie TMDB:}
+    downloads_go_test.go:70: tmdb 13 digits: got <nil>, want &{Kind:movie TMDB:}
+    downloads_go_test.go:70: tmdb leading zero: got <nil>, want &{Kind:movie TMDB:}
+    downloads_go_test.go:70: tmdb zero string: got <nil>, want &{Kind:movie TMDB:}
+    downloads_go_test.go:70: tmdb empty: got <nil>, want &{Kind:movie TMDB:}
+    downloads_go_test.go:70: tmdb space: got <nil>, want &{Kind:movie TMDB:}
+    downloads_go_test.go:70: tmdb plus: got <nil>, want &{Kind:movie TMDB:}
+    downloads_go_test.go:70: tmdb newline: got <nil>, want &{Kind:movie TMDB:}
+    downloads_go_test.go:70: tmdb unicode digit: got <nil>, want &{Kind:movie TMDB:}
+    downloads_go_test.go:70: tmdb bool: got <nil>, want &{Kind:movie TMDB:}
+    downloads_go_test.go:70: tmdb object: got <nil>, want &{Kind:movie TMDB:}
+    downloads_go_test.go:70: tmdb prefixed: got <nil>, want &{Kind:movie TMDB:}
+    downloads_go_test.go:80: path ""
+--- FAIL: TestDownloadsGoListedInStageOrder (0.00s)
+    downloads_go_test.go:161: all allowed actions
+         got map[dl-0000000000000001:[pause search cancel] dl-0000000000000002:[pause search cancel] dl-0000000000000003:[pause cancel] dl-0000000000000004:[resume cancel] dl-0000000000000005:[] dl-0000000000000006:[search remove] dl-0000000000000007:[choose remove] dl-0000000000000008:[remove]]
+        want map[dl-0000000000000001:[pause search go cancel] dl-0000000000000002:[pause search go cancel] dl-0000000000000003:[pause go cancel] dl-0000000000000004:[resume go cancel] dl-0000000000000005:[go] dl-0000000000000006:[search go remove] dl-0000000000000007:[choose go remove] dl-0000000000000008:[go remove]]
+--- FAIL: TestDownloadsGoNoMapping (0.00s)
+    downloads_go_test.go:217: dl-0000000000000005: {ID:dl-0000000000000005 Kind:movie Title:Row movie Stage:downloading Label:Downloading Progress:0 Year:0 Covers: Version: Note: Size:0 Speed:0 ETA:<nil> FinishedAt: Poster: To: Actions:0x3efdc4d20c48} (actions []), want {ID:dl-0000000000000005 Kind:movie Title:Row movie Stage:downloading Label:Downloading Progress:0 Year:0 Covers: Version: Note: Size:0 Speed:0 ETA:<nil> FinishedAt: Poster: To:movie:55 Actions:0x3efdc4d20cd8} (actions [go])
+--- FAIL: TestDownloadsGoAsksShownTitlesOnly (0.00s)
+    downloads_go_test.go:243: calls [], want one
+--- FAIL: TestDownloadsPageGoWritesOn (0.00s)
+    downloads_go_test.go:291: calls []
+--- FAIL: TestDownloadsGoPrivacy (0.00s)
+    downloads_go_test.go:322: parsed <nil>
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/views	0.014s
+FAIL
+exit=1

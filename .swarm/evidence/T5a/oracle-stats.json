@@ -1,0 +1,1 @@
+{"ops": 18583, "sequences": 400, "stats": {"get_hit": 1185, "get_miss": 2552, "hold_err_404": 1309, "hold_err_503": 1777, "hold_new": 2100, "hold_reuse": 853, "op_adv": 3682, "op_check": 756, "op_get": 3737, "op_hold": 6039, "op_refund": 688, "op_reusable": 702, "op_take": 1404, "op_ticket": 1575}}

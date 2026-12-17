@@ -1,0 +1,12 @@
+--- FAIL: TestSearchSpecsNamePathAndOrder (0.00s)
+    search_test.go:75: all "Dune%202021": search movie 952a3e8c880bebf8 has no parser
+    search_test.go:75: all "Dune%202021": search show 952a3e8c880bebf8 has no parser
+    search_test.go:75: movies "dune": search movie 562a8afc92d13509 has no parser
+    search_test.go:75: shows "a%26b%3Dc%2Fd": search show f304c8e760b36be4 has no parser
+    search_test.go:75: all "a-b_c.d~e!f*g'h(i)": search movie 045392c846b18923 has no parser
+    search_test.go:75: all "a-b_c.d~e!f*g'h(i)": search show 045392c846b18923 has no parser
+    search_test.go:75: movies "%E3%82%A2%E3%83%8B": search movie 518cf7f67d83baa5 has no parser
+    search_test.go:75: shows "%F0%9F%98%80%F0%9F%98%80": search show 1377fd4d0bfc0c6d has no parser
+    search_test.go:75: movies "%20%20a%20%20b%20": search movie 10401b56c0c8be1e has no parser
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/views	0.007s

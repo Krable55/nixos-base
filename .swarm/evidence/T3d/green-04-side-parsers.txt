@@ -1,0 +1,16 @@
+=== RUN   TestTitleExtrasAreKnownSourcesOnTheirOwnScale
+--- PASS: TestTitleExtrasAreKnownSourcesOnTheirOwnScale (0.00s)
+=== RUN   TestTitleMoreFromIsAPersonARoleAndTitles
+--- PASS: TestTitleMoreFromIsAPersonARoleAndTitles (0.00s)
+=== RUN   TestTitleSecondSpecsFollowTheLeadAndTheLibraryId
+--- PASS: TestTitleSecondSpecsFollowTheLeadAndTheLibraryId (0.00s)
+=== RUN   TestTitleKnownForIsTheLeadsBestKnownMoviesNothingElse
+--- PASS: TestTitleKnownForIsTheLeadsBestKnownMoviesNothingElse (0.00s)
+=== RUN   TestTitleKnownForReadsOwnershipAndPrivacyLikeTheOtherLists
+--- PASS: TestTitleKnownForReadsOwnershipAndPrivacyLikeTheOtherLists (0.00s)
+=== RUN   TestTitleReviewsAreFewFreeOfSpoilersAndCutBetweenWords
+--- PASS: TestTitleReviewsAreFewFreeOfSpoilersAndCutBetweenWords (0.00s)
+=== RUN   TestTitleLibraryIsWordsAndCountsNeverPathsFilesTagsOrPeople
+--- PASS: TestTitleLibraryIsWordsAndCountsNeverPathsFilesTagsOrPeople (0.00s)
+PASS
+ok  	holyarrs-tv-proxy-go/internal/views	0.012s

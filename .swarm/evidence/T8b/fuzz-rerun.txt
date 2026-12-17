@@ -1,0 +1,12 @@
+== FuzzLongTokenRuns
+fuzz: elapsed: 1m12s, execs: 3052021 (13272/sec), new interesting: 7 (total: 168)
+fuzz: elapsed: 1m15s, execs: 3133664 (27222/sec), new interesting: 7 (total: 168)
+fuzz: elapsed: 1m16s, execs: 3133664 (0/sec), new interesting: 7 (total: 168)
+PASS
+ok  	holyarrs-tv-proxy-go/internal/text	76.136s
+== FuzzLongTokenMatchesOld
+fuzz: elapsed: 1m12s, execs: 3068270 (228730/sec), new interesting: 8 (total: 115)
+fuzz: elapsed: 1m15s, execs: 3760267 (230613/sec), new interesting: 12 (total: 119)
+fuzz: elapsed: 1m16s, execs: 3760267 (0/sec), new interesting: 12 (total: 119)
+PASS
+ok  	holyarrs-tv-proxy-go/internal/text	76.099s

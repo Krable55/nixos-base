@@ -1,0 +1,6 @@
+== 2026-12-05T00:45:58Z go test -race -count=3 ./cmd/...
+ok  	holyarrs-tv-proxy-go/cmd/holyarrs-tv-proxy-go	27.443s
+go test -race -count=3 -timeout 500s ./cmd/... 2>&1  6.36s user 1.55s system 27% cpu 28.732 total
+tail -5  0.00s user 0.00s system 0% cpu 28.732 total
+== go test -count=5 ./cmd/... (flake check)
+ok  	holyarrs-tv-proxy-go/cmd/holyarrs-tv-proxy-go	41.662s

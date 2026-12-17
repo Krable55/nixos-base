@@ -1,0 +1,144 @@
+T3d REPORT: title.v2 movie/show and season, Go port of title.py
+================================================================
+Model: Sonnet 5.5 (claude-sonnet-5-5)
+Not committed, not deployed. Nothing outside the T3d scope was edited.
+
+SCOPE
+-----
+Edited only: packages/holyarrs-tv-proxy-go/internal/views/{title,season}*.go,
+internal/views/testdata/title/**, .swarm/evidence/T3d/**.
+Shared view files, search/browse/new/downloads files, go.mod, Python, Nix and docs untouched.
+(popular.go, common.go, model.go, contract and text packages were only read and reused.)
+A transient testdata/fuzz corpus entry written by a failing fuzz run was deleted (see gaps).
+
+FILES (internal/views/)
+-----------------------
+Production (1,144 lines):
+  title.go         boundary (ErrBadKind/ErrBadID/ErrBadSeason), TitleLabeler/NewTitleLabeler,
+                   TitleMainSpec, TitleSpecs, TitleFinal
+  title_parse.go   primitives (titleWhole, titleNumber, titleDay, titleSameNumber), TitleDetails and
+                   its parts, titleDetails parser (movie/show page)
+  title_side.go    extras scores, more-from, lead's known_for, reviews, library parsers, titleSecond
+  title_build.go   TitleBytes, TitleResponse, TitlePage, rows, size fit
+  season.go        SeasonBytes, SeasonEpisode, SeasonResponse, SeasonPage, episode/files parsers
+Tests (3,416 lines):
+  title_support_test.go, title_spec_test.go, title_prim_test.go, title_page_test.go,
+  title_side_test.go, title_build_test.go, title_fit_test.go, season_test.go,
+  title_privacy_test.go, title_diff_test.go, title_known_test.go, title_fuzz_test.go
+testdata/title/: movie, show, library_movie, library_show, episodes, season, extras, more_from,
+  reviews, people (.json live-shape fixtures); gen_fixtures.py, gen_title_common.py, gen_golden.py
+  (oracle generator, python3 -I -B), golden.json.gz (5,142 cases, 10,214 bodies, 7,806 routes,
+  2,500 labels, 1,280 primitives).
+
+RED / GREEN (strict vertical slices; files in .swarm/evidence/T3d/)
+-------------------------------------------------------------------
+ 1 specs/labels/boundary   red-01 -> green-01   (first draft referenced later slices; kept as
+                                                  superseded-red-01-..., slice rewritten, RED re-run)
+ 2 primitives              red-02 -> green-02
+ 3 title page parser       red-03 -> green-03
+ 4 side parsers            red-04 -> green-04
+ 5 builder                 red-05 -> green-05   (attempt 1 failed: test expected a similar row for
+                                                  the show, whose fixture has none; test fixed)
+ 6 size fit                red-06 -> green-06   (attempts 1 and 2 failed: test compared size to
+                                                  len(body), then live to partial size; test fixed)
+ 7 season                  red-07 -> green-07   (attempt 1 failed: test expected "BluRay", Python
+                                                  gives "Blu Ray"; test fixed)
+ 8 privacy matrix          green-08             (written after production; no RED)
+ 9 differential            green-09 (diff-first-run.txt: generator bug, shared dict, not Go)
+10 known_for divergence    green-10, green-11   (green-11: tests added to kill mutants M22, M117)
+All RED outputs are build failures ("undefined"), never a stub. Honest notes:
+ * Slice 5: I wrote the fit code (titleFit/titleTrim/titleWithin/TitleBytes) before its test.
+   I deleted it, wrote title_fit_test.go first, saw RED, then re-added it.
+ * Privacy, differential, fuzz and mutation layers verify finished code; they have no RED.
+   The mutation layer is their check: 188 mutants killed.
+
+DIFFERENTIAL (Python title.py/newpop.py/explore.py/search.py, unchanged, run -I -B, vs Go)
+-------------------------------------------------------------------------------------------
+Golden: 5,142 title+season cases, 0 oracle errors. Result: 0 differences.
+  title:  2,223 answered, 112 Missing, 557 Rejected (503)   season: 1,396 answered, 95 Missing, 759 Rejected
+  Each answered case: canonical-JSON sha256 (integral floats as ints) AND the exact encoded size
+  (3,619 compared) AND loader call parity (part names and paths, every call, in order).
+  Sources: title live 221 / partial 1,094 / stale 908; season live 320 / partial 774 / stale 302.
+  Inputs: live-shape fixtures and every subset of their optional parts; each optional part as 404,
+  400, 500, stale and old; 800 mutated fixtures; 1,100 synthetic bodies; hidden/wrong/missing pages;
+  cap-boundary cases (cap-1, cap, cap+1 for every list); 1,262 size-gate cases (250 land exactly on
+  their limit; 17 title trim levels, 33 season ladder steps); hostile text, junk types, huge numbers.
+  Routes: 7,806 (title 141 accepted / 3,049 refused; season 154 / 4,462), all agree with title.target.
+  Labels: 2,500 keyed digests identical. Primitives: 1,280 JSON values (whole, number, day) identical.
+  Size conversion: Go limit = Python limit - 2*integral floats; Go body counted as
+  len - 3*count( , ) + 2*floats.
+Privacy scans (title_privacy_test.go): poison routes, payload x field matrix, error echo, and a
+reflect check that no key-like field exists in any response type; all pass.
+
+FUZZ (timed; seeds are the fixtures)
+------------------------------------
+  FuzzTitlePage     90 s   2.0 M execs   pass
+  FuzzSeasonPage    60 s   2.3 M execs   pass
+  FuzzTitleBoundary 60 s   8.2 M execs   pass
+Invariants: no panic; only ErrMissing/ErrUnavailable; no input echoed in an error; body within the
+limit, decodes, and holds no folder_path/RelativePath/ReleaseName/trailer_key/youtube.
+
+MUTATION (scratch copies, 4 workers; mutation-matrix.txt, mutate.py, mutate-run*.log)
+-------------------------------------------------------------------------------------
+198 mutants: 188 compiled and killed, 10 equivalent (documented below), 0 survived unexplained,
+0 compile failures left.
+ Run 1: 182 killed, 1 equivalent, 10 survived, 5 did not compile.
+ Fixes: M22 (final path accepts any region) and M117 (empty object truthy) killed by new tests.
+ M17, M42, M125, M172 rewritten as valid mutants and killed on re-run. M31 rewritten, survived.
+Equivalents:
+  M31  Decode never yields an unparsable json.Number; an infinite one fails the range check anyway
+  M35  a character wider than one byte fails the digit/dash byte checks that follow
+  M68, M136, M169, M176  value 0 vs unset: the field is omitempty, so both encode the same
+  M79  titleID 0 is the same as no library id
+  M157 the type switch already separates *titleKnown from *TitleLibrary
+  M158 rows never exceed 18 items, so trims at 18, 19 and 20 encode identically
+  M190 count from the parsed list equals count from the listed list (nothing is cut before encoding)
+
+GATES (gates.txt)
+-----------------
+  go test ./internal/views -count=1: ok (65.8 s, whole package, incl. 5,142-case differential)
+  go test -race (all title/season tests EXCEPT the 5,142-case differential): ok
+  go vet ./...: clean      gofmt -l internal: clean
+  Fuzz: see above. Mutation: see above.
+  Not run: -race on the big differential (about 10x slower, code is single-threaded; run it alone
+  if wanted).  Not run: go test ./... for other packages (outside scope).
+
+API HANDOFF (package views)
+---------------------------
+  NewTitleLabeler(key []byte) TitleLabeler      "title <stage> <16 hex>", HMAC of kind:ident; copies key
+  TitleLabeler func(stage, kind, ident string) string
+  TitleMainSpec(kind, ident, label) (Spec, error)
+  TitleSpecs(kind, ident, label) ([]Spec, error)     page, extras, more-from, reviews, in this order
+  TitleFinal(path string) bool    the Loader MUST answer Part{Value: Absent{}} for a 404/400 on a path
+                                  where this is true, and leave other paths' 404/400 as a hole
+  TitlePage(kind, ident, label, load) (*TitleResponse, []byte, error)
+  SeasonPage(ident, season, label, load) (*SeasonResponse, []byte, error)
+  TitleBytes, SeasonBytes = 120 KiB
+  Errors: ErrBadKind, ErrBadID, ErrBadSeason (input refused before load), ErrNoLabeler,
+          ErrMissing (no such title/season or hidden), ErrUnavailable (no usable page/season;
+          the caller picks 429 vs 503 and sets the media/other relay), plus existing shared errors.
+  The second-stage specs (people, library, season, files) are built inside TitlePage/SeasonPage;
+  TitlePage makes two Loader calls, SeasonPage two (page, then season+files), matching Python.
+  Response bodies come from contract.Encode; callers write the returned bytes as is.
+  No private trailer descriptor is exposed: the YouTube key is never read (TitleTrailer is
+  name/type/official only; the Python preview route fetches /api/v1/trailer/... separately), so
+  T6/T5c need none from this task. A reflect test proves no key-like field exists.
+
+GAPS AND DECISIONS
+------------------
+1. known_for strictness (deliberate divergence from Python). Python reads the lead's known_for
+   through search.Search.item, which keeps markup, URLs and credential-like text in a name. Go reads
+   it like every other title text (popularTitle): markup stripped, private-looking text dropped.
+   The parity corpus cleans known_for text on both sides (clean_known in the generator);
+   title_known_test.go pins the Go behavior. Decide whether Python should be tightened too.
+   Also: the shared private-text rule does not flag e.g. "sk_live_..." (same as Python); a T-level
+   decision, not changed here.
+2. Season with an impossible limit: Python's trim loop never ends; Go returns ErrUnavailable.
+3. Title with an impossible limit: Go returns the one-item floor over the limit, as Python's
+   explore.fit does (a fuzz invariant that assumed otherwise was wrong and was corrected; the
+   fuzz limit now starts above the floor). Production limits (120 KiB) are never near it.
+4. No "building" state exists in title.v2; a non-usable main value is ErrUnavailable.
+5. Python accepts NaN/Infinity in JSON; Go's shared Decode refuses them (a Decode concern).
+6. Size parity assumes Python's integral-float ".0" and U+2028/2029 rendering are converted as
+   described; the differential proves this for the corpus.
+7. Race run excludes the big differential (see gates).

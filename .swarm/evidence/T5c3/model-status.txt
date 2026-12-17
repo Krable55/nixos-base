@@ -1,0 +1,22 @@
+model: claude-opus-5-5 (Opus 5.5), /effort medium set at session start (local-command-stdout: 'Set effort level to medium')
+Fri Dec  4 19:21:45 UTC 2026
+go version go1.26.1 darwin/arm64
+ M packages/holyarrs-tv-proxy.nix
+ M packages/holyarrs-tv-proxy/explore.py
+A  packages/holyarrs-tv-proxy/newpop.py
+MM packages/holyarrs-tv-proxy/proxy.py
+ M packages/holyarrs-tv-proxy/search.py
+MM tests/holyarrs-tv-proxy/explore_support.py
+A  tests/holyarrs-tv-proxy/new/page0.json
+A  tests/holyarrs-tv-proxy/new/page1.json
+A  tests/holyarrs-tv-proxy/test_new.py
+ M tests/holyarrs-tv-proxy/test_runtime_v2.py
+ M tests/holyarrs-tv-proxy/test_search.py
+ M tests/holyarrs-tv-proxy/test_search_routes.py
+?? packages/holyarrs-tv-proxy/downloads.py
+?? packages/holyarrs-tv-proxy/title.py
+?? tests/holyarrs-tv-proxy/downloads_support.py
+?? tests/holyarrs-tv-proxy/test_downloads.py
+?? tests/holyarrs-tv-proxy/test_search_people.py
+?? tests/holyarrs-tv-proxy/test_title.py
+?? tests/holyarrs-tv-proxy/title_support.py

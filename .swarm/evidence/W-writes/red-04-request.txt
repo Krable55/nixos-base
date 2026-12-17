@@ -1,0 +1,29 @@
+--- FAIL: TestRequestAddWrites (0.00s)
+    writes_request_test.go:66: got 500 "HTTP/1.1 500 Internal Server Error\r\nAccess-Control-Allow-Origin: null\r\nCache-Control: no-store\r\nContent-Length: 96\r\nContent-Type: application/json; charset=utf-8\r\nVary: Origin\r\nX-Content-Type-Options: nosniff\r\n\r\n" {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}
+--- FAIL: TestRequestAskWrites (0.00s)
+    writes_request_test.go:119: got 500 "HTTP/1.1 500 Internal Server Error\r\nAccess-Control-Allow-Origin: null\r\nCache-Control: no-store\r\nContent-Length: 96\r\nContent-Type: application/json; charset=utf-8\r\nVary: Origin\r\nX-Content-Type-Options: nosniff\r\n\r\n" {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}
+--- FAIL: TestRequestRefusals (0.01s)
+    writes_request_test.go:160: bad mode: 500 {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}, want bad_request
+    writes_request_test.go:160: bad title: 500 {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}, want bad_request
+    writes_request_test.go:160: person title: 500 {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}, want bad_request
+    writes_request_test.go:160: movie with show keys: 500 {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}, want bad_request
+    writes_request_test.go:160: show add without show keys: 500 {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}, want bad_request
+    writes_request_test.go:160: show ask without scope: 500 {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}, want bad_request
+    writes_request_test.go:160: movie ask with scope: 500 {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}, want bad_request
+    writes_request_test.go:160: ask with add keys: 500 {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}, want bad_request
+    writes_request_test.go:160: bad season enum: 500 {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}, want bad_request
+    writes_request_test.go:160: bad scope enum: 500 {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}, want bad_request
+    writes_request_test.go:160: text folder: 500 {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}, want bad_request
+    writes_request_test.go:160: malformed handle: 500 {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}, want bad_request
+    writes_request_test.go:160: rules handle as folder: 500 {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}, want gone
+    writes_request_test.go:160: show folder for a movie: 500 {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}, want gone
+    writes_request_test.go:160: unknown handle: 500 {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}, want gone
+    writes_request_test.go:160: ask while the panel adds: 500 {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}, want conflict
+    writes_request_test.go:164: got 500 {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}, want not_allowed
+--- FAIL: TestRequestUpstreamMapping (0.00s)
+    writes_request_test.go:203: got 500 {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}, want already_in_library
+--- FAIL: TestRequestInvalidates (0.00s)
+    writes_request_test.go:229: got 500 {"schema_version":1,"error":{"code":"internal","message":"The proxy failed.","retryable":false}}, want conflict
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/server	0.033s
+FAIL

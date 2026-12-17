@@ -1,0 +1,26 @@
+== final gates Fri Dec  4 19:42:57 UTC 2026
+== gofmt -l
+== go vet ./internal/media/...
+vet ok
+== go test -count=1 -v relay (summary)
+40
+ok  	holyarrs-tv-proxy-go/internal/media/relay	0.075s
+== race -count=3
+ok  	holyarrs-tv-proxy-go/internal/media/relay	2.996s
+== CGO_ENABLED=0 go build ./...
+build ok
+== go test -count=1 ./... (module)
+ok  	holyarrs-tv-proxy-go/internal/cache
+ok  	holyarrs-tv-proxy-go/internal/contract
+ok  	holyarrs-tv-proxy-go/internal/hls
+ok  	holyarrs-tv-proxy-go/internal/media/relay
+ok  	holyarrs-tv-proxy-go/internal/media/source
+ok  	holyarrs-tv-proxy-go/internal/media/stream
+ok  	holyarrs-tv-proxy-go/internal/media/token
+ok  	holyarrs-tv-proxy-go/internal/media/transport
+ok  	holyarrs-tv-proxy-go/internal/ratelimit
+ok  	holyarrs-tv-proxy-go/internal/route
+ok  	holyarrs-tv-proxy-go/internal/ssrf
+ok  	holyarrs-tv-proxy-go/internal/text
+ok  	holyarrs-tv-proxy-go/internal/upstream
+ok  	holyarrs-tv-proxy-go/internal/views

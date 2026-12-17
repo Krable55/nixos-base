@@ -1,0 +1,173 @@
+T5b go-media-transport: DNS/IP/TLS/redirect confinement
+=======================================================
+
+Model: Sonnet 5.5 (claude-sonnet-5-5), Claude Code CLI. Date 2026-12-04.
+Scope kept: packages/holyarrs-tv-proxy-go/internal/media/transport/** and .swarm/evidence/T5b/** only.
+Not touched: go.mod/go.sum, other Go packages, protected Python paths/tests (SHA-256 before == after, see
+protected-sha-before.txt and gates.txt), Nix, docs. No commit, no deploy, no real external request (every
+network object is an in-memory fake; the oracle drives Python with fake resolver/connector/sockets).
+
+FILES
+-----
+Production (5 files, 555 lines):  errors.go client.go hop.go head.go body.go
+Tests (11 files):                 helpers_test.go memconn_test.go policy_test.go dial_test.go redirect_test.go
+                                  cancel_test.go privacy_test.go purity_test.go differential_test.go fuzz_test.go
+                                  boundary_test.go          (71 test/fuzz functions)
+Data:   testdata/corpus.json (2.8 MB, 3000 Python-recorded cases; regenerate with
+        python3 -I -B .swarm/evidence/T5b/oracle.py <repo> <path> 3000)
+Evidence: .swarm/evidence/T5b/{oracle.py, mutate.py, red-*, green-*, gates.txt, fuzz-run.txt, mutation-*.json, ...}
+
+DESIGN (what it does)
+---------------------
+* Policy is internal/ssrf's, not duplicated: ParseVideoURL (host family, :443 only, no userinfo/fragments/IP
+  literals, printable ASCII), Video.Redirect (urljoin semantics), SelectAddress/Public (special-purpose table,
+  "every answer must be public", first answer of the wanted ip= family). Added on top: reject '#' and any '%'
+  not followed by two hex digits in the URL and in every Location.
+* Open(ctx, Request{URL, Range}) loops at most 4 times (ssrf.MostRedirects+1). Each hop: re-parse -> resolve via
+  the injected Resolver (network "ip", all answers) -> SelectAddress -> Dialer.DialContext("tcp", "<IP>:443") ->
+  tls.Client with a CLONE of the caller's config forced to ServerName=<original host>, InsecureSkipVerify=false,
+  NextProtos=[http/1.1], MinVersion>=TLS1.2 -> hand-written request (exactly Host[,Range],Accept-Encoding:
+  identity,User-Agent: holyarrs-tv-proxy/1; byte-identical to Python's) -> head read capped at 64 KiB / 100 headers.
+* No http.Transport, no env proxy, no net.Lookup*/DefaultResolver/Dial, no HTTP/2, no compression, no
+  caller-supplied headers except one validated Range. Purity tests scan the source for all of these.
+* One setup deadline (default 5 s, Python's SETUP_TIMEOUT) spans all hops. Resolver and Dialer calls are
+  abandoned when it ends (late connections are closed). After the head arrives, the body lives under the CALLER's
+  context only; cancellation or deadline closes the connection and unblocks a blocked Read.
+* Errors are one *Error type whose text is a fixed word (destination, redirects, address, no address, resolve,
+  dial, tls, request, response, read, timeout, canceled); the unwrap chain can only reach
+  context.Canceled / DeadlineExceeded / os.ErrDeadlineExceeded. Dependency error text is never passed on.
+
+RED / GREEN (strict vertical slices; no stub-first symbols; each RED is a real failing run)
+--------------------------------------------------------------------------------------------
+ 1 policy        red-1-policy.txt (build fails: Config/New/Client/Request/Response undefined)  ->
+                 green-1-policy.txt. URL/escape/fragment/userinfo/port refusals, Python address table,
+                 empty/failed lookups, IP-family selection, Range validation.
+ 2 dial/TLS/head red-2-dial-tls-response.txt (13 failing: Open stopped at "dial"), red-2b (IP-param test moved
+                 here) -> green-2-dial-tls-response.txt. Found while going green: header name "X Y" was accepted
+                 by textproto (token check added); net.Pipe deadlocked TLS alerts (see gaps: harness history).
+ 3 redirects     red-3-redirects.txt (every 3xx returned as final) -> green-3-redirects.txt.
+ 4 cancel/leaks  red-4-cancel.txt (Read after Close still returned buffered bytes: closed flag added) ->
+                 green-4-cancel.txt (15x -race). Race detector and a flake found two REAL production bugs:
+                 a pre-cancelled context still started the resolver goroutine (fixed in call()), and the socket
+                 deadline and context timer fire together so a read could be classified "response" instead of
+                 "timeout" (failure() now also compares the clock to the deadline).
+ 5 privacy/purity green-5-privacy-purity.txt. No RED possible: these characterise behaviour the earlier slices
+                 already implemented; their teeth are proven by the mutation matrix (E*, B3*, H4*, source-scan
+                 mutants) rather than by a failing run.
+ 6 differential  red-6-differential.txt. The corpus found two parity bugs, fixed test-first:
+                 (a) red-7-fourth-location-order.txt -> green-7: Python only checks the LAST allowed answer's
+                     Location for non-empty+printable, never parses it; Go now returns "destination" only for an
+                     empty/unprintable one and "redirects" otherwise. (My first fix validated it fully; the
+                     differential showed that was wrong and I corrected the test to Python's real behaviour.)
+                 (b) red-8-boundaries-before-fixes.txt -> green-8-boundaries.txt: header lines longer than 4 KiB
+                     were refused (Python allows 64 KiB per line): reader buffer is now 64 KiB.
+ 7 boundaries    boundary_test.go added after the first mutation run exposed unkilled mutants (hex/printable/
+                 Range boundaries, header-count and size boundaries, bare-LF, token table over all 256 bytes,
+                 late-answer-after-deadline, request-write failure, failed answers hang up, context release).
+
+DIFFERENTIAL (Python 3.11.9, unchanged media.py run with -I -B; differential-final.txt)
+-----------------------------------------------------------------------------------------
+3000 cases drive the real media.Relay.open with a fake resolver/connector/socket and canned HTTP answers,
+recording outcome AND the full trace (hosts resolved, (address, host) connected, request target/Host/Range/
+header names, status, headers, length, chunked). The Go side replays the same DNS answers (incl. rebinding
+sequences and multi-answer order) and responses through the fake TLS origins and compares everything.
+Classes: ok 349, ok-with-redirects 281, refused destination 1427, address 227, no address 511, redirects 64,
+resolve failure 111, malformed answer 30. Stable over 10 repeated runs.
+Result: identical on every case except documented, Go-stricter deviations (each asserted: tagged, Python accepted
+or got further, Go refuses, Go's trace is a strict prefix of Python's):
+   fragment 122    '#...' refused (Python ignores fragments)
+   escape 124      malformed % escape refused (Python passes it through)
+   scheme-nohost 34  "https:path" refused (ssrf fails closed; Python's urljoin resolves it)
+   table 113       192.0.0.0/24, 192.31.196.0/24, 192.52.193.0/24, 192.88.99.0/24, 192.175.48.0/24, 64:ff9b:1::/48,
+                   3fff::/20, 5f00::/16 refused (Go's table is a superset of Python's ipaddress rules; reason can
+                   differ: "address" vs Python's "no address" when a refused answer spoils a family mismatch)
+
+FUZZ (fuzz-run.txt)
+-------------------
+FuzzOpenURL 1.78 M execs (two runs), FuzzRedirectChain at least 0.27 M execs with recorded counts (more in
+unrecorded runs), plus seeds 100x under -race. Invariants listed in
+fuzz-run.txt (public IP literal :443 only, <=4 dials, SNI/host in the family, fixed error words, exact header set).
+
+MUTATION (scratch copies; mutate.py; mutation-results.json + mutation-results-addendum.json)
+--------------------------------------------------------------------------------------------
+184 mutants over errors.go client.go hop.go head.go body.go (thresholds, boundaries, every request literal,
+TLS settings, error reasons/mapping, redirect statuses, limits, header/token tables, context wiring, cleanup).
+ * 173 killed by tests, 1 killed by go vet (H6h self-assignment), 1 (H17) killed in the addendum run after its
+   target code was refactored = 175 of 175 valid non-equivalent mutants killed. 0 compile failures in the final run.
+ * 9 survivors, all pre-declared EQUIVALENT with the reason in mutate.py:
+   C7  i+=2 vs i+=1 after a valid escape (the two hex digits can never be '%')
+   H3  call() returns nil instead of ctx.Err(): failure() re-derives the same reason from the contexts
+   H4d setup.Err() clause dropped: setup only ends by its deadline or caller cancel (handled first)
+   H4e Before->After at the exact deadline nanosecond
+   H8  HandshakeContext -> Handshake: socket deadline and AfterFunc enforce the same deadline
+   H12a SetDeadline(dl) removed: the AfterFunc closes the connection at that deadline
+   R3b two-byte non-CRLF line ends the block early; the same bytes are refused by parseHead anyway
+   R4i ReadLine error ignored: http.ReadResponse refuses the same bytes
+   R5w c<0x80 guard in token(): a high byte can never equal an ASCII tchar
+ * Run 1 (mutation-log-run1.txt, discovery) had 164 killed / 14 survived / 5 invalid; its survivors drove the
+   boundary tests, two deterministic-timing tests, and the lookup/connect error-propagation refactor.
+
+API HANDOFF FOR T5c
+-------------------
+  import "holyarrs-tv-proxy-go/internal/media/transport"
+  c, err := transport.New(transport.Config{Resolver, Dialer, TLS *tls.Config /*trust only; may be nil*/, Setup time.Duration /*0 = 5s*/})
+  resp, err := c.Open(ctx, transport.Request{URL: entry.URL, Range: rangeHeaderOrEmpty})
+  Resolver: LookupNetIP(ctx, "ip", host) ([]netip.Addr, error)   -> *net.Resolver satisfies it (use PreferGo:true,
+            Dial to 192.168.50.9 / 192.168.50.1 per D4)
+  Dialer:   DialContext(ctx, "tcp", "<ip literal>:443")            -> *net.Dialer satisfies it; it is never given a name
+  Response{Status int; Header map[string][]string /*as received, duplicates kept, canonical keys*/;
+           ContentLength int64 /*-1 unknown or chunked*/; Chunked bool; Body Body; Redirects int}
+  Body: io.ReadCloser + SetReadDeadline(t) (use for the 20 s idle timeout; its error is ErrTimeout wrapping
+        os.ErrDeadlineExceeded). Close() hangs up immediately and never drains. Read after Close fails (ErrRead).
+        io.EOF and io.ErrUnexpectedEOF are passed through unchanged (short body = ErrUnexpectedEOF).
+        Cancelling the ctx given to Open (not just the 5 s setup) closes the body: pass the request/stream context.
+  Errors: errors.Is(err, transport.ErrDestination|ErrRedirects|ErrAddress|ErrNoAddress|ErrResolve|ErrDial|ErrTLS|
+        ErrRequest|ErrResponse|ErrRead|ErrTimeout|ErrCanceled); errors.Is(err, context.DeadlineExceeded/Canceled)
+        also holds for timeout/canceled. err.Error() is always one of those fixed words (safe to log).
+  Python check() parity is T5c's job and needs only what is exposed: status, Header["Content-Type"] count/value,
+        Header["Content-Encoding"], Header["Transfer-Encoding"] + Header["Content-Length"] counts (BOTH are kept in
+        Header even when Go's parser treats the answer as chunked), ContentLength, Header["Content-Range"/
+        "Accept-Ranges"]. Open returns non-redirect statuses (200, 206, 404, 300, 304, ...) untouched.
+  Refused before the caller sees them: 1xx answers, header names that are not tokens, conflicting duplicate
+        Content-Length, unknown Transfer-Encoding, head > 64 KiB or > 100 headers (all ErrResponse).
+  Exported surface is exactly New, Client.Open, Error.{Error,Unwrap,Is}; purity_test pins it.
+
+GATES (gates.txt, run on the frozen source; source SHA list in source-sha256-at-final-matrix.txt matches)
+------------------------------------------------------------------------------------------------------
+  gofmt -l                                   clean
+  go vet ./internal/media/transport/         ok
+  CGO_ENABLED=0 go build ./...               ok
+  CGO_ENABLED=0 go test -count=1 -cover      ok, coverage 99.5% of statements
+  go test -race -count=1 (and -count=5)      ok
+  go test -count=1 ./... (whole module)      ok (all 11 packages)
+  protected media.py / test_media.py / test_preview.py SHA-256 unchanged
+
+GAPS AND RISKS (honest)
+-----------------------
+ 1. One FuzzRedirectChain run on the final source ended "FAIL / exit status 1"; I had truncated the output with
+    tail, no crasher was saved, and it did not reproduce in 6 later fuzz runs (execs recorded for 2 of them: 97,776 and 77,089) or 100 race
+    runs of the seeds. Unexplained and unreproduced. Re-run it before relying on it.
+ 2. Slice 5 (privacy/purity) had no RED run (characterisation tests); justified only by the mutation results.
+ 3. Harness history: net.Pipe deadlocked TLS alerts, a loopback-TCP fake then stalled connects intermittently
+    (~1 in 3000, seen as 5 s timeouts); both were test-infrastructure faults, replaced by memconn_test.go (in-memory,
+    unbounded buffers, deadline support). The production code was not changed for them.
+ 4. Not exercised: a real net.Resolver/net.Dialer, real Googlevideo certificates, real system roots. T7 must make
+    sure the pure-Go (CGO_ENABLED=0) build finds a CA bundle on the Pi (SSL_CERT_FILE or standard paths) and that
+    the unit's resolvers 192.168.50.9 / .1 are reachable; TLS verification against the original host is proven
+    only with a test CA.
+ 4b. TLS 1.2 floor and "http/1.1 only" are asserted against fake servers; a server that ignores ALPN is accepted
+    (it must still speak HTTP/1.x or the head parse refuses it).
+ 5. Strictness beyond Python (all fail-closed, listed above plus): head cap 64 KiB total, 1xx refused, non-token
+    header names refused, Go's HTTP parser rejects some framings http.client tolerates. A legitimate Googlevideo
+    answer using any of these would be refused; none is expected.
+ 6. Content-Length + Transfer-Encoding together: Go's parser reports chunked; both raw headers are exposed, so T5c
+    must still refuse that combination itself ("framing") - the transport does not.
+ 7. 99.5% statement coverage: the single uncovered statement is the ReadLine error return in parseHead
+    (head.go:53-55), which is exactly equivalent mutant R4i (http.ReadResponse refuses the same bytes). Mutation
+    results, not coverage, are the evidence of test strength.
+ 8. Timing tests use 60-300 ms margins; they passed 15x/5x under -race and 10x for the differential, but a very
+    slow CI machine could make them flaky. testdata/corpus.json is large (2.8 MB) and pins Python 3.11.9's
+    ipaddress rules (python version is recorded in the file).
+ 9. go.mod and go.sum show as untracked in git (the whole Go module is new); they were not modified by T5b.
+10. Descendant cleanup: no background processes left (mutation workers and fuzzers finished; scratch copies live
+    under the session scratchpad, not in the repo; no fuzz crasher files remain in testdata).

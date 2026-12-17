@@ -1,0 +1,16 @@
+=== RUN   TestTitleEncodesOnlyPresentFieldsAndKeepsRequiredZeroValues
+--- PASS: TestTitleEncodesOnlyPresentFieldsAndKeepsRequiredZeroValues (0.00s)
+=== RUN   TestTitleLabelsAreKeyedDigestsOfKindAndIdent
+--- PASS: TestTitleLabelsAreKeyedDigestsOfKindAndIdent (0.00s)
+=== RUN   TestTitleLabelsHideTheTitleAndFollowTheKey
+--- PASS: TestTitleLabelsHideTheTitleAndFollowTheKey (0.00s)
+=== RUN   TestTitleBoundaryRefusesWhatTheRouteNeverPasses
+--- PASS: TestTitleBoundaryRefusesWhatTheRouteNeverPasses (0.00s)
+=== RUN   TestTitleBoundaryAcceptsTheRouteGrammar
+--- PASS: TestTitleBoundaryAcceptsTheRouteGrammar (0.00s)
+=== RUN   TestTitleSpecsAreTheFirstCallInOrder
+--- PASS: TestTitleSpecsAreTheFirstCallInOrder (0.00s)
+=== RUN   TestTitleFinalPathsAreTheOnesPythonMarksFinal
+--- PASS: TestTitleFinalPathsAreTheOnesPythonMarksFinal (0.00s)
+PASS
+ok  	holyarrs-tv-proxy-go/internal/views	0.008s

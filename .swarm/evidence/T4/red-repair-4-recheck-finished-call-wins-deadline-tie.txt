@@ -1,0 +1,21 @@
+REPAIR 4-recheck-finished-call-wins-deadline-tie: await recheck: a call that finished wins over a deadline that already passed
+mutation removes only this guard in the real package (cache.go); restored below.
+
+== RED: guard removed ==
+-- no older test exercised this guard
+
+-- late test(s) ['TestAFinishedCallWinsOverASimultaneousDeadline']: exit=1
+=== RUN   TestAFinishedCallWinsOverASimultaneousDeadline
+    deadline_test.go:694: iteration 0: map[a:{Fetched:2026-01-15 12:00:01 +0000 UTC Value:v Stale:true}] <nil>
+--- FAIL: TestAFinishedCallWinsOverASimultaneousDeadline (0.00s)
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/cache	0.008s
+FAIL
+
+== GREEN: guard implemented again ==
+-- ['TestAFinishedCallWinsOverASimultaneousDeadline']: exit=0
+=== RUN   TestAFinishedCallWinsOverASimultaneousDeadline
+--- PASS: TestAFinishedCallWinsOverASimultaneousDeadline (0.05s)
+ok  	holyarrs-tv-proxy-go/internal/cache	0.053s
+
+source identical to pre-repair backup: True

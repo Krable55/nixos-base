@@ -1,0 +1,16 @@
+fuzz: elapsed: 0s, gathering baseline coverage: 0/18 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 18/18 completed, now fuzzing with 12 workers
+fuzz: elapsed: 3s, execs: 217894 (72606/sec), new interesting: 95 (total: 113)
+fuzz: elapsed: 6s, execs: 418013 (66719/sec), new interesting: 121 (total: 139)
+fuzz: elapsed: 9s, execs: 549637 (43881/sec), new interesting: 128 (total: 146)
+fuzz: elapsed: 12s, execs: 707273 (52528/sec), new interesting: 137 (total: 155)
+fuzz: elapsed: 15s, execs: 994927 (95915/sec), new interesting: 148 (total: 166)
+fuzz: elapsed: 18s, execs: 1163239 (56103/sec), new interesting: 153 (total: 171)
+fuzz: elapsed: 21s, execs: 1328610 (55097/sec), new interesting: 159 (total: 177)
+fuzz: elapsed: 24s, execs: 1459002 (43477/sec), new interesting: 164 (total: 182)
+fuzz: elapsed: 26s, execs: 1484194 (12473/sec), new interesting: 165 (total: 183)
+PASS
+ok  	holyarrs-tv-proxy-go/internal/media/token	26.032s
+fuzz: elapsed: 10s, execs: 1972793 (173717/sec), new interesting: 0 (total: 5)
+PASS
+ok  	holyarrs-tv-proxy-go/internal/media/token	10.132s

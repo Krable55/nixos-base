@@ -1,0 +1,24 @@
+--- FAIL: TestSearchLabelIsKeyedCaseInsensitiveAndNeverTheTerm (0.00s)
+    search_test.go:16: name "" is not 'search movie <16 hex>'
+--- FAIL: TestSearchSpecsNamePathAndOrder (0.00s)
+    search_test.go:61: all "Dune%202021": term "", err <nil>; want "Dune 2021"
+--- FAIL: TestSearchSpecsRefuseWhatPythonRefuses (0.00s)
+    search_test.go:86: "%C3%28": specs [], err <nil>; want ErrBadTerm
+    search_test.go:86: "%ED%A0%80%ED%A0%80": specs [], err <nil>; want ErrBadTerm
+    search_test.go:86: "%FF%FF": specs [], err <nil>; want ErrBadTerm
+    search_test.go:86: "%00%00": specs [], err <nil>; want ErrBadTerm
+    search_test.go:86: "%0A%0A": specs [], err <nil>; want ErrBadTerm
+    search_test.go:86: "%20%20": specs [], err <nil>; want ErrBadTerm
+    search_test.go:86: "a%20": specs [], err <nil>; want ErrBadTerm
+    search_test.go:86: "%20a": specs [], err <nil>; want ErrBadTerm
+    search_test.go:86: "%E2%80%8B%E2%80%8B": specs [], err <nil>; want ErrBadTerm
+    search_test.go:86: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": specs [], err <nil>; want ErrBadTerm
+    search_test.go:86: "%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80%F0%9F%98%80": specs [], err <nil>; want ErrBadTerm
+    search_test.go:86: "": specs [], err <nil>; want ErrBadTerm
+    search_test.go:86: "a": specs [], err <nil>; want ErrBadTerm
+    search_test.go:90: type people: <nil>, want ErrBadType
+    search_test.go:93: type All: <nil>, want ErrBadType
+    search_test.go:96: nil labeler: <nil>, want ErrNoLabeler
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/views	0.008s
+FAIL

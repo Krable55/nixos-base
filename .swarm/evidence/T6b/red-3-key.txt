@@ -1,0 +1,5 @@
+--- FAIL: TestKeyRotation (0.01s)
+    key_test.go:147: step 1: ready=false, want true
+FAIL
+FAIL	holyarrs-tv-proxy-go/cmd/holyarrs-tv-proxy-go	0.036s
+FAIL

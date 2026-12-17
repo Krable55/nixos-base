@@ -1,0 +1,15 @@
++(eval):1> go test -race '-count=3' -run TestDownloadsGo ./internal/catalog/ ./internal/views/
+ok  	holyarrs-tv-proxy-go/internal/catalog	2.164s
+ok  	holyarrs-tv-proxy-go/internal/views	1.095s
++(eval):1> go vet ./...
++(eval):1> echo 'vet=0'
+vet=0
++(eval):1> gofmt -l .
++(eval):1> echo gofmt-listed-above
+gofmt-listed-above
++(eval):1> CGO_ENABLED=0 go build -o /private/tmp/claude-501/s/765004234947/scratchpad/proxy ./cmd/holyarrs-tv-proxy-go
++(eval):1> echo 'build=0'
+build=0
++(eval):1> CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -o /private/tmp/claude-501/s/765004234947/scratchpad/proxy-arm64 ./cmd/holyarrs-tv-proxy-go
++(eval):1> echo 'build-linux-arm64=0'
+build-linux-arm64=0

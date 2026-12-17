@@ -1,0 +1,28 @@
+== source unchanged since the final matrix?
+identical
+== gofmt -l
+(end)
+== go vet
+vet-ok
+== CGO_ENABLED=0 go build
+build-ok
+== CGO_ENABLED=0 go vet+test focused
+ok  	holyarrs-tv-proxy-go/internal/media/transport	4.531s	coverage: 99.5% of statements
+== go test -race -count=1 (focused)
+ok  	holyarrs-tv-proxy-go/internal/media/transport	18.186s
+== go test -v summary
+     71 PASS:
+== whole module (other packages unaffected)
+ok  	holyarrs-tv-proxy-go/internal/cache	0.433s
+ok  	holyarrs-tv-proxy-go/internal/contract	0.018s
+ok  	holyarrs-tv-proxy-go/internal/hls	0.562s
+ok  	holyarrs-tv-proxy-go/internal/media/token	0.277s
+ok  	holyarrs-tv-proxy-go/internal/media/transport	4.613s
+ok  	holyarrs-tv-proxy-go/internal/ratelimit	0.021s
+ok  	holyarrs-tv-proxy-go/internal/route	0.018s
+ok  	holyarrs-tv-proxy-go/internal/ssrf	0.044s
+ok  	holyarrs-tv-proxy-go/internal/text	0.017s
+ok  	holyarrs-tv-proxy-go/internal/upstream	0.496s
+ok  	holyarrs-tv-proxy-go/internal/views	70.040s
+== protected sha after
+protected-unchanged

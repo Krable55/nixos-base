@@ -1,0 +1,764 @@
+[
+ {
+  "id": "A1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestAllowanceTakeGrantsAtMostWhatIsLeft (0.00s)",
+  "note": ""
+ },
+ {
+  "id": "A2",
+  "status": "KILLED",
+  "by": "--- FAIL: TestAllowanceTakeGrantsAtMostWhatIsLeft (0.00s)",
+  "note": ""
+ },
+ {
+  "id": "A3",
+  "status": "KILLED",
+  "by": "--- FAIL: TestAllowanceTakeGrantsAtMostWhatIsLeft (0.00s)",
+  "note": ""
+ },
+ {
+  "id": "A4",
+  "status": "KILLED",
+  "by": "--- FAIL: TestAllowanceTakeGrantsAtMostWhatIsLeft (0.00s)",
+  "note": ""
+ },
+ {
+  "id": "A5",
+  "status": "SURVIVED",
+  "by": "",
+  "note": "EQUIVALENT: refunding 0 is a no-op either way"
+ },
+ {
+  "id": "A6",
+  "status": "KILLED",
+  "by": "--- FAIL: TestAllowanceIgnoresNegativeAndNeverExceedsTheCap (0.00s)",
+  "note": ""
+ },
+ {
+  "id": "A7",
+  "status": "KILLED",
+  "by": "--- FAIL: TestAllowanceStartsAt256MiB (0.00s)",
+  "note": ""
+ },
+ {
+  "id": "A8",
+  "status": "KILLED",
+  "by": "--- FAIL: TestAllowanceStartsAt256MiB (0.00s)",
+  "note": ""
+ },
+ {
+  "id": "A9",
+  "status": "KILLED",
+  "by": "WARNING: DATA RACE",
+  "note": ""
+ },
+ {
+  "id": "A10",
+  "status": "SURVIVED",
+  "by": "",
+  "note": ""
+ },
+ {
+  "id": "A11",
+  "status": "KILLED",
+  "by": "WARNING: DATA RACE",
+  "note": ""
+ },
+ {
+  "id": "A12",
+  "status": "SURVIVED",
+  "by": "",
+  "note": ""
+ },
+ {
+  "id": "C1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestLifecycleUnderContentionKeepsEveryInvariant (0.06s)",
+  "note": ""
+ },
+ {
+  "id": "C2",
+  "status": "KILLED",
+  "by": "--- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.38s)",
+  "note": ""
+ },
+ {
+  "id": "C3",
+  "status": "KILLED",
+  "by": "--- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.47s)",
+  "note": ""
+ },
+ {
+  "id": "C4",
+  "status": "KILLED",
+  "by": "--- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.55s)",
+  "note": ""
+ },
+ {
+  "id": "C5",
+  "status": "KILLED",
+  "by": "--- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.54s)",
+  "note": ""
+ },
+ {
+  "id": "C6",
+  "status": "KILLED",
+  "by": "--- FAIL: TestLifecycleUnderContentionKeepsEveryInvariant (0.12s)",
+  "note": ""
+ },
+ {
+  "id": "C7",
+  "status": "KILLED",
+  "by": "--- FAIL: TestLifecycleUnderContentionKeepsEveryInvariant (0.05s)",
+  "note": ""
+ },
+ {
+  "id": "N1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestNewRequiresBothClocks (0.00s)",
+  "note": ""
+ },
+ {
+  "id": "N2",
+  "status": "INVALID",
+  "note": "",
+  "why": "internal/media/token/table.go:7:2: \"crypto/rand\" imported and not used"
+ },
+ {
+  "id": "N3",
+  "status": "BAD_PATTERN",
+  "count": 2,
+  "note": "compile check: zeroReader undefined -> INVALID expected"
+ },
+ {
+  "id": "K1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.77s)",
+  "note": ""
+ },
+ {
+  "id": "K2",
+  "status": "KILLED",
+  "by": "--- FAIL: TestMatchesProtectedPythonTokensStateMachine (1.55s)",
+  "note": ""
+ },
+ {
+  "id": "K3",
+  "status": "KILLED",
+  "by": "--- FAIL: TestMatchesProtectedPythonTokensStateMachine (1.62s)",
+  "note": ""
+ },
+ {
+  "id": "K4",
+  "status": "KILLED",
+  "by": "--- FAIL: TestMatchesProtectedPythonTokensStateMachine (2.42s)",
+  "note": ""
+ },
+ {
+  "id": "K5",
+  "status": "KILLED",
+  "by": "--- FAIL: TestMatchesProtectedPythonTokensStateMachine (1.21s)",
+  "note": ""
+ },
+ {
+  "id": "K6",
+  "status": "KILLED",
+  "by": "--- FAIL: TestMatchesProtectedPythonTokensStateMachine (2.17s)",
+  "note": ""
+ },
+ {
+  "id": "G1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.77s)",
+  "note": ""
+ },
+ {
+  "id": "G2",
+  "status": "KILLED",
+  "by": "--- FAIL: TestLifecycleUnderContentionKeepsEveryInvariant (0.17s)",
+  "note": ""
+ },
+ {
+  "id": "G3",
+  "status": "KILLED",
+  "by": "--- FAIL: TestLifecycleUnderContentionKeepsEveryInvariant (0.19s)",
+  "note": ""
+ },
+ {
+  "id": "G4",
+  "status": "KILLED",
+  "by": "--- FAIL: TestGetComparesInConstantTime (0.00s)",
+  "note": ""
+ },
+ {
+  "id": "G5",
+  "status": "KILLED",
+  "by": "--- FAIL: TestAnEmptyTableNeverAnswersEvenWithANegativeClock (0.00s)",
+  "note": ""
+ },
+ {
+  "id": "G6",
+  "status": "KILLED",
+  "by": "--- FAIL: TestLifecycleUnderContentionKeepsEveryInvariant (0.03s)",
+  "note": ""
+ },
+ {
+  "id": "G7",
+  "status": "KILLED",
+  "by": "--- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.96s)",
+  "note": ""
+ },
+ {
+  "id": "G8",
+  "status": "KILLED",
+  "by": "--- FAIL: TestGetHonoursTheExactDeadline (0.00s)",
+  "note": ""
+ },
+ {
+  "id": "F1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.58s)",
+  "note": ""
+ },
+ {
+  "id": "F2",
+  "status": "KILLED",
+  "by": "--- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.89s)",
+  "note": ""
+ },
+ {
+  "id": "F3",
+  "status": "KILLED",
+  "by": "--- FAIL: TestFloorSecondsRoundsTowardNegativeInfinity (0.00s)",
+  "note": ""
+ },
+ {
+  "id": "F4",
+  "status": "KILLED",
+  "by": "--- FAIL: TestFloorSecondsRoundsTowardNegativeInfinity (0.00s)",
+  "note": ""
+ },
+ {
+  "id": "R1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestAnEmptyTableNeverAnswersEvenWithANegativeClock (0.00s)",
+  "note": ""
+ },
+ {
+  "id": "R2",
+  "status": "KILLED",
+  "by": "--- FAIL: TestARevokedTitleGetsANewTokenNotItsOld (0.00s)",
+  "note": ""
+ },
+ {
+  "id": "R3",
+  "status": "KILLED",
+  "by": "--- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.52s)",
+  "note": ""
+ },
+ {
+  "id": "R4",
+  "status": "KILLED",
+  "by": "--- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.95s)",
+  "note": ""
+ },
+ {
+  "id": "R5",
+  "status": "KILLED",
+  "by": "--- FAIL: TestReuseBoundaryIsExactToTheNanosecond (0.00s)",
+  "note": ""
+ },
+ {
+  "id": "R6",
+  "status": "KILLED",
+  "by": "--- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.89s)",
+  "note": ""
+ },
+ {
+  "id": "H1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestNoHoldSucceedsAfterCloseReturns (0.06s)",
+  "note": ""
+ },
+ {
+  "id": "H2",
+  "status": "KILLED",
+  "by": "--- FAIL: TestNoHoldSucceedsAfterCloseReturns (0.09s)",
+  "note": ""
+ },
+ {
+  "id": "H3",
+  "status": "KILLED",
+  "by": "--- FAIL: TestLifecycleUnderContentionKeepsEveryInvariant (0.05s)",
+  "note": ""
+ },
+ {
+  "id": "H4",
+  "status": "KILLED",
+  "by": "--- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.38s)",
+  "note": ""
+ },
+ {
+  "id": "H5",
+  "status": "INVALID",
+  "note": "",
+  "why": "internal/media/token/table.go:156:7: declared and not used: wall"
+ },
+ {
+  "id": "H6",
+  "status": "KILLED",
+  "by": "--- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.38s)",
+  "note": ""
+ },
+ {
+  "id": "H7",
+  "status": "KILLED",
+  "by": "--- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.39s)",
+  "note": ""
+ },
+ {
+  "id": "H8",
+  "status": "KILLED",
+  "by": "--- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.67s)",
+  "note": ""
+ },
+ {
+  "id": "H9",
+  "status": "KILLED",
+  "by": "--- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.81s)",
+  "note": ""
+ },
+ {
+  "id": "H10",
+  "status": "KILLED",
+  "by": "--- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.56s)",
+  "note": ""
+ },
+ {
+  "id": "H11",
+  "status": "KILLED",
+  "by": "--- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.92s)",
+  "note": ""
+ },
+ {
+  "id": "H12",
+  "status": "KILLED",
+  "by": "--- FAIL: TestMatchesProtectedPythonTokensStateMachine (1.35s)",
+  "note": ""
+ },
+ {
+  "id": "H13",
+  "status": "KILLED",
+  "by": "--- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.56s)",
+  "note": ""
+ },
+ {
+  "id": "H14",
+  "status": "KILLED",
+  "by": "--- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.44s)",
+  "note": ""
+ },
+ {
+  "id": "H15",
+  "status": "KILLED",
+  "by": "--- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.52s)",
+  "note": ""
+ },
+ {
+  "id": "H16",
+  "status": "KILLED",
+  "by": "--- FAIL: TestLifecycleUnderContentionKeepsEveryInvariant (0.02s)",
+  "note": ""
+ },
+ {
+  "id": "H17",
+  "status": "SURVIVED",
+  "by": "",
+  "note": "EQUIVALENT: with nothing held the zero record's ticket is 0 and uint64 < 0 is never true"
+ },
+ {
+  "id": "H18",
+  "status": "KILLED",
+  "by": "--- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.38s)",
+  "note": ""
+ },
+ {
+  "id": "H19",
+  "status": "KILLED",
+  "by": "--- FAIL: TestEntropyFailureFailsClosedAndLeavesTheTableUnchanged (0.00s)",
+  "note": ""
+ },
+ {
+  "id": "H20",
+  "status": "KILLED",
+  "by": "panic: test timed out after 2m0s",
+  "note": ""
+ },
+ {
+  "id": "H21",
+  "status": "KILLED",
+  "by": "panic: test timed out after 2m0s",
+  "note": ""
+ },
+ {
+  "id": "H22",
+  "status": "KILLED",
+  "by": "panic: test timed out after 2m0s",
+  "note": ""
+ },
+ {
+  "id": "H23",
+  "status": "KILLED",
+  "by": "panic: close of nil channel",
+  "note": ""
+ },
+ {
+  "id": "H24",
+  "status": "KILLED",
+  "by": "--- FAIL: TestLifecycleUnderContentionKeepsEveryInvariant (0.05s)",
+  "note": ""
+ },
+ {
+  "id": "H25",
+  "status": "KILLED",
+  "by": "--- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.39s)",
+  "note": ""
+ },
+ {
+  "id": "H26",
+  "status": "KILLED",
+  "by": "--- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.38s)",
+  "note": ""
+ },
+ {
+  "id": "H27",
+  "status": "KILLED",
+  "by": "--- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.38s)",
+  "note": ""
+ },
+ {
+  "id": "H28",
+  "status": "SURVIVED",
+  "by": "",
+  "note": ""
+ },
+ {
+  "id": "H29",
+  "status": "KILLED",
+  "by": "--- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.38s)",
+  "note": ""
+ },
+ {
+  "id": "H30",
+  "status": "KILLED",
+  "by": "--- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.39s)",
+  "note": ""
+ },
+ {
+  "id": "H31",
+  "status": "KILLED",
+  "by": "panic: runtime error: invalid memory address or nil pointer dereference",
+  "note": ""
+ },
+ {
+  "id": "H32",
+  "status": "KILLED",
+  "by": "--- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.39s)",
+  "note": ""
+ },
+ {
+  "id": "H33",
+  "status": "KILLED",
+  "by": "--- FAIL: TestShortReadWithoutErrorIsCompleted (0.00s)",
+  "note": ""
+ },
+ {
+  "id": "V1",
+  "status": "KILLED",
+  "by": "panic: close of closed channel",
+  "note": ""
+ },
+ {
+  "id": "V2",
+  "status": "KILLED",
+  "by": "panic: close of nil channel",
+  "note": ""
+ },
+ {
+  "id": "V3",
+  "status": "KILLED",
+  "by": "panic: test timed out after 2m0s",
+  "note": ""
+ },
+ {
+  "id": "V4",
+  "status": "KILLED",
+  "by": "--- FAIL: TestTheTableDropsRevokedMaterial (0.00s)",
+  "note": ""
+ },
+ {
+  "id": "V5",
+  "status": "KILLED",
+  "by": "panic: close of closed channel",
+  "note": ""
+ },
+ {
+  "id": "V6",
+  "status": "KILLED",
+  "by": "--- FAIL: TestLifecycleUnderContentionKeepsEveryInvariant (0.04s)",
+  "note": ""
+ },
+ {
+  "id": "V7",
+  "status": "KILLED",
+  "by": "--- FAIL: TestARevokeRaceWithReuseNeverResurrects (0.00s)",
+  "note": ""
+ },
+ {
+  "id": "V8",
+  "status": "KILLED",
+  "by": "--- FAIL: TestAnEmptyTableNeverAnswersEvenWithANegativeClock (0.00s)",
+  "note": ""
+ },
+ {
+  "id": "V9",
+  "status": "KILLED",
+  "by": "--- FAIL: TestRevokeStopsNewUseOfExactlyThatToken (0.00s)",
+  "note": ""
+ },
+ {
+  "id": "V10",
+  "status": "KILLED",
+  "by": "--- FAIL: TestRevokingAnExpiredTokenReportsFalseButStillSignalsIt (0.00s)",
+  "note": ""
+ },
+ {
+  "id": "V11",
+  "status": "KILLED",
+  "by": "--- FAIL: TestARevokeRaceWithReuseNeverResurrects (0.00s)",
+  "note": ""
+ },
+ {
+  "id": "V12",
+  "status": "INVALID",
+  "note": "",
+  "why": "internal/media/token/table.go:219:2: declared and not used: live"
+ },
+ {
+  "id": "V13",
+  "status": "KILLED",
+  "by": "--- FAIL: TestRevokeAll (0.00s)",
+  "note": ""
+ },
+ {
+  "id": "V14",
+  "status": "KILLED",
+  "by": "--- FAIL: TestLifecycleUnderContentionKeepsEveryInvariant (0.03s)",
+  "note": ""
+ },
+ {
+  "id": "V15",
+  "status": "KILLED",
+  "by": "--- FAIL: TestNoHoldSucceedsAfterCloseReturns (0.01s)",
+  "note": ""
+ },
+ {
+  "id": "V16",
+  "status": "KILLED",
+  "by": "WARNING: DATA RACE",
+  "note": ""
+ },
+ {
+  "id": "V17",
+  "status": "KILLED",
+  "by": "WARNING: DATA RACE",
+  "note": ""
+ },
+ {
+  "id": "V18",
+  "status": "KILLED",
+  "by": "WARNING: DATA RACE",
+  "note": ""
+ },
+ {
+  "id": "V19",
+  "status": "KILLED",
+  "by": "WARNING: DATA RACE",
+  "note": ""
+ },
+ {
+  "id": "V20",
+  "status": "KILLED",
+  "by": "WARNING: DATA RACE",
+  "note": ""
+ },
+ {
+  "id": "V21",
+  "status": "KILLED",
+  "by": "WARNING: DATA RACE",
+  "note": ""
+ },
+ {
+  "id": "E1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestLifecycleUnderContentionKeepsEveryInvariant (0.03s)",
+  "note": ""
+ },
+ {
+  "id": "E2",
+  "status": "KILLED",
+  "by": "--- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.41s)",
+  "note": ""
+ },
+ {
+  "id": "E3",
+  "status": "KILLED",
+  "by": "--- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.39s)",
+  "note": ""
+ },
+ {
+  "id": "E4",
+  "status": "KILLED",
+  "by": "--- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.39s)",
+  "note": ""
+ },
+ {
+  "id": "E5",
+  "status": "KILLED",
+  "by": "--- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.37s)",
+  "note": ""
+ },
+ {
+  "id": "E6",
+  "status": "KILLED",
+  "by": "--- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.38s)",
+  "note": ""
+ },
+ {
+  "id": "E7",
+  "status": "KILLED",
+  "by": "panic: runtime error: invalid memory address or nil pointer dereference",
+  "note": ""
+ },
+ {
+  "id": "E8",
+  "status": "KILLED",
+  "by": "--- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.39s)",
+  "note": ""
+ },
+ {
+  "id": "E9",
+  "status": "KILLED",
+  "by": "panic: test timed out after 2m0s",
+  "note": ""
+ },
+ {
+  "id": "E10",
+  "status": "KILLED",
+  "by": "--- FAIL: TestNothingPrintsAnEntrysPrivateMaterial (0.00s)",
+  "note": ""
+ },
+ {
+  "id": "E11",
+  "status": "SURVIVED",
+  "by": "",
+  "note": ""
+ },
+ {
+  "id": "E12",
+  "status": "SURVIVED",
+  "by": "",
+  "note": ""
+ },
+ {
+  "id": "E13",
+  "status": "KILLED",
+  "by": "--- FAIL: TestNoEncoderOrLoggerRevealsAnEntry (0.00s)",
+  "note": ""
+ },
+ {
+  "id": "E14",
+  "status": "KILLED",
+  "by": "--- FAIL: TestNoEncoderOrLoggerRevealsAnEntry (0.00s)",
+  "note": ""
+ },
+ {
+  "id": "E15",
+  "status": "SURVIVED",
+  "by": "",
+  "note": ""
+ },
+ {
+  "id": "E16",
+  "status": "KILLED",
+  "by": "--- FAIL: TestNothingPrintsAnEntrysPrivateMaterial (0.00s)",
+  "note": ""
+ },
+ {
+  "id": "E17",
+  "status": "SURVIVED",
+  "by": "",
+  "note": ""
+ },
+ {
+  "id": "E18",
+  "status": "SURVIVED",
+  "by": "",
+  "note": ""
+ },
+ {
+  "id": "E19",
+  "status": "SURVIVED",
+  "by": "",
+  "note": ""
+ },
+ {
+  "id": "E20",
+  "status": "SURVIVED",
+  "by": "",
+  "note": ""
+ },
+ {
+  "id": "E21",
+  "status": "SURVIVED",
+  "by": "",
+  "note": ""
+ },
+ {
+  "id": "E22",
+  "status": "SURVIVED",
+  "by": "",
+  "note": ""
+ },
+ {
+  "id": "E23",
+  "status": "INVALID",
+  "note": "",
+  "why": "internal/media/token/entry.go:35:82: unknown field leak in struct literal of type Entry"
+ },
+ {
+  "id": "E24",
+  "status": "KILLED",
+  "by": "--- FAIL: TestErrorMessagesAreFixedAndDistinct (0.00s)",
+  "note": ""
+ },
+ {
+  "id": "E25",
+  "status": "KILLED",
+  "by": "--- FAIL: TestErrorMessagesAreFixedAndDistinct (0.00s)",
+  "note": ""
+ },
+ {
+  "id": "E26",
+  "status": "SURVIVED",
+  "by": "",
+  "note": ""
+ },
+ {
+  "id": "E27",
+  "status": "INVALID",
+  "note": "",
+  "why": "internal/media/token/table.go:8:2: \"crypto/subtle\" imported and not used"
+ }
+]

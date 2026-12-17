@@ -1,0 +1,9 @@
+# holyarrs-tv-proxy-go/internal/media/stream [holyarrs-tv-proxy-go/internal/media/stream.test]
+internal/media/stream/sniff_test.go:30:14: undefined: segmentType
+internal/media/stream/sniff_test.go:48:17: undefined: segmentType
+internal/media/stream/sniff_test.go:57:14: undefined: segmentType
+internal/media/stream/sniff_test.go:64:16: undefined: segmentType
+internal/media/stream/sniff_test.go:68:16: undefined: segmentType
+internal/media/stream/sniff_test.go:72:16: undefined: segmentType
+FAIL	holyarrs-tv-proxy-go/internal/media/stream [build failed]
+FAIL

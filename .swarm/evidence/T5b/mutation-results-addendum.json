@@ -1,0 +1,16 @@
+{
+ "total": 1,
+ "counts": {
+  "KILLED": 1
+ },
+ "results": [
+  {
+   "id": "H17",
+   "file": "hop.go",
+   "note": "",
+   "expected": "kill",
+   "outcome": "KILLED",
+   "detail": "--- FAIL: TestMatchesProtectedPythonRelayOpen (0.15s)"
+  }
+ ]
+}

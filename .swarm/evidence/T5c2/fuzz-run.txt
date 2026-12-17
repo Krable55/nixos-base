@@ -1,0 +1,21 @@
+fuzz: elapsed: 20s, execs: 3777245 (195947/sec), new interesting: 161 (total: 164)
+PASS
+ok  	holyarrs-tv-proxy-go/internal/media/stream	20.137s
+fuzz: elapsed: 20s, execs: 2428649 (83635/sec), new interesting: 38 (total: 44)
+PASS
+ok  	holyarrs-tv-proxy-go/internal/media/stream	20.176s
+fuzz: elapsed: 21s, execs: 910812 (33085/sec), new interesting: 45 (total: 48)
+PASS
+ok  	holyarrs-tv-proxy-go/internal/media/stream	20.733s
+== FuzzCheck (final source)
+fuzz: elapsed: 15s, execs: 2481351 (0/sec), new interesting: 3 (total: 167)
+PASS
+ok  	holyarrs-tv-proxy-go/internal/media/stream	15.157s
+== FuzzCheckRange (final source)
+fuzz: elapsed: 15s, execs: 2543032 (0/sec), new interesting: 1 (total: 45)
+PASS
+ok  	holyarrs-tv-proxy-go/internal/media/stream	15.133s
+== FuzzCopySchedule (final source)
+fuzz: elapsed: 15s, execs: 897550 (0/sec), new interesting: 5 (total: 53)
+PASS
+ok  	holyarrs-tv-proxy-go/internal/media/stream	15.120s

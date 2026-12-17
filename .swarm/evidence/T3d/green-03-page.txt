@@ -1,0 +1,28 @@
+=== RUN   TestTitleMovieFixtureIsParsedToItsAllowlistedFields
+--- PASS: TestTitleMovieFixtureIsParsedToItsAllowlistedFields (0.00s)
+=== RUN   TestTitleShowFixtureHasSeasonsAndTheEpisodeRuntime
+--- PASS: TestTitleShowFixtureHasSeasonsAndTheEpisodeRuntime (0.00s)
+=== RUN   TestTitleShowAlwaysCarriesASeasonListMovieNever
+--- PASS: TestTitleShowAlwaysCarriesASeasonListMovieNever (0.00s)
+=== RUN   TestTitleMainIsUnusableUnlessItIsThatTitle
+--- PASS: TestTitleMainIsUnusableUnlessItIsThatTitle (0.00s)
+=== RUN   TestTitleHiddenIsAbsentEvenWithoutAUsableName
+--- PASS: TestTitleHiddenIsAbsentEvenWithoutAUsableName (0.00s)
+=== RUN   TestTitleCapsAndOrdersHold
+--- PASS: TestTitleCapsAndOrdersHold (0.00s)
+=== RUN   TestTitleCreditsKeepOnlyNamedPeopleOfTheRole
+--- PASS: TestTitleCreditsKeepOnlyNamedPeopleOfTheRole (0.00s)
+=== RUN   TestTitleLeadIsTheFirstActorWithATMDBId
+--- PASS: TestTitleLeadIsTheFirstActorWithATMDBId (0.00s)
+=== RUN   TestTitleScalarFieldsFollowPythonsRules
+--- PASS: TestTitleScalarFieldsFollowPythonsRules (0.00s)
+=== RUN   TestTitleTrailersAreNamesAndKindsNeverKeys
+--- PASS: TestTitleTrailersAreNamesAndKindsNeverKeys (0.00s)
+=== RUN   TestTitleQualityAndLibraryIdAreChecked
+--- PASS: TestTitleQualityAndLibraryIdAreChecked (0.00s)
+=== RUN   TestTitleSimilarHasNoDuplicateFilterAndKeepsFreshness
+--- PASS: TestTitleSimilarHasNoDuplicateFilterAndKeepsFreshness (0.00s)
+=== RUN   TestTitleMainBodyIsNotChangedByParsing
+--- PASS: TestTitleMainBodyIsNotChangedByParsing (0.00s)
+PASS
+ok  	holyarrs-tv-proxy-go/internal/views	(cached)

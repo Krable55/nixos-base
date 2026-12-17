@@ -1,0 +1,4 @@
+--- PASS: TestWriteBucket (0.00s)
+--- PASS: TestWriteInFlight (0.00s)
+--- PASS: TestWriteReplyCap (0.00s)
+ok  	holyarrs-tv-proxy-go/internal/server	0.024s

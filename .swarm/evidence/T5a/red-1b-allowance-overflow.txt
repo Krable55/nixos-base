@@ -1,0 +1,5 @@
+--- FAIL: TestAllowanceRefundCannotOverflow (0.00s)
+    allowance_test.go:81: Left = -9223372036586340363, want cap
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/media/token	0.017s
+FAIL

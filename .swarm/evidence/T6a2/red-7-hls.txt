@@ -1,0 +1,9 @@
+--- FAIL: TestHLSPlaylists (0.00s)
+    hls_test.go:37: master 500 "{\"schema_version\":1,\"error\":{\"code\":\"internal\",\"message\":\"The proxy failed.\",\"retryable\":false}}"
+--- FAIL: TestHLSPlaylistFailure (0.00s)
+    hls_test.go:54: status 500, want 502 (body "{\"schema_version\":1,\"error\":{\"code\":\"internal\",\"message\":\"The proxy failed.\",\"retryable\":false}}")
+--- FAIL: TestHLSSegments (10.00s)
+    hls_test.go:78: segment head "HTTP/1.1 500 Internal Server Error\r\nCache-Control: no-store\r\nContent-Length: 96\r\nContent-Type: application/json; charset=utf-8\r\nX-Content-Type-Options: nosniff", 96 bytes
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/server	12.442s
+FAIL

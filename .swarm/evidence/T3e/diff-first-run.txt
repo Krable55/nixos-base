@@ -1,0 +1,27 @@
+=== RUN   TestDownloadsDifferentialCases
+    downloads_diff_test.go:180: case 706 (mutated, movies): size differs
+    downloads_diff_test.go:180: case 1050 (mutated, all): size differs
+    downloads_diff_test.go:180: case 1176 (mutated, all): size differs
+    downloads_diff_test.go:180: case 1588 (mutated, movies): answer differs
+    downloads_diff_test.go:180: case 1616 (mutated, shows): answer differs
+    downloads_diff_test.go:180: case 1986 (synthetic, all): size differs
+    downloads_diff_test.go:180: case 1989 (synthetic, all): size differs
+    downloads_diff_test.go:180: case 1990 (synthetic, movies): size differs
+    downloads_diff_test.go:180: case 1995 (synthetic, all): size differs
+    downloads_diff_test.go:180: case 1997 (synthetic, shows): size differs
+    downloads_diff_test.go:180: case 2001 (synthetic, all): size differs
+    downloads_diff_test.go:180: case 2006 (synthetic, shows): answer differs
+    downloads_diff_test.go:180: case 2010 (synthetic, all): size differs
+    downloads_diff_test.go:180: case 2012 (synthetic, shows): size differs
+    downloads_diff_test.go:180: case 2022 (synthetic, all): size differs
+    downloads_diff_test.go:193: 545 of 5388 cases differ
+--- FAIL: TestDownloadsDifferentialCases (16.28s)
+=== RUN   TestDownloadsDifferentialRoutesIDsMeta
+    downloads_diff_test.go:260: 1856 routes, 303 ids, partition metadata and specs agree
+--- PASS: TestDownloadsDifferentialRoutesIDsMeta (0.00s)
+=== RUN   TestDownloadsDifferentialPrimitives
+    downloads_diff_test.go:318: 3710 primitive values agree
+--- PASS: TestDownloadsDifferentialPrimitives (0.02s)
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/views	16.327s
+FAIL

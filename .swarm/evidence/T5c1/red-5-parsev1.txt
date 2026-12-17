@@ -1,0 +1,5 @@
+# holyarrs-tv-proxy-go/internal/media/source [holyarrs-tv-proxy-go/internal/media/source.test]
+internal/media/source/bridge_test.go:92:14: undefined: ParseV1
+internal/media/source/bridge_test.go:96:15: undefined: ParseV1
+internal/media/source/bridge_test.go:99:15: undefined: ParseV1
+internal/media/source/bridge_test.go:102:15: undefined: ParseV1

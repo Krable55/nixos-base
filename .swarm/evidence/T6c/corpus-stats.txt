@@ -1,0 +1,24 @@
+seed 20261204: cases 318, equal 1, admitted 313, findings 4, unit-only ['C1', 'L2', 'P10'], close_to_cap 0
+  tagged 24 {'L1': 1, 'L3': 1, 'P1': 7, 'P11': 2, 'P12': 2, 'P2': 2, 'P3': 3, 'P4': 1, 'P5': 1, 'P6': 1, 'P7': 2, 'P9': 1}; untagged with HTTP/1.0-vs-1.1 status line 293; upstream calls recorded (both sides) 876
+  scenarios: {'guards': 32, 'parser': 22, 'views': 27, 'tiers': 35, 'upstream-errors': 72, 'unusable': 12, 'unkept': 12, 'search-limits': 12, 'title-limits': 7, 'artwork': 12, 'preview-v1': 15, 'preview-v2': 11, 'mp4': 10, 'mp4-failures': 10, 'hls': 19, 'hls-bad-playlist': 3, 'caps': 5, 'late-publication': 2}
+  view kinds: {'-': 134, 'homev1': 22, 'search': 38, 'title': 27, 'newpage': 1, 'browse': 41, 'new': 12, 'downloads': 17, 'season': 9, 'home': 13, 'page': 4}
+  go body kinds: {'json': 285, 'empty': 2, 'text': 16, 'bytes': 14, '': 1}  go framings: {'length': 301, 'short': 2, 'close': 14, 'none': 1}
+  largest go view answer: (41676, 'caps', 'home rows big')
+seed 424242: cases 318, equal 1, admitted 313, findings 4, unit-only ['C1', 'L2', 'P10'], close_to_cap 0
+  tagged 24 {'L1': 1, 'L3': 1, 'P1': 7, 'P11': 2, 'P12': 2, 'P2': 2, 'P3': 3, 'P4': 1, 'P5': 1, 'P6': 1, 'P7': 2, 'P9': 1}; untagged with HTTP/1.0-vs-1.1 status line 293; upstream calls recorded (both sides) 876
+  scenarios: {'guards': 32, 'parser': 22, 'views': 27, 'tiers': 35, 'upstream-errors': 72, 'unusable': 12, 'unkept': 12, 'search-limits': 12, 'title-limits': 7, 'artwork': 12, 'preview-v1': 15, 'preview-v2': 11, 'mp4': 10, 'mp4-failures': 10, 'hls': 19, 'hls-bad-playlist': 3, 'caps': 5, 'late-publication': 2}
+  view kinds: {'-': 134, 'search': 38, 'browse': 42, 'season': 10, 'title': 26, 'newpage': 1, 'homev1': 21, 'page': 4, 'downloads': 17, 'home': 13, 'new': 12}
+  go body kinds: {'json': 285, 'empty': 2, 'text': 16, 'bytes': 14, '': 1}  go framings: {'length': 301, 'short': 2, 'close': 14, 'none': 1}
+  largest go view answer: (41676, 'caps', 'home rows big')
+seed 7: cases 318, equal 1, admitted 313, findings 4, unit-only ['C1', 'L2', 'P10'], close_to_cap 0
+  tagged 24 {'L1': 1, 'L3': 1, 'P1': 7, 'P11': 2, 'P12': 2, 'P2': 2, 'P3': 3, 'P4': 1, 'P5': 1, 'P6': 1, 'P7': 2, 'P9': 1}; untagged with HTTP/1.0-vs-1.1 status line 293; upstream calls recorded (both sides) 876
+  scenarios: {'guards': 32, 'parser': 22, 'views': 27, 'tiers': 35, 'upstream-errors': 72, 'unusable': 12, 'unkept': 12, 'search-limits': 12, 'title-limits': 7, 'artwork': 12, 'preview-v1': 15, 'preview-v2': 11, 'mp4': 10, 'mp4-failures': 10, 'hls': 19, 'hls-bad-playlist': 3, 'caps': 5, 'late-publication': 2}
+  view kinds: {'-': 134, 'season': 10, 'search': 37, 'page': 5, 'browse': 42, 'title': 26, 'newpage': 1, 'downloads': 17, 'home': 13, 'homev1': 21, 'new': 12}
+  go body kinds: {'json': 285, 'empty': 2, 'text': 16, 'bytes': 14, '': 1}  go framings: {'length': 301, 'short': 2, 'close': 14, 'none': 1}
+  largest go view answer: (41676, 'caps', 'home rows big')
+seed 99991: cases 318, equal 1, admitted 313, findings 4, unit-only ['C1', 'L2', 'P10'], close_to_cap 0
+  tagged 24 {'L1': 1, 'L3': 1, 'P1': 7, 'P11': 2, 'P12': 2, 'P2': 2, 'P3': 3, 'P4': 1, 'P5': 1, 'P6': 1, 'P7': 2, 'P9': 1}; untagged with HTTP/1.0-vs-1.1 status line 293; upstream calls recorded (both sides) 876
+  scenarios: {'guards': 32, 'parser': 22, 'views': 27, 'tiers': 35, 'upstream-errors': 72, 'unusable': 12, 'unkept': 12, 'search-limits': 12, 'title-limits': 7, 'artwork': 12, 'preview-v1': 15, 'preview-v2': 11, 'mp4': 10, 'mp4-failures': 10, 'hls': 19, 'hls-bad-playlist': 3, 'caps': 5, 'late-publication': 2}
+  view kinds: {'-': 134, 'new': 13, 'browse': 43, 'title': 27, 'search': 36, 'page': 4, 'season': 9, 'homev1': 21, 'downloads': 17, 'newpage': 1, 'home': 13}
+  go body kinds: {'json': 285, 'empty': 2, 'text': 16, 'bytes': 14, '': 1}  go framings: {'length': 301, 'short': 2, 'close': 14, 'none': 1}
+  largest go view answer: (41676, 'caps', 'home rows big')

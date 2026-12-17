@@ -1,0 +1,15 @@
+135 Counter({'killed': 112, 'survived': 14, 'nocompile': 9})
+SURVIVED errors.go:59 if errors.As(err, &r) && r != nil {  ->  if errors.As(err, &r) && r == nil {
+SURVIVED errors.go:59 if errors.As(err, &r) && r != nil {  ->  if errors.As(err, &r) || r != nil {
+SURVIVED errors.go:63 if errors.As(err, &s) && s != nil {  ->  if errors.As(err, &s) || s != nil {
+SURVIVED hls.go:59 return Answer{}, ErrNotFound  ->  return Answer{}, ErrUnavailable
+SURVIVED hls.go:84 return nil, ErrNotFound  ->  return nil, ErrUnavailable
+SURVIVED hls.go:98 return source.Action{}, ErrLeft  ->  return source.Action{}, ErrNotFound
+SURVIVED media.go:74 cancel()  ->  _ = 0
+SURVIVED media.go:104 cancel()  ->  _ = 0
+SURVIVED preview.go:49 case errors.As(err, &te) && te.Status == 503:  ->  case errors.As(err, &te) && te.Status != 503:
+SURVIVED preview.go:49 case errors.As(err, &te) && te.Status == 503:  ->  case errors.As(err, &te) || te.Status == 503:
+SURVIVED preview.go:81 Type   string // "hls" or "mp4"  ->  Type   string // "HLS" or "mp4"
+SURVIVED preview.go:144 return V2{}, ErrNotFound  ->  return V2{}, ErrUnavailable
+SURVIVED preview.go:151 if r.cfg.ManifestTimeout > 0 {  ->  if r.cfg.ManifestTimeout >= 0 {
+SURVIVED state.go:34 if track == "a" {  ->  if track != "a" {

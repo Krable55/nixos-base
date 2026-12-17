@@ -1,0 +1,27 @@
+--- FAIL: TestHLSMasterAndPlaylists (0.00s)
+    hls_test.go:39: not a playlist: {Playlist:[] Media:relay.Media} relay: upstream
+--- FAIL: TestHLSNotFound (0.00s)
+    hls_test.go:63: "v/0": relay: upstream
+    hls_test.go:63: "a/i": relay: upstream
+    hls_test.go:63: "x.m3u8": relay: upstream
+    hls_test.go:63: "v/01": relay: upstream
+    hls_test.go:63: "../m.m3u8": relay: upstream
+    hls_test.go:63: "": relay: upstream
+    hls_test.go:63: "v/10000": relay: upstream
+    hls_test.go:63: "m.m3u8?x": relay: upstream
+    hls_test.go:63: "V.m3u8": relay: upstream
+    hls_test.go:67: unknown token
+    hls_test.go:69: not a playlist: {Playlist:[] Media:relay.Media} relay: upstream
+--- FAIL: TestHLSPlaylistFailures (0.00s)
+    hls_test.go:104: not a playlist: {Playlist:[] Media:relay.Media} relay: upstream
+--- FAIL: TestHLSPlaylistRevokedWhileLoading (0.00s)
+    hls_test.go:116: got relay: upstream
+--- FAIL: TestHLSPlaylistConcurrency (5.00s)
+    hls_test.go:141: never signalled
+--- FAIL: TestHLSLockWaiterLeaves (5.00s)
+    hls_test.go:168: never signalled
+--- FAIL: TestHLSSegments (0.00s)
+    hls_test.go:198: not a playlist: {Playlist:[] Media:relay.Media} relay: upstream
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/media/relay	10.026s
+FAIL

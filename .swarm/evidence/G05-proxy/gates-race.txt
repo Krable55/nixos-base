@@ -1,0 +1,45 @@
++(eval):1> go test -race '-count=1' ./internal/views/ ./internal/catalog/ ./internal/server/
+panic: test timed out after 10m0s
+	running tests:
+		TestDifferentialAgainstPythonSearch (1s)
+
+goroutine 5657 [running]:
+testing.(*M).startAlarm.func1()
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/testing/testing.go:2802 +0x494
+created by time.goFunc
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/time/sleep.go:215 +0x44
+
+goroutine 1 [chan receive]:
+testing.(*T).Run(0xc00022b448, {0x100cb56ad, 0x23}, 0x101048750)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/testing/testing.go:2109 +0x7dc
+testing.runTests.func1(0xc00022b448)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/testing/testing.go:2585 +0x7c
+testing.tRunner(0xc00022b448, 0xc00029fab8)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/testing/testing.go:2036 +0x168
+testing.runTests({0x100ca8ee8, 0x14}, {0x100cb577f, 0x23}, 0xc000010108, {0x1010b32e0, 0x126, 0x126}, {0xc000015d40?, 0xc0000bbd00?, ...})
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/testing/testing.go:2583 +0x7a4
+testing.(*M).Run(0xc0002ff5e0)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/testing/testing.go:2443 +0xb3c
+main.main()
+	_testmain.go:658 +0x104
+
+goroutine 5733 [runnable]:
+encoding/json.stateInString(0xc018a7b6a8, 0x22)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/encoding/json/scanner.go:339 +0x274
+encoding/json.checkValid({0xc021fe4000, 0xbbbc5d, 0xc00929a780?}, 0xc018a7b6a8)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/encoding/json/scanner.go:37 +0x158
+encoding/json.Unmarshal({0xc021fe4000, 0xbbbc5d, 0xbbc000}, {0x100fd5d80, 0xc018c301c8})
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/encoding/json/decode.go:107 +0xa4
+holyarrs-tv-proxy-go/internal/views.srchReadGz({0x1010543f8, 0xc018c14488}, {0x100fd5d80, 0xc018c301c8})
+	/Users/kyle/Desktop/nixos-base/packages/holyarrs-tv-proxy-go/internal/views/search_diff_test.go:127 +0x2c8
+holyarrs-tv-proxy-go/internal/views.TestDifferentialAgainstPythonSearch(0xc018c14488)
+	/Users/kyle/Desktop/nixos-base/packages/holyarrs-tv-proxy-go/internal/views/search_diff_test.go:207 +0x7c
+testing.tRunner(0xc018c14488, 0x101048750)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/testing/testing.go:2036 +0x168
+created by testing.(*T).Run in goroutine 1
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/testing/testing.go:2101 +0x7c0
+FAIL	holyarrs-tv-proxy-go/internal/views	600.094s
+ok  	holyarrs-tv-proxy-go/internal/catalog	26.670s
+ok  	holyarrs-tv-proxy-go/internal/server	16.581s
+FAIL
+exit=1

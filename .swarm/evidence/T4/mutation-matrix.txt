@@ -1,0 +1,44 @@
+# label | package | compiled | killing test | assertion text | kill quality
+settle: identity guard removed (replaced call deletes the newer flight) | cache | yes | TestHungCallTimesOutServesStaleAndIsReplaced | deadline_test.go:74: a = {Fetched:2026-01-15 12:03:20.2 +0000 UTC Value:late Stale:false} present=true, want "new" stale=false | assertion
+error path: identity guard removed | cache | yes | TestOldFlightFailingDoesNotRemoveTheNewFlight | deadline_test.go:588: the new flight vanished: 0 false | assertion
+settle: replaced call may publish (!current guard removed) | cache | yes | TestHungCallTimesOutServesStaleAndIsReplaced | deadline_test.go:74: a = {Fetched:2026-01-15 12:03:20.2 +0000 UTC Value:late Stale:false} present=true, want "new" stale=false | assertion
+settle: late call may publish (deadline guard removed) | cache | yes | TestLateResultBoundary | --- FAIL: TestLateResultBoundary/one_tick_past (0.00s) | deadline_test.go:138: published = true, want false | assertion
+settle: deadline is >= (call at the deadline rejected) | cache | yes | TestLateResultBoundary | --- FAIL: TestLateResultBoundary/at_the_deadline (0.00s) | deadline_test.go:138: published = false, want true | assertion
+get: replacement only strictly after the deadline | cache | yes | TestHungCallTimesOutServesStaleAndIsReplaced | deadline_test.go:69: a = {Fetched:2026-01-15 12:00:00 +0000 UTC Value:old Stale:true} present=true, want "new" stale=false | assertion
+get: expired calls are never replaced | cache | yes | TestHungCallTimesOutServesStaleAndIsReplaced | deadline_test.go:69: a = {Fetched:2026-01-15 12:00:00 +0000 UTC Value:old Stale:true} present=true, want "new" stale=false | assertion
+settle: auth failure does not evict | cache | yes | TestPythonCorpus | --- FAIL: TestPythonCorpus/refused_key_401_drops_cached_rows (0.00s) | model_test.go:234: step 1 key trending: got T*, corpus says <absent> | --- FAIL: TestPyth | assertion
+settle: stale answer taken BEFORE the auth eviction | cache | yes | TestPythonCorpus | --- FAIL: TestPythonCorpus/refused_key_401_drops_cached_rows (0.00s) | model_test.go:234: step 1 key trending: got T*, corpus says <absent> | --- FAIL: TestPyth | assertion
+error path: Gone does not evict | cache | yes | TestGoneFromAReplacedFlightStillEvicts | deadline_test.go:259: a Gone answer from a replaced call did not evict the older copy | assertion
+fly: waiters released before the value is published | cache | yes | TestFlightContextIsCancelledAtTheDeadline | deadline_test.go:212: a = {Fetched:0001-01-01 00:00:00 +0000 UTC Value: Stale:false} present=false, want "old" stale=true | assertion
+fresh tier is <= (age == Fresh still fresh) | cache | yes | TestPythonCorpus | --- FAIL: TestPythonCorpus/fresh_for_120_seconds (0.00s) | model_test.go:234: step 2 key a: got 1, corpus says 2 | --- FAIL: TestPythonCorpus/stale_for_24_hours | assertion
+stale tier is >= (age == Stale refused) | cache | yes | TestPythonCorpus | --- FAIL: TestPythonCorpus/stale_for_24_hours_then_gone (0.00s) | model_test.go:234: step 2 key a: got <absent>, corpus says 1* | --- FAIL: TestPythonCorpus/sta | assertion
+LRU: a fresh hit does not refresh recency | cache | yes | TestPythonCorpus | --- FAIL: TestPythonCorpus/lru_cap_keeps_the_used_key_and_drops_the_oldest (0.00s) | model_test.go:267: step 4: model keeps kept, cache does not | assertion
+LRU: stale serve does not refresh recency | cache | yes | TestStaleServeRefreshesLRU | tiers_test.go:261: a=false b=true c=true | assertion
+bound: entries never evicted | cache | yes | TestPythonCorpus | --- FAIL: TestPythonCorpus/lru_cap_keeps_the_used_key_and_drops_the_oldest (0.00s) | model_test.go:267: step 4: cache len 4, model 3 (cap 3) | --- FAIL: TestPyt | assertion
+cancellation: last waiter does not wait for lingering ones | cache | yes | TestTimedOutWaiterKeepsTheCallAlive | deadline_test.go:365: the call was cancelled although a waiter that timed out still expected it to publish | assertion
+cancellation: abandoned call is never cancelled | cache | yes | TestSoleWaiterCancelsTheCall | deadline_test.go:312: the loader's context was not cancelled when its only caller left | assertion
+deadline: the call's context is not cancelled at its deadline | cache | yes | TestFlightContextIsCancelledAtTheDeadline | deadline_test.go:216: the loader's context was not cancelled at the deadline | assertion
+panic containment removed | cache | yes | TestLoaderPanicIsContainedAndNeverRemembered | panic: SENTINEL secret hak_x | assertion
+timeout hook panic not contained | cache | yes | TestPanickingTimeoutHookIsContained | panic: hook | assertion
+a finished call no longer wins over a simultaneous cancellation | cache | yes | TestAFinishedCallWinsOverASimultaneousCancellation | deadline_test.go:758: iteration 1: map[] context canceled | assertion
+await: no clock recheck after registering the timer (waiter stranded) | cache | yes | TestWaiterIsNotStrandedByTimePassingBeforeItsTimerIsRegistered | deadline_test.go:731: waiter stranded: its timer was registered after its limit had already passed | assertion
+await: the clock recheck ignores a call that has finished | cache | yes | TestAFinishedCallWinsOverASimultaneousDeadline | deadline_test.go:694: iteration 0: map[a:{Fetched:2026-01-15 12:00:01 +0000 UTC Value:v Stale:true}] <nil> | assertion
+early error return abandons the other calls | cache | yes | TestAnErrorReturnsEarlyButOtherCallsStillPublish | deadline_test.go:406: an early error return abandoned the other call instead of letting it publish | assertion
+bucket: tokens may exceed capacity | ratelimit | yes | TestBucketSixThenRefusedThenRefilled | bucket_test.go:62: never above capacity: [true true true true true true true] | assertion
+bucket: stamp does not follow a clock that went back | ratelimit | yes | TestBucketClockGoingBackGivesNothing | bucket_test.go:80: refill resumes from the reduced stamp | assertion
+bucket: a partial token is granted | ratelimit | yes | TestBucketSixThenRefusedThenRefilled | bucket_test.go:51: 0.75 of a token must be refused | assertion
+slots: over-release mints capacity | ratelimit | yes | TestSlotsOverReleaseIsIgnored | limits_test.go:33: over-release minted capacity | assertion
+refusals: never cleared | ratelimit | yes | TestRefusalsCountPerNameAndClearAtTheBound | limits_test.go:89: not cleared at the bound: a=2 d=1 | assertion
+upstream: redirects followed | upstream | yes | TestStatusClassification | client_test.go:91: status 301 -> upstream: unavailable | assertion
+upstream: cap is >= (a body at the cap rejected) | upstream | yes | TestJSONCapIsTwoMebibytes | limits_test.go:36: exact cap: 0 upstream: unavailable | assertion
+upstream: cap not enforced | upstream | yes | TestJSONCapIsTwoMebibytes | limits_test.go:41: want *Error, got <nil> <nil> | assertion
+upstream: dot segments allowed | upstream | yes | TestPathsThatEscapeTheBaseAreRefused | confine_test.go:59: path "/../x" accepted | confine_test.go:62: path "/../x" reached the transport | confine_test.go:59: path "/a/../x" accepted | confine_test. | assertion
+upstream: path may start with // | upstream | yes | TestPathsThatEscapeTheBaseAreRefused | confine_test.go:59: path "//evil.test/x" accepted | confine_test.go:62: path "//evil.test/x" reached the transport | assertion
+upstream: key shape unchecked | upstream | yes | TestNoUsableKeyMeansNoCall | client_test.go:132: want *Error, got <nil> <nil> | assertion
+upstream: 403 is not an auth failure | upstream | yes | TestStatusClassification | client_test.go:91: status 403 -> upstream: unavailable | assertion
+upstream: error body read on failure status | upstream | yes | TestStatusClassification | client_test.go:101: status 401: the error body was read 2 times | assertion
+upstream: transport panic not contained | upstream | yes | TestNilAndPanickingKeyFuncMeanNoCall | panic: SENTINEL hak_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA [recovered, repanicked] | assertion
+upstream: caller cancellation reported as timeout | upstream | yes | TestCallerCancellationIsNotATimeout | limits_test.go:187: upstream: timeout | assertion
+upstream: unusable-key call still reaches the transport | upstream | yes | TestNoUsableKeyMeansNoCall | client_test.go:132: want *Error, got <nil> <nil> | assertion
+
+41 mutants: 41 killed by an intended assertion, 0 survived, 0 weak-or-build kills, 0 misapplied

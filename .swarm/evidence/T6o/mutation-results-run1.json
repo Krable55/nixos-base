@@ -1,0 +1,1362 @@
+[
+ {
+  "line": 45,
+  "pattern": "\\\"\\[redacted\\]\\\"",
+  "old": "func (HLSOrigin) MarshalJSON() ([]byte, error) { return []byte(`\"[redacted]\"`), nil }",
+  "new": "func (HLSOrigin) MarshalJSON() ([]byte, error) { return []byte(`\"\"`), nil }",
+  "result": "killed",
+  "id": 0
+ },
+ {
+  "line": 48,
+  "pattern": "\\\"\\[redacted\\]\\\"",
+  "old": "func (HLSOrigin) MarshalText() ([]byte, error) { return []byte(\"[redacted]\"), nil }",
+  "new": "func (HLSOrigin) MarshalText() ([]byte, error) { return []byte(\"\"), nil }",
+  "result": "survived",
+  "id": 1
+ },
+ {
+  "line": 65,
+  "pattern": "ErrNoKey",
+  "old": "var ErrNoKey = &Error{reason: \"no key\"}",
+  "new": "var ErrRequest = &Error{reason: \"no key\"}",
+  "result": "nocompile",
+  "id": 2
+ },
+ {
+  "line": 68,
+  "pattern": "2048",
+  "old": "const maxOriginPath = 2048",
+  "new": "const maxOriginPath = 4096",
+  "result": "killed",
+  "id": 3
+ },
+ {
+  "line": 72,
+  "pattern": "==",
+  "old": "if cfg.Key == nil || cfg.Dial == nil {",
+  "new": "if cfg.Key != nil || cfg.Dial == nil {",
+  "result": "killed",
+  "id": 4
+ },
+ {
+  "line": 72,
+  "pattern": "==",
+  "old": "if cfg.Key == nil || cfg.Dial == nil {",
+  "new": "if cfg.Key == nil || cfg.Dial != nil {",
+  "result": "killed",
+  "id": 5
+ },
+ {
+  "line": 72,
+  "pattern": "\\|\\|",
+  "old": "if cfg.Key == nil || cfg.Dial == nil {",
+  "new": "if cfg.Key == nil && cfg.Dial == nil {",
+  "result": "killed",
+  "id": 6
+ },
+ {
+  "line": 72,
+  "pattern": "cfg\\.Key == nil \\|\\| ",
+  "old": "if cfg.Key == nil || cfg.Dial == nil {",
+  "new": "if cfg.Dial == nil {",
+  "result": "killed",
+  "id": 7
+ },
+ {
+  "line": 72,
+  "pattern": " \\|\\| cfg\\.Dial == nil",
+  "old": "if cfg.Key == nil || cfg.Dial == nil {",
+  "new": "if cfg.Key == nil {",
+  "result": "killed",
+  "id": 8
+ },
+ {
+  "line": 76,
+  "pattern": "!ok",
+  "old": "if !ok {",
+  "new": "if ok {",
+  "result": "killed",
+  "id": 9
+ },
+ {
+  "line": 77,
+  "pattern": "return nil, ErrDestination",
+  "old": "return nil, ErrDestination",
+  "new": "return &HLSOrigin{state: func() *originState { return &originState{} }}, nil",
+  "result": "killed",
+  "id": 10
+ },
+ {
+  "line": 80,
+  "pattern": "<= ",
+  "old": "if s.setup <= 0 {",
+  "new": "if s.setup < 0 {",
+  "result": "killed",
+  "id": 11
+ },
+ {
+  "line": 81,
+  "pattern": "s\\.setup = SetupTimeout",
+  "old": "s.setup = SetupTimeout",
+  "new": "s.setup = 0",
+  "result": "killed",
+  "id": 12
+ },
+ {
+  "line": 87,
+  "pattern": "!printable",
+  "old": "if !printable(raw) {",
+  "new": "if printable(raw) {",
+  "result": "killed",
+  "id": 13
+ },
+ {
+  "line": 96,
+  "pattern": "s\\.secure = raw\\[len\\(\\\"https://\\\"\\):\\], true",
+  "old": "rest, s.secure = raw[len(\"https://\"):], true",
+  "new": "rest, s.secure = raw[len(\"https://\"):], false",
+  "result": "killed",
+  "id": 14
+ },
+ {
+  "line": 100,
+  "pattern": "strings\\.ContainsAny\\(rest, \\\"\\?#@\\\"\\)",
+  "old": "if strings.ContainsAny(rest, \"?#@\") {",
+  "new": "if false {",
+  "result": "survived",
+  "id": 15
+ },
+ {
+  "line": 104,
+  "pattern": ">= ",
+  "old": "if i := strings.IndexByte(rest, '/'); i >= 0 {",
+  "new": "if i := strings.IndexByte(rest, '/'); i > 0 {",
+  "result": "survived",
+  "id": 16
+ },
+ {
+  "line": 108,
+  "pattern": "!ok",
+  "old": "if !ok {",
+  "new": "if ok {",
+  "result": "killed",
+  "id": 17
+ },
+ {
+  "line": 111,
+  "pattern": "80",
+  "old": "defPort := 80",
+  "new": "defPort := 8080",
+  "result": "killed",
+  "id": 18
+ },
+ {
+  "line": 113,
+  "pattern": "443",
+  "old": "defPort = 443",
+  "new": "defPort = 4443",
+  "result": "killed",
+  "id": 19
+ },
+ {
+  "line": 115,
+  "pattern": "==",
+  "old": "if port == 0 {",
+  "new": "if port != 0 {",
+  "result": "killed",
+  "id": 20
+ },
+ {
+  "line": 120,
+  "pattern": ">= ",
+  "old": "if strings.IndexByte(host, ':') >= 0 {",
+  "new": "if strings.IndexByte(host, ':') > 0 {",
+  "result": "killed",
+  "id": 21
+ },
+ {
+  "line": 121,
+  "pattern": "\\\"\\[\\\" \\+ host \\+ \\\"\\]\\\"",
+  "old": "bracketed = \"[\" + host + \"]\"",
+  "new": "bracketed = host",
+  "result": "killed",
+  "id": 22
+ },
+ {
+  "line": 125,
+  "pattern": "!=",
+  "old": "if port != defPort {",
+  "new": "if port == defPort {",
+  "result": "killed",
+  "id": 23
+ },
+ {
+  "line": 126,
+  "pattern": "s\\.hostHdr = s\\.hostport",
+  "old": "s.hostHdr = s.hostport",
+  "new": "_ = 0",
+  "result": "killed",
+  "id": 24
+ },
+ {
+  "line": 128,
+  "pattern": "strings\\.TrimRight\\(path, \\\"/\\\"\\)",
+  "old": "s.base = strings.TrimRight(path, \"/\")",
+  "new": "s.base = path",
+  "result": "killed",
+  "id": 25
+ },
+ {
+  "line": 129,
+  "pattern": "!=",
+  "old": "if len(s.base) > maxOriginPath || s.base != \"\" && !confined(s.base) {",
+  "new": "if len(s.base) > maxOriginPath || s.base == \"\" && !confined(s.base) {",
+  "result": "killed",
+  "id": 26
+ },
+ {
+  "line": 129,
+  "pattern": "&&",
+  "old": "if len(s.base) > maxOriginPath || s.base != \"\" && !confined(s.base) {",
+  "new": "if len(s.base) > maxOriginPath || s.base != \"\" || !confined(s.base) {",
+  "result": "killed",
+  "id": 27
+ },
+ {
+  "line": 129,
+  "pattern": "\\|\\|",
+  "old": "if len(s.base) > maxOriginPath || s.base != \"\" && !confined(s.base) {",
+  "new": "if len(s.base) > maxOriginPath && s.base != \"\" && !confined(s.base) {",
+  "result": "killed",
+  "id": 28
+ },
+ {
+  "line": 129,
+  "pattern": " > ",
+  "old": "if len(s.base) > maxOriginPath || s.base != \"\" && !confined(s.base) {",
+  "new": "if len(s.base) >= maxOriginPath || s.base != \"\" && !confined(s.base) {",
+  "result": "survived",
+  "id": 29
+ },
+ {
+  "line": 129,
+  "pattern": "!confined",
+  "old": "if len(s.base) > maxOriginPath || s.base != \"\" && !confined(s.base) {",
+  "new": "if len(s.base) > maxOriginPath || s.base != \"\" && confined(s.base) {",
+  "result": "killed",
+  "id": 30
+ },
+ {
+  "line": 136,
+  "pattern": "&&",
+  "old": "return len(s) >= len(prefix) && strings.EqualFold(s[:len(prefix)], prefix)",
+  "new": "return len(s) >= len(prefix) || strings.EqualFold(s[:len(prefix)], prefix)",
+  "result": "killed",
+  "id": 31
+ },
+ {
+  "line": 136,
+  "pattern": ">= ",
+  "old": "return len(s) >= len(prefix) && strings.EqualFold(s[:len(prefix)], prefix)",
+  "new": "return len(s) > len(prefix) && strings.EqualFold(s[:len(prefix)], prefix)",
+  "result": "survived",
+  "id": 32
+ },
+ {
+  "line": 144,
+  "pattern": " < ",
+  "old": "if end < 0 {",
+  "new": "if end <= 0 {",
+  "result": "survived",
+  "id": 33
+ },
+ {
+  "line": 149,
+  "pattern": "!=",
+  "old": "if err != nil || !addr.Is6() || addr.Zone() != \"\" {",
+  "new": "if err == nil || !addr.Is6() || addr.Zone() != \"\" {",
+  "result": "killed",
+  "id": 34
+ },
+ {
+  "line": 149,
+  "pattern": "!=",
+  "old": "if err != nil || !addr.Is6() || addr.Zone() != \"\" {",
+  "new": "if err != nil || !addr.Is6() || addr.Zone() == \"\" {",
+  "result": "killed",
+  "id": 35
+ },
+ {
+  "line": 149,
+  "pattern": "\\|\\|",
+  "old": "if err != nil || !addr.Is6() || addr.Zone() != \"\" {",
+  "new": "if err != nil && !addr.Is6() || addr.Zone() != \"\" {",
+  "result": "killed",
+  "id": 36
+ },
+ {
+  "line": 149,
+  "pattern": "\\|\\|",
+  "old": "if err != nil || !addr.Is6() || addr.Zone() != \"\" {",
+  "new": "if err != nil || !addr.Is6() && addr.Zone() != \"\" {",
+  "result": "killed",
+  "id": 37
+ },
+ {
+  "line": 149,
+  "pattern": "addr\\.Zone\\(\\) != \\\"\\\"",
+  "old": "if err != nil || !addr.Is6() || addr.Zone() != \"\" {",
+  "new": "if err != nil || !addr.Is6() || false {",
+  "result": "killed",
+  "id": 38
+ },
+ {
+  "line": 149,
+  "pattern": "!addr\\.Is6\\(\\)",
+  "old": "if err != nil || !addr.Is6() || addr.Zone() != \"\" {",
+  "new": "if err != nil || false || addr.Zone() != \"\" {",
+  "result": "killed",
+  "id": 39
+ },
+ {
+  "line": 154,
+  "pattern": ">= ",
+  "old": "if i := strings.IndexByte(a, ':'); i >= 0 {",
+  "new": "if i := strings.IndexByte(a, ':'); i > 0 {",
+  "result": "survived",
+  "id": 40
+ },
+ {
+  "line": 157,
+  "pattern": "!hostName",
+  "old": "if !hostName(host) {",
+  "new": "if hostName(host) {",
+  "result": "killed",
+  "id": 41
+ },
+ {
+  "line": 160,
+  "pattern": "strings\\.ToLower\\(host\\)",
+  "old": "host = strings.ToLower(host)",
+  "new": "host = host",
+  "result": "killed",
+  "id": 42
+ },
+ {
+  "line": 162,
+  "pattern": "==",
+  "old": "if portText == \"\" {",
+  "new": "if portText != \"\" {",
+  "result": "killed",
+  "id": 43
+ },
+ {
+  "line": 165,
+  "pattern": "!=",
+  "old": "if portText[0] != ':' {",
+  "new": "if portText[0] == ':' {",
+  "result": "killed",
+  "id": 44
+ },
+ {
+  "line": 175,
+  "pattern": "==",
+  "old": "if h == \"\" || len(h) > 253 {",
+  "new": "if h != \"\" || len(h) > 253 {",
+  "result": "killed",
+  "id": 45
+ },
+ {
+  "line": 175,
+  "pattern": "\\|\\|",
+  "old": "if h == \"\" || len(h) > 253 {",
+  "new": "if h == \"\" && len(h) > 253 {",
+  "result": "survived",
+  "id": 46
+ },
+ {
+  "line": 175,
+  "pattern": " > ",
+  "old": "if h == \"\" || len(h) > 253 {",
+  "new": "if h == \"\" || len(h) >= 253 {",
+  "result": "survived",
+  "id": 47
+ },
+ {
+  "line": 175,
+  "pattern": "253",
+  "old": "if h == \"\" || len(h) > 253 {",
+  "new": "if h == \"\" || len(h) > 254 {",
+  "result": "survived",
+  "id": 48
+ },
+ {
+  "line": 179,
+  "pattern": "==",
+  "old": "if label == \"\" || len(label) > 63 || label[0] == '-' || label[len(label)-1] == '-' {",
+  "new": "if label != \"\" || len(label) > 63 || label[0] == '-' || label[len(label)-1] == '-' {",
+  "result": "killed",
+  "id": 49
+ },
+ {
+  "line": 179,
+  "pattern": "==",
+  "old": "if label == \"\" || len(label) > 63 || label[0] == '-' || label[len(label)-1] == '-' {",
+  "new": "if label == \"\" || len(label) > 63 || label[0] != '-' || label[len(label)-1] == '-' {",
+  "result": "killed",
+  "id": 50
+ },
+ {
+  "line": 179,
+  "pattern": "==",
+  "old": "if label == \"\" || len(label) > 63 || label[0] == '-' || label[len(label)-1] == '-' {",
+  "new": "if label == \"\" || len(label) > 63 || label[0] == '-' || label[len(label)-1] != '-' {",
+  "result": "killed",
+  "id": 51
+ },
+ {
+  "line": 179,
+  "pattern": "\\|\\|",
+  "old": "if label == \"\" || len(label) > 63 || label[0] == '-' || label[len(label)-1] == '-' {",
+  "new": "if label == \"\" && len(label) > 63 || label[0] == '-' || label[len(label)-1] == '-' {",
+  "result": "killed",
+  "id": 52
+ },
+ {
+  "line": 179,
+  "pattern": "\\|\\|",
+  "old": "if label == \"\" || len(label) > 63 || label[0] == '-' || label[len(label)-1] == '-' {",
+  "new": "if label == \"\" || len(label) > 63 && label[0] == '-' || label[len(label)-1] == '-' {",
+  "result": "killed",
+  "id": 53
+ },
+ {
+  "line": 179,
+  "pattern": "\\|\\|",
+  "old": "if label == \"\" || len(label) > 63 || label[0] == '-' || label[len(label)-1] == '-' {",
+  "new": "if label == \"\" || len(label) > 63 || label[0] == '-' && label[len(label)-1] == '-' {",
+  "result": "killed",
+  "id": 54
+ },
+ {
+  "line": 179,
+  "pattern": " > ",
+  "old": "if label == \"\" || len(label) > 63 || label[0] == '-' || label[len(label)-1] == '-' {",
+  "new": "if label == \"\" || len(label) >= 63 || label[0] == '-' || label[len(label)-1] == '-' {",
+  "result": "survived",
+  "id": 55
+ },
+ {
+  "line": 179,
+  "pattern": "63",
+  "old": "if label == \"\" || len(label) > 63 || label[0] == '-' || label[len(label)-1] == '-' {",
+  "new": "if label == \"\" || len(label) > 64 || label[0] == '-' || label[len(label)-1] == '-' {",
+  "result": "survived",
+  "id": 56
+ },
+ {
+  "line": 179,
+  "pattern": "label\\[0\\] == '-' \\|\\| ",
+  "old": "if label == \"\" || len(label) > 63 || label[0] == '-' || label[len(label)-1] == '-' {",
+  "new": "if label == \"\" || len(label) > 63 || label[len(label)-1] == '-' {",
+  "result": "killed",
+  "id": 57
+ },
+ {
+  "line": 182,
+  "pattern": " < ",
+  "old": "for i := 0; i < len(label); i++ {",
+  "new": "for i := 0; i <= len(label); i++ {",
+  "result": "killed",
+  "id": 58
+ },
+ {
+  "line": 184,
+  "pattern": "==",
+  "old": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '-' || c == '_') {",
+  "new": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c != '-' || c == '_') {",
+  "result": "killed",
+  "id": 59
+ },
+ {
+  "line": 184,
+  "pattern": "==",
+  "old": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '-' || c == '_') {",
+  "new": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '-' || c != '_') {",
+  "result": "killed",
+  "id": 60
+ },
+ {
+  "line": 184,
+  "pattern": "&&",
+  "old": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '-' || c == '_') {",
+  "new": "if !(c >= 'a' || c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '-' || c == '_') {",
+  "result": "killed",
+  "id": 61
+ },
+ {
+  "line": 184,
+  "pattern": "&&",
+  "old": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '-' || c == '_') {",
+  "new": "if !(c >= 'a' && c <= 'z' || c >= 'A' || c <= 'Z' || c >= '0' && c <= '9' || c == '-' || c == '_') {",
+  "result": "killed",
+  "id": 62
+ },
+ {
+  "line": 184,
+  "pattern": "&&",
+  "old": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '-' || c == '_') {",
+  "new": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' || c <= '9' || c == '-' || c == '_') {",
+  "result": "killed",
+  "id": 63
+ },
+ {
+  "line": 184,
+  "pattern": "\\|\\|",
+  "old": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '-' || c == '_') {",
+  "new": "if !(c >= 'a' && c <= 'z' && c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '-' || c == '_') {",
+  "result": "killed",
+  "id": 64
+ },
+ {
+  "line": 184,
+  "pattern": "\\|\\|",
+  "old": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '-' || c == '_') {",
+  "new": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' && c >= '0' && c <= '9' || c == '-' || c == '_') {",
+  "result": "killed",
+  "id": 65
+ },
+ {
+  "line": 184,
+  "pattern": "\\|\\|",
+  "old": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '-' || c == '_') {",
+  "new": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' && c == '-' || c == '_') {",
+  "result": "killed",
+  "id": 66
+ },
+ {
+  "line": 184,
+  "pattern": "\\|\\|",
+  "old": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '-' || c == '_') {",
+  "new": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '-' && c == '_') {",
+  "result": "nocompile",
+  "id": 67
+ },
+ {
+  "line": 184,
+  "pattern": "<= ",
+  "old": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '-' || c == '_') {",
+  "new": "if !(c >= 'a' && c < 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '-' || c == '_') {",
+  "result": "killed",
+  "id": 68
+ },
+ {
+  "line": 184,
+  "pattern": "<= ",
+  "old": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '-' || c == '_') {",
+  "new": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c < 'Z' || c >= '0' && c <= '9' || c == '-' || c == '_') {",
+  "result": "survived",
+  "id": 69
+ },
+ {
+  "line": 184,
+  "pattern": "<= ",
+  "old": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '-' || c == '_') {",
+  "new": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c < '9' || c == '-' || c == '_') {",
+  "result": "killed",
+  "id": 70
+ },
+ {
+  "line": 184,
+  "pattern": ">= ",
+  "old": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '-' || c == '_') {",
+  "new": "if !(c > 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '-' || c == '_') {",
+  "result": "killed",
+  "id": 71
+ },
+ {
+  "line": 184,
+  "pattern": ">= ",
+  "old": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '-' || c == '_') {",
+  "new": "if !(c >= 'a' && c <= 'z' || c > 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '-' || c == '_') {",
+  "result": "survived",
+  "id": 72
+ },
+ {
+  "line": 184,
+  "pattern": ">= ",
+  "old": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '-' || c == '_') {",
+  "new": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c > '0' && c <= '9' || c == '-' || c == '_') {",
+  "result": "killed",
+  "id": 73
+ },
+ {
+  "line": 193,
+  "pattern": "==",
+  "old": "if p == \"\" {",
+  "new": "if p != \"\" {",
+  "result": "killed",
+  "id": 74
+ },
+ {
+  "line": 197,
+  "pattern": " < ",
+  "old": "for i := 0; i < len(p); i++ {",
+  "new": "for i := 0; i <= len(p); i++ {",
+  "result": "killed",
+  "id": 75
+ },
+ {
+  "line": 198,
+  "pattern": "\\|\\|",
+  "old": "if p[i] < '0' || p[i] > '9' {",
+  "new": "if p[i] < '0' && p[i] > '9' {",
+  "result": "killed",
+  "id": 76
+ },
+ {
+  "line": 198,
+  "pattern": " < ",
+  "old": "if p[i] < '0' || p[i] > '9' {",
+  "new": "if p[i] <= '0' || p[i] > '9' {",
+  "result": "killed",
+  "id": 77
+ },
+ {
+  "line": 198,
+  "pattern": " > ",
+  "old": "if p[i] < '0' || p[i] > '9' {",
+  "new": "if p[i] < '0' || p[i] >= '9' {",
+  "result": "killed",
+  "id": 78
+ },
+ {
+  "line": 201,
+  "pattern": " > ",
+  "old": "if n = n*10 + int(p[i]-'0'); n > 65535 {",
+  "new": "if n = n*10 + int(p[i]-'0'); n >= 65535 {",
+  "result": "survived",
+  "id": 79
+ },
+ {
+  "line": 201,
+  "pattern": "65535",
+  "old": "if n = n*10 + int(p[i]-'0'); n > 65535 {",
+  "new": "if n = n*10 + int(p[i]-'0'); n > 65536 {",
+  "result": "killed",
+  "id": 80
+ },
+ {
+  "line": 205,
+  "pattern": "!=",
+  "old": "return n, n != 0",
+  "new": "return n, n == 0",
+  "result": "killed",
+  "id": 81
+ },
+ {
+  "line": 205,
+  "pattern": "n != 0",
+  "old": "return n, n != 0",
+  "new": "return n, true",
+  "result": "killed",
+  "id": 82
+ },
+ {
+  "line": 209,
+  "pattern": "==",
+  "old": "if n == 0 {",
+  "new": "if n != 0 {",
+  "result": "killed",
+  "id": 83
+ },
+ {
+  "line": 214,
+  "pattern": " > ",
+  "old": "for ; n > 0; n /= 10 {",
+  "new": "for ; n >= 0; n /= 10 {",
+  "result": "killed",
+  "id": 84
+ },
+ {
+  "line": 224,
+  "pattern": "!=",
+  "old": "if len(p) < 2 || p[0] != '/' {",
+  "new": "if len(p) < 2 || p[0] == '/' {",
+  "result": "killed",
+  "id": 85
+ },
+ {
+  "line": 224,
+  "pattern": "\\|\\|",
+  "old": "if len(p) < 2 || p[0] != '/' {",
+  "new": "if len(p) < 2 && p[0] != '/' {",
+  "result": "killed",
+  "id": 86
+ },
+ {
+  "line": 224,
+  "pattern": " < ",
+  "old": "if len(p) < 2 || p[0] != '/' {",
+  "new": "if len(p) <= 2 || p[0] != '/' {",
+  "result": "killed",
+  "id": 87
+ },
+ {
+  "line": 228,
+  "pattern": "==",
+  "old": "if seg == \"\" || seg == \".\" || seg == \"..\" {",
+  "new": "if seg != \"\" || seg == \".\" || seg == \"..\" {",
+  "result": "killed",
+  "id": 88
+ },
+ {
+  "line": 228,
+  "pattern": "==",
+  "old": "if seg == \"\" || seg == \".\" || seg == \"..\" {",
+  "new": "if seg == \"\" || seg != \".\" || seg == \"..\" {",
+  "result": "killed",
+  "id": 89
+ },
+ {
+  "line": 228,
+  "pattern": "==",
+  "old": "if seg == \"\" || seg == \".\" || seg == \"..\" {",
+  "new": "if seg == \"\" || seg == \".\" || seg != \"..\" {",
+  "result": "killed",
+  "id": 90
+ },
+ {
+  "line": 228,
+  "pattern": "\\|\\|",
+  "old": "if seg == \"\" || seg == \".\" || seg == \"..\" {",
+  "new": "if seg == \"\" && seg == \".\" || seg == \"..\" {",
+  "result": "nocompile",
+  "id": 91
+ },
+ {
+  "line": 228,
+  "pattern": "\\|\\|",
+  "old": "if seg == \"\" || seg == \".\" || seg == \"..\" {",
+  "new": "if seg == \"\" || seg == \".\" && seg == \"..\" {",
+  "result": "nocompile",
+  "id": 92
+ },
+ {
+  "line": 228,
+  "pattern": " \\|\\| seg == \"\\.\\.\"",
+  "old": "if seg == \"\" || seg == \".\" || seg == \"..\" {",
+  "new": "if seg == \"\" || seg == \".\" {",
+  "result": "killed",
+  "id": 93
+ },
+ {
+  "line": 228,
+  "pattern": " \\|\\| seg == \"\\.\"",
+  "old": "if seg == \"\" || seg == \".\" || seg == \"..\" {",
+  "new": "if seg == \"\" || seg == \"..\" {",
+  "result": "killed",
+  "id": 94
+ },
+ {
+  "line": 228,
+  "pattern": "seg == \"\" \\|\\| ",
+  "old": "if seg == \"\" || seg == \".\" || seg == \"..\" {",
+  "new": "if seg == \".\" || seg == \"..\" {",
+  "result": "killed",
+  "id": 95
+ },
+ {
+  "line": 231,
+  "pattern": " < ",
+  "old": "for i := 0; i < len(seg); i++ {",
+  "new": "for i := 0; i <= len(seg); i++ {",
+  "result": "killed",
+  "id": 96
+ },
+ {
+  "line": 233,
+  "pattern": "==",
+  "old": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '.' || c == '_' || c == '~' || c == '-') {",
+  "new": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c != '.' || c == '_' || c == '~' || c == '-') {",
+  "result": "killed",
+  "id": 97
+ },
+ {
+  "line": 233,
+  "pattern": "==",
+  "old": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '.' || c == '_' || c == '~' || c == '-') {",
+  "new": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '.' || c != '_' || c == '~' || c == '-') {",
+  "result": "killed",
+  "id": 98
+ },
+ {
+  "line": 233,
+  "pattern": "==",
+  "old": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '.' || c == '_' || c == '~' || c == '-') {",
+  "new": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '.' || c == '_' || c != '~' || c == '-') {",
+  "result": "killed",
+  "id": 99
+ },
+ {
+  "line": 233,
+  "pattern": "==",
+  "old": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '.' || c == '_' || c == '~' || c == '-') {",
+  "new": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '.' || c == '_' || c == '~' || c != '-') {",
+  "result": "killed",
+  "id": 100
+ },
+ {
+  "line": 233,
+  "pattern": "&&",
+  "old": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '.' || c == '_' || c == '~' || c == '-') {",
+  "new": "if !(c >= 'a' || c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '.' || c == '_' || c == '~' || c == '-') {",
+  "result": "killed",
+  "id": 101
+ },
+ {
+  "line": 233,
+  "pattern": "&&",
+  "old": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '.' || c == '_' || c == '~' || c == '-') {",
+  "new": "if !(c >= 'a' && c <= 'z' || c >= 'A' || c <= 'Z' || c >= '0' && c <= '9' || c == '.' || c == '_' || c == '~' || c == '-') {",
+  "result": "killed",
+  "id": 102
+ },
+ {
+  "line": 233,
+  "pattern": "&&",
+  "old": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '.' || c == '_' || c == '~' || c == '-') {",
+  "new": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' || c <= '9' || c == '.' || c == '_' || c == '~' || c == '-') {",
+  "result": "killed",
+  "id": 103
+ },
+ {
+  "line": 233,
+  "pattern": "\\|\\|",
+  "old": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '.' || c == '_' || c == '~' || c == '-') {",
+  "new": "if !(c >= 'a' && c <= 'z' && c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '.' || c == '_' || c == '~' || c == '-') {",
+  "result": "killed",
+  "id": 104
+ },
+ {
+  "line": 233,
+  "pattern": "\\|\\|",
+  "old": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '.' || c == '_' || c == '~' || c == '-') {",
+  "new": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' && c >= '0' && c <= '9' || c == '.' || c == '_' || c == '~' || c == '-') {",
+  "result": "killed",
+  "id": 105
+ },
+ {
+  "line": 233,
+  "pattern": "\\|\\|",
+  "old": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '.' || c == '_' || c == '~' || c == '-') {",
+  "new": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' && c == '.' || c == '_' || c == '~' || c == '-') {",
+  "result": "killed",
+  "id": 106
+ },
+ {
+  "line": 233,
+  "pattern": "\\|\\|",
+  "old": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '.' || c == '_' || c == '~' || c == '-') {",
+  "new": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '.' && c == '_' || c == '~' || c == '-') {",
+  "result": "nocompile",
+  "id": 107
+ },
+ {
+  "line": 233,
+  "pattern": "\\|\\|",
+  "old": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '.' || c == '_' || c == '~' || c == '-') {",
+  "new": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '.' || c == '_' && c == '~' || c == '-') {",
+  "result": "nocompile",
+  "id": 108
+ },
+ {
+  "line": 233,
+  "pattern": "\\|\\|",
+  "old": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '.' || c == '_' || c == '~' || c == '-') {",
+  "new": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '.' || c == '_' || c == '~' && c == '-') {",
+  "result": "nocompile",
+  "id": 109
+ },
+ {
+  "line": 233,
+  "pattern": "<= ",
+  "old": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '.' || c == '_' || c == '~' || c == '-') {",
+  "new": "if !(c >= 'a' && c < 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '.' || c == '_' || c == '~' || c == '-') {",
+  "result": "killed",
+  "id": 110
+ },
+ {
+  "line": 233,
+  "pattern": "<= ",
+  "old": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '.' || c == '_' || c == '~' || c == '-') {",
+  "new": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c < 'Z' || c >= '0' && c <= '9' || c == '.' || c == '_' || c == '~' || c == '-') {",
+  "result": "survived",
+  "id": 111
+ },
+ {
+  "line": 233,
+  "pattern": "<= ",
+  "old": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '.' || c == '_' || c == '~' || c == '-') {",
+  "new": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c < '9' || c == '.' || c == '_' || c == '~' || c == '-') {",
+  "result": "survived",
+  "id": 112
+ },
+ {
+  "line": 233,
+  "pattern": ">= ",
+  "old": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '.' || c == '_' || c == '~' || c == '-') {",
+  "new": "if !(c > 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '.' || c == '_' || c == '~' || c == '-') {",
+  "result": "killed",
+  "id": 113
+ },
+ {
+  "line": 233,
+  "pattern": ">= ",
+  "old": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '.' || c == '_' || c == '~' || c == '-') {",
+  "new": "if !(c >= 'a' && c <= 'z' || c > 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '.' || c == '_' || c == '~' || c == '-') {",
+  "result": "killed",
+  "id": 114
+ },
+ {
+  "line": 233,
+  "pattern": ">= ",
+  "old": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '.' || c == '_' || c == '~' || c == '-') {",
+  "new": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c > '0' && c <= '9' || c == '.' || c == '_' || c == '~' || c == '-') {",
+  "result": "survived",
+  "id": 115
+ },
+ {
+  "line": 233,
+  "pattern": "c == '~' \\|\\| ",
+  "old": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '.' || c == '_' || c == '~' || c == '-') {",
+  "new": "if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '.' || c == '_' || c == '-') {",
+  "result": "killed",
+  "id": 116
+ },
+ {
+  "line": 243,
+  "pattern": " > ",
+  "old": "if len(k) > 256 {",
+  "new": "if len(k) >= 256 {",
+  "result": "survived",
+  "id": 117
+ },
+ {
+  "line": 243,
+  "pattern": "256",
+  "old": "if len(k) > 256 {",
+  "new": "if len(k) > 257 {",
+  "result": "killed",
+  "id": 118
+ },
+ {
+  "line": 246,
+  "pattern": " < ",
+  "old": "for i := 0; i < len(k); i++ {",
+  "new": "for i := 0; i <= len(k); i++ {",
+  "result": "killed",
+  "id": 119
+ },
+ {
+  "line": 247,
+  "pattern": "\\|\\|",
+  "old": "if k[i] < '!' || k[i] > '~' {",
+  "new": "if k[i] < '!' && k[i] > '~' {",
+  "result": "killed",
+  "id": 120
+ },
+ {
+  "line": 247,
+  "pattern": " < ",
+  "old": "if k[i] < '!' || k[i] > '~' {",
+  "new": "if k[i] <= '!' || k[i] > '~' {",
+  "result": "survived",
+  "id": 121
+ },
+ {
+  "line": 247,
+  "pattern": " > ",
+  "old": "if k[i] < '!' || k[i] > '~' {",
+  "new": "if k[i] < '!' || k[i] >= '~' {",
+  "result": "survived",
+  "id": 122
+ },
+ {
+  "line": 256,
+  "pattern": "256",
+  "old": "b := make([]byte, 0, 256+len(path))",
+  "new": "b := make([]byte, 0, 257+len(path))",
+  "result": "survived",
+  "id": 123
+ },
+ {
+  "line": 265,
+  "pattern": "!=",
+  "old": "if rng != \"\" {",
+  "new": "if rng == \"\" {",
+  "result": "killed",
+  "id": 124
+ },
+ {
+  "line": 266,
+  "pattern": "\\\"Range: \\\"",
+  "old": "b = append(b, \"Range: \"...)",
+  "new": "b = append(b, \"range: \"...)",
+  "result": "killed",
+  "id": 125
+ },
+ {
+  "line": 279,
+  "pattern": "\\|\\|",
+  "old": "if len(path) > maxOriginPath || !confined(path) || !rangeOK(rangeValue) {",
+  "new": "if len(path) > maxOriginPath && !confined(path) || !rangeOK(rangeValue) {",
+  "result": "killed",
+  "id": 126
+ },
+ {
+  "line": 279,
+  "pattern": "\\|\\|",
+  "old": "if len(path) > maxOriginPath || !confined(path) || !rangeOK(rangeValue) {",
+  "new": "if len(path) > maxOriginPath || !confined(path) && !rangeOK(rangeValue) {",
+  "result": "killed",
+  "id": 127
+ },
+ {
+  "line": 279,
+  "pattern": " > ",
+  "old": "if len(path) > maxOriginPath || !confined(path) || !rangeOK(rangeValue) {",
+  "new": "if len(path) >= maxOriginPath || !confined(path) || !rangeOK(rangeValue) {",
+  "result": "survived",
+  "id": 128
+ },
+ {
+  "line": 279,
+  "pattern": "!confined",
+  "old": "if len(path) > maxOriginPath || !confined(path) || !rangeOK(rangeValue) {",
+  "new": "if len(path) > maxOriginPath || confined(path) || !rangeOK(rangeValue) {",
+  "result": "killed",
+  "id": 129
+ },
+ {
+  "line": 279,
+  "pattern": "!rangeOK",
+  "old": "if len(path) > maxOriginPath || !confined(path) || !rangeOK(rangeValue) {",
+  "new": "if len(path) > maxOriginPath || !confined(path) || rangeOK(rangeValue) {",
+  "result": "killed",
+  "id": 130
+ },
+ {
+  "line": 280,
+  "pattern": "ErrRequest",
+  "old": "return nil, ErrRequest",
+  "new": "return nil, ErrNoKey",
+  "result": "killed",
+  "id": 131
+ },
+ {
+  "line": 283,
+  "pattern": "==",
+  "old": "if key == \"\" {",
+  "new": "if key != \"\" {",
+  "result": "killed",
+  "id": 132
+ },
+ {
+  "line": 283,
+  "pattern": "if key == \\\"\\\" \\{",
+  "old": "if key == \"\" {",
+  "new": "if false {",
+  "result": "killed",
+  "id": 133
+ },
+ {
+  "line": 284,
+  "pattern": "ErrNoKey",
+  "old": "return nil, ErrNoKey",
+  "new": "return nil, ErrRequest",
+  "result": "killed",
+  "id": 134
+ },
+ {
+  "line": 286,
+  "pattern": "!keyOK",
+  "old": "if !keyOK(key) {",
+  "new": "if keyOK(key) {",
+  "result": "killed",
+  "id": 135
+ },
+ {
+  "line": 287,
+  "pattern": "ErrRequest",
+  "old": "return nil, ErrRequest",
+  "new": "return nil, ErrNoKey",
+  "result": "killed",
+  "id": 136
+ },
+ {
+  "line": 290,
+  "pattern": "\\bcancel\\(\\)",
+  "old": "defer cancel()",
+  "new": "defer _ = 0",
+  "result": "nocompile",
+  "id": 137
+ },
+ {
+  "line": 291,
+  "pattern": "s\\.dial\\(setup,",
+  "old": "raw, err := call(setup, func() (net.Conn, error) { return s.dial(setup, \"tcp\", s.hostport) },",
+  "new": "raw, err := call(setup, func() (net.Conn, error) { return s.dial(context.Background(), \"tcp\", s.hostport) },",
+  "result": "survived",
+  "id": 138
+ },
+ {
+  "line": 291,
+  "pattern": "\\\"tcp\\\"",
+  "old": "raw, err := call(setup, func() (net.Conn, error) { return s.dial(setup, \"tcp\", s.hostport) },",
+  "new": "raw, err := call(setup, func() (net.Conn, error) { return s.dial(setup, \"tcp4\", s.hostport) },",
+  "result": "killed",
+  "id": 139
+ },
+ {
+  "line": 293,
+  "pattern": "!=",
+  "old": "if late != nil {",
+  "new": "if late == nil {",
+  "result": "killed",
+  "id": 140
+ },
+ {
+  "line": 294,
+  "pattern": "late\\.Close\\(\\)",
+  "old": "late.Close()",
+  "new": "_ = late",
+  "result": "killed",
+  "id": 141
+ },
+ {
+  "line": 297,
+  "pattern": "!=",
+  "old": "if err != nil || raw == nil {",
+  "new": "if err == nil || raw == nil {",
+  "result": "killed",
+  "id": 142
+ },
+ {
+  "line": 297,
+  "pattern": "==",
+  "old": "if err != nil || raw == nil {",
+  "new": "if err != nil || raw != nil {",
+  "result": "killed",
+  "id": 143
+ },
+ {
+  "line": 297,
+  "pattern": "\\|\\|",
+  "old": "if err != nil || raw == nil {",
+  "new": "if err != nil && raw == nil {",
+  "result": "killed",
+  "id": 144
+ },
+ {
+  "line": 298,
+  "pattern": "ErrDial",
+  "old": "return nil, originFailure(setup, ctx, ErrDial)",
+  "new": "return nil, originFailure(setup, ctx, ErrResponse)",
+  "result": "killed",
+  "id": 145
+ },
+ {
+  "line": 300,
+  "pattern": "raw\\.Close\\(\\)",
+  "old": "stop := context.AfterFunc(setup, func() { raw.Close() })",
+  "new": "stop := context.AfterFunc(setup, func() { _ = 0 })",
+  "result": "killed",
+  "id": 146
+ },
+ {
+  "line": 302,
+  "pattern": "!=",
+  "old": "if err != nil {",
+  "new": "if err == nil {",
+  "result": "killed",
+  "id": 147
+ },
+ {
+  "line": 303,
+  "pattern": "\\bstop\\(\\)$",
+  "old": "stop()",
+  "new": "_ = 0",
+  "result": "survived",
+  "id": 148
+ },
+ {
+  "line": 304,
+  "pattern": "raw\\.Close\\(\\)",
+  "old": "raw.Close()",
+  "new": "_ = 0",
+  "result": "killed",
+  "id": 149
+ },
+ {
+  "line": 307,
+  "pattern": "!stop\\(\\)",
+  "old": "if !stop() { // the deadline or the caller fired while the head was arriving",
+  "new": "if false { // the deadline or the caller fired while the head was arriving",
+  "result": "killed",
+  "id": 150
+ },
+ {
+  "line": 308,
+  "pattern": "raw\\.Close\\(\\)",
+  "old": "raw.Close()",
+  "new": "_ = 0",
+  "result": "survived",
+  "id": 151
+ },
+ {
+  "line": 309,
+  "pattern": "ErrTimeout",
+  "old": "return nil, originFailure(setup, ctx, ErrTimeout)",
+  "new": "return nil, originFailure(setup, ctx, ErrDial)",
+  "result": "survived",
+  "id": 152
+ },
+ {
+  "line": 311,
+  "pattern": "newResponse\\(ctx,",
+  "old": "return newResponse(ctx, conn, p, 0), nil",
+  "new": "return newResponse(context.Background(), conn, p, 0), nil",
+  "result": "killed",
+  "id": 153
+ },
+ {
+  "line": 317,
+  "pattern": "==",
+  "old": "if dl, ok := parent.Deadline(); ok && parent.Err() == nil && !time.Now().Before(dl) {",
+  "new": "if dl, ok := parent.Deadline(); ok && parent.Err() != nil && !time.Now().Before(dl) {",
+  "result": "survived",
+  "id": 154
+ },
+ {
+  "line": 317,
+  "pattern": "&&",
+  "old": "if dl, ok := parent.Deadline(); ok && parent.Err() == nil && !time.Now().Before(dl) {",
+  "new": "if dl, ok := parent.Deadline(); ok || parent.Err() == nil && !time.Now().Before(dl) {",
+  "result": "killed",
+  "id": 155
+ },
+ {
+  "line": 317,
+  "pattern": "&&",
+  "old": "if dl, ok := parent.Deadline(); ok && parent.Err() == nil && !time.Now().Before(dl) {",
+  "new": "if dl, ok := parent.Deadline(); ok && parent.Err() == nil || !time.Now().Before(dl) {",
+  "result": "killed",
+  "id": 156
+ },
+ {
+  "line": 317,
+  "pattern": "parent\\.Err\\(\\) == nil && ",
+  "old": "if dl, ok := parent.Deadline(); ok && parent.Err() == nil && !time.Now().Before(dl) {",
+  "new": "if dl, ok := parent.Deadline(); ok && !time.Now().Before(dl) {",
+  "result": "survived",
+  "id": 157
+ },
+ {
+  "line": 318,
+  "pattern": "ErrCanceled",
+  "old": "return &Error{reason: ErrCanceled.reason, cause: context.DeadlineExceeded}",
+  "new": "return &Error{reason: ErrTimeout.reason, cause: context.DeadlineExceeded}",
+  "result": "survived",
+  "id": 158
+ },
+ {
+  "line": 327,
+  "pattern": "raw\\.SetDeadline\\(dl\\)",
+  "old": "raw.SetDeadline(dl)",
+  "new": "_ = dl",
+  "result": "survived",
+  "id": 159
+ },
+ {
+  "line": 333,
+  "pattern": "tlsConfig\\(s\\.host\\)",
+  "old": "tc := tls.Client(raw, (&Client{tls: s.tls}).tlsConfig(s.host))",
+  "new": "tc := tls.Client(raw, (&Client{tls: s.tls}).tlsConfig(\"x\"))",
+  "result": "killed",
+  "id": 160
+ },
+ {
+  "line": 334,
+  "pattern": "!=",
+  "old": "if err := tc.HandshakeContext(ctx); err != nil {",
+  "new": "if err := tc.HandshakeContext(ctx); err == nil {",
+  "result": "killed",
+  "id": 161
+ },
+ {
+  "line": 335,
+  "pattern": "ErrTLS",
+  "old": "return nil, nil, ErrTLS",
+  "new": "return nil, nil, ErrDial",
+  "result": "killed",
+  "id": 162
+ },
+ {
+  "line": 339,
+  "pattern": "!=",
+  "old": "if _, err := conn.Write(s.request(path, key, rng)); err != nil {",
+  "new": "if _, err := conn.Write(s.request(path, key, rng)); err == nil {",
+  "result": "killed",
+  "id": 163
+ },
+ {
+  "line": 340,
+  "pattern": "ErrRequest",
+  "old": "return nil, nil, ErrRequest",
+  "new": "return nil, nil, ErrNoKey",
+  "result": "survived",
+  "id": 164
+ },
+ {
+  "line": 344,
+  "pattern": "!=",
+  "old": "if err != nil {",
+  "new": "if err == nil {",
+  "result": "killed",
+  "id": 165
+ },
+ {
+  "line": 347,
+  "pattern": "\\\"HTTP/1\\.\\\"",
+  "old": "if !strings.HasPrefix(string(head), \"HTTP/1.\") {",
+  "new": "if !strings.HasPrefix(string(head), \"HTTP/\") {",
+  "result": "killed",
+  "id": 166
+ },
+ {
+  "line": 348,
+  "pattern": "ErrResponse",
+  "old": "return nil, nil, ErrResponse // Python's http.client refuses any other version; net/http would not",
+  "new": "return nil, nil, ErrRead // Python's http.client refuses any other version; net/http would not",
+  "result": "killed",
+  "id": 167
+ },
+ {
+  "line": 351,
+  "pattern": "!=",
+  "old": "if err != nil {",
+  "new": "if err == nil {",
+  "result": "killed",
+  "id": 168
+ },
+ {
+  "line": 354,
+  "pattern": "raw\\.SetDeadline\\(time\\.Time\\{\\}\\)",
+  "old": "raw.SetDeadline(time.Time{})",
+  "new": "_ = 0",
+  "result": "killed",
+  "id": 169
+ }
+]

@@ -1,0 +1,33 @@
+total 170 {'killed': 130, 'survived': 32, 'nocompile': 8}
+SURVIVED line 48: func (HLSOrigin) MarshalText() ([]byte, error) { return []byte("[redacted]"), nil }  ->  func (HLSOrigin) MarshalText() ([]byte, error) { return []byte(""), nil }
+SURVIVED line 100: if strings.ContainsAny(rest, "?#@") {  ->  if false {
+SURVIVED line 104: if i := strings.IndexByte(rest, '/'); i >= 0 {  ->  if i := strings.IndexByte(rest, '/'); i > 0 {
+SURVIVED line 129: if len(s.base) > maxOriginPath || s.base != "" && !confined(s.base) {  ->  if len(s.base) >= maxOriginPath || s.base != "" && !confined(s.base) {
+SURVIVED line 136: return len(s) >= len(prefix) && strings.EqualFold(s[:len(prefix)], prefix)  ->  return len(s) > len(prefix) && strings.EqualFold(s[:len(prefix)], prefix)
+SURVIVED line 144: if end < 0 {  ->  if end <= 0 {
+SURVIVED line 154: if i := strings.IndexByte(a, ':'); i >= 0 {  ->  if i := strings.IndexByte(a, ':'); i > 0 {
+SURVIVED line 175: if h == "" || len(h) > 253 {  ->  if h == "" && len(h) > 253 {
+SURVIVED line 175: if h == "" || len(h) > 253 {  ->  if h == "" || len(h) >= 253 {
+SURVIVED line 175: if h == "" || len(h) > 253 {  ->  if h == "" || len(h) > 254 {
+SURVIVED line 179: if label == "" || len(label) > 63 || label[0] == '-' || label[len(label)-1] == '-' {  ->  if label == "" || len(label) >= 63 || label[0] == '-' || label[len(label)-1] == '-' {
+SURVIVED line 179: if label == "" || len(label) > 63 || label[0] == '-' || label[len(label)-1] == '-' {  ->  if label == "" || len(label) > 64 || label[0] == '-' || label[len(label)-1] == '-' {
+SURVIVED line 184: if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '-' || c == '_') {  ->  if !(c >= 'a' && c <= 'z' || c >= 'A' && c < 'Z' || c >= '0' && c <= '9' || c == '-' || c == '_') {
+SURVIVED line 184: if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '-' || c == '_') {  ->  if !(c >= 'a' && c <= 'z' || c > 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '-' || c == '_') {
+SURVIVED line 201: if n = n*10 + int(p[i]-'0'); n > 65535 {  ->  if n = n*10 + int(p[i]-'0'); n >= 65535 {
+SURVIVED line 233: if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '.' || c == '_' || c == '~' || c == '-') {  ->  if !(c >= 'a' && c <= 'z' || c >= 'A' && c < 'Z' || c >= '0' && c <= '9' || c == '.' || c == '_' || c == '~' || c == '-') {
+SURVIVED line 233: if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '.' || c == '_' || c == '~' || c == '-') {  ->  if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c < '9' || c == '.' || c == '_' || c == '~' || c == '-') {
+SURVIVED line 233: if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '.' || c == '_' || c == '~' || c == '-') {  ->  if !(c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c > '0' && c <= '9' || c == '.' || c == '_' || c == '~' || c == '-') {
+SURVIVED line 243: if len(k) > 256 {  ->  if len(k) >= 256 {
+SURVIVED line 247: if k[i] < '!' || k[i] > '~' {  ->  if k[i] <= '!' || k[i] > '~' {
+SURVIVED line 247: if k[i] < '!' || k[i] > '~' {  ->  if k[i] < '!' || k[i] >= '~' {
+SURVIVED line 256: b := make([]byte, 0, 256+len(path))  ->  b := make([]byte, 0, 257+len(path))
+SURVIVED line 279: if len(path) > maxOriginPath || !confined(path) || !rangeOK(rangeValue) {  ->  if len(path) >= maxOriginPath || !confined(path) || !rangeOK(rangeValue) {
+SURVIVED line 291: raw, err := call(setup, func() (net.Conn, error) { return s.dial(setup, "tcp", s.hostport) },  ->  raw, err := call(setup, func() (net.Conn, error) { return s.dial(context.Background(), "tcp", s.hostport) },
+SURVIVED line 303: stop()  ->  _ = 0
+SURVIVED line 308: raw.Close()  ->  _ = 0
+SURVIVED line 309: return nil, originFailure(setup, ctx, ErrTimeout)  ->  return nil, originFailure(setup, ctx, ErrDial)
+SURVIVED line 317: if dl, ok := parent.Deadline(); ok && parent.Err() == nil && !time.Now().Before(dl) {  ->  if dl, ok := parent.Deadline(); ok && parent.Err() != nil && !time.Now().Before(dl) {
+SURVIVED line 317: if dl, ok := parent.Deadline(); ok && parent.Err() == nil && !time.Now().Before(dl) {  ->  if dl, ok := parent.Deadline(); ok && !time.Now().Before(dl) {
+SURVIVED line 318: return &Error{reason: ErrCanceled.reason, cause: context.DeadlineExceeded}  ->  return &Error{reason: ErrTimeout.reason, cause: context.DeadlineExceeded}
+SURVIVED line 327: raw.SetDeadline(dl)  ->  _ = dl
+SURVIVED line 340: return nil, nil, ErrRequest  ->  return nil, nil, ErrNoKey

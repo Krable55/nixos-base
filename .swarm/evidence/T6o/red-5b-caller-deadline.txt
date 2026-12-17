@@ -1,0 +1,5 @@
+--- FAIL: TestHLSOriginACallerDeadlineBeforeSetupIsCancelled (0.08s)
+    origin_test.go:787: err timeout
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/media/transport	6.305s
+FAIL

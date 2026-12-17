@@ -1,0 +1,23 @@
++(eval):1> PYTHON=/nix/store/llk2h8rxqzv7zh53bi413ffibjrxskxw-python3-3.14.6/bin/python3 go test '-count=1' ./...
+ok  	holyarrs-tv-proxy-go/cmd/holyarrs-tv-proxy-go	8.903s
+ok  	holyarrs-tv-proxy-go/difftest	36.915s
+ok  	holyarrs-tv-proxy-go/internal/cache	0.419s
+ok  	holyarrs-tv-proxy-go/internal/capability	0.615s
+ok  	holyarrs-tv-proxy-go/internal/catalog	2.728s
+ok  	holyarrs-tv-proxy-go/internal/contract	0.014s
+ok  	holyarrs-tv-proxy-go/internal/hls	0.511s
+ok  	holyarrs-tv-proxy-go/internal/idmap	0.015s
+ok  	holyarrs-tv-proxy-go/internal/media/relay	0.126s
+ok  	holyarrs-tv-proxy-go/internal/media/source	1.725s
+ok  	holyarrs-tv-proxy-go/internal/media/stream	0.672s
+ok  	holyarrs-tv-proxy-go/internal/media/token	0.217s
+ok  	holyarrs-tv-proxy-go/internal/media/transport	5.999s
+ok  	holyarrs-tv-proxy-go/internal/pair	0.013s
+ok  	holyarrs-tv-proxy-go/internal/ratelimit	0.012s
+ok  	holyarrs-tv-proxy-go/internal/route	0.010s
+ok  	holyarrs-tv-proxy-go/internal/server	14.653s
+ok  	holyarrs-tv-proxy-go/internal/ssrf	0.031s
+ok  	holyarrs-tv-proxy-go/internal/text	9.363s
+ok  	holyarrs-tv-proxy-go/internal/upstream	1.214s
+ok  	holyarrs-tv-proxy-go/internal/views	80.544s
+exit=0

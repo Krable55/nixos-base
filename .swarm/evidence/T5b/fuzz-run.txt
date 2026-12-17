@@ -1,0 +1,11 @@
+FuzzOpenURL  (arbitrary URL, Range, resolver mode): 40s earlier run 1,044,661 execs PASS; 30s final-source run 736,831 execs PASS
+FuzzRedirectChain (arbitrary Location chain, resolver mode): earlier 40s run 99,414 execs PASS;
+  final source: 30s run 97,776 execs PASS, 4 x 25s runs PASS, 1 x 60s run (-parallel 4) 77,089 execs PASS,
+  plus the seed corpus 100x under -race PASS.
+One run of FuzzRedirectChain on the final source ended "FAIL / exit status 1" and its output was cut by `tail -3`;
+no crasher file was written (no testdata/fuzz directory) and it did not reproduce in the 6 fuzz runs and 100 race
+runs above. Recorded as an UNEXPLAINED, UNREPRODUCED transient (see report gaps).
+Invariants checked on every execution: exactly one of response/error; error text in the fixed set; no redirect status
+returned as final; <= 4 connections; every dial is "tcp <public IP literal>:443"; every looked-up host and SNI is a
+lower-case <labels>.googlevideo.com name; accepted URLs are exactly those ssrf.ParseVideoURL + wellFormed accept;
+request headers are exactly Host[,Range],Accept-Encoding,User-Agent; an endless redirect chain never yields a response.

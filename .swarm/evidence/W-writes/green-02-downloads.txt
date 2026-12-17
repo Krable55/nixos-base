@@ -1,0 +1,7 @@
+--- PASS: TestWriteAuthMiddleware (0.01s)
+--- PASS: TestDownloadActionWrites (0.01s)
+--- PASS: TestDownloadActionRefusals (0.01s)
+--- PASS: TestDownloadActionUpstreamMapping (0.01s)
+--- PASS: TestDownloadActionInvalidates (0.00s)
+--- PASS: TestWritesOffAbsent (0.01s)
+ok  	holyarrs-tv-proxy-go/internal/server	0.050s

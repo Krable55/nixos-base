@@ -1,0 +1,8 @@
+--- PASS: TestLongTokenMatchesOldReference (8.36s)
+    longtoken_test.go:154: longToken: 131072 letters 245.75µs, 1048576 letters 1.974125ms, ratio 8.0 (linear 8, quadratic 64)
+--- PASS: TestLongTokenIsLinear (0.57s)
+--- PASS: TestPrivateMatchesPythonContract (0.00s)
+--- PASS: TestPublicOmitsPrivateTextWhole (0.00s)
+--- PASS: TestPublicRechecksTheCut (0.00s)
+PASS
+ok  	holyarrs-tv-proxy-go/internal/text	8.941s

@@ -1,0 +1,22 @@
+--- FAIL: TestNewRefusesIncompleteConfig (0.00s)
+    config_test.go:35: key: New = &{{0x2d8e91e0e600 0x2d8e922963f0 0x103021b30 <nil> {0x102e9e260 0x103020600 0x1030216b0} <nil> 0x103021bb0 [] {0 0 0 0 1000000000 0 0}} {0 0 0 0 0 0 0} <nil> <nil> <nil> <nil> <nil> <nil> {{} {0 0}} map[]}, <nil>; want nil, ErrConfig
+    config_test.go:35: wall: New = &{{0x2d8e91e0e660 0x2d8e922963f0 0x103021b30 0x1030213b0 {<nil> 0x103020600 0x1030216b0} <nil> 0x103021bb0 [] {0 0 0 0 1000000000 0 0}} {0 0 0 0 0 0 0} <nil> <nil> <nil> <nil> <nil> <nil> {{} {0 0}} map[]}, <nil>; want nil, ErrConfig
+    config_test.go:35: rand: New = &{{0x2d8e91e0e6c0 0x2d8e922963f0 0x103021b30 0x1030213b0 {0x102e9e260 0x103020600 0x1030216b0} {} 0x103021bb0 [] {0 0 0 0 1000000000 0 0}} {0 0 0 0 0 0 0} <nil> <nil> <nil> <nil> <nil> <nil> {{} {0 0}} map[]}, <nil>; want nil, ErrConfig
+    config_test.go:35: upstream: New = &{{<nil> 0x2d8e922963f0 0x103021b30 0x1030213b0 {0x102e9e260 0x103020600 0x1030216b0} <nil> 0x103021bb0 [] {0 0 0 0 1000000000 0 0}} {0 0 0 0 0 0 0} <nil> <nil> <nil> <nil> <nil> <nil> {{} {0 0}} map[]}, <nil>; want nil, ErrConfig
+    config_test.go:35: log: New = &{{0x2d8e91e0e780 0x2d8e922963f0 0x103021b30 0x1030213b0 {0x102e9e260 0x103020600 0x1030216b0} <nil> <nil> [] {0 0 0 0 1000000000 0 0}} {0 0 0 0 0 0 0} <nil> <nil> <nil> <nil> <nil> <nil> {{} {0 0}} map[]}, <nil>; want nil, ErrConfig
+    config_test.go:35: mono: New = &{{0x2d8e91e0e7e0 0x2d8e922963f0 0x103021b30 0x1030213b0 {0x102e9e260 <nil> 0x1030216b0} <nil> 0x103021bb0 [] {0 0 0 0 1000000000 0 0}} {0 0 0 0 0 0 0} <nil> <nil> <nil> <nil> <nil> <nil> {{} {0 0}} map[]}, <nil>; want nil, ErrConfig
+    config_test.go:35: afterfunc: New = &{{0x2d8e91e0e840 0x2d8e922963f0 0x103021b30 0x1030213b0 {0x102e9e260 0x103020600 <nil>} <nil> 0x103021bb0 [] {0 0 0 0 1000000000 0 0}} {0 0 0 0 0 0 0} <nil> <nil> <nil> <nil> <nil> <nil> {{} {0 0}} map[]}, <nil>; want nil, ErrConfig
+    config_test.go:35: negative: New = &{{0x2d8e91e0e8a0 0x2d8e922963f0 0x103021b30 0x1030213b0 {0x102e9e260 0x103020600 0x1030216b0} <nil> 0x103021bb0 [] {0 -1000000000 0 0 1000000000 0 0}} {0 0 0 0 0 0 0} <nil> <nil> <nil> <nil> <nil> <nil> {{} {0 0}} map[]}, <nil>; want nil, ErrConfig
+    config_test.go:35: media: New = &{{0x2d8e91e0e900 <nil> 0x103021b30 0x1030213b0 {0x102e9e260 0x103020600 0x1030216b0} <nil> 0x103021bb0 [] {0 0 0 0 1000000000 0 0}} {0 0 0 0 0 0 0} <nil> <nil> <nil> <nil> <nil> <nil> {{} {0 0}} map[]}, <nil>; want nil, ErrConfig
+    config_test.go:35: segments: New = &{{0x2d8e91e0e960 0x2d8e922963f0 <nil> 0x1030213b0 {0x102e9e260 0x103020600 0x1030216b0} <nil> 0x103021bb0 [] {0 0 0 0 1000000000 0 0}} {0 0 0 0 0 0 0} <nil> <nil> <nil> <nil> <nil> <nil> {{} {0 0}} map[]}, <nil>; want nil, ErrConfig
+--- FAIL: TestFrozenHTTPServer (0.00s)
+    config_test.go:59: no http.Server
+--- FAIL: TestTimeoutDefaults (0.00s)
+    config_test.go:101: defaults {ReadHeader:0s Idle:0s ReplyWrite:0s MediaWrite:0s Drain:0s ResolveV2:0s Manifest:0s}, want {ReadHeader:10s Idle:10s ReplyWrite:10s MediaWrite:20s Drain:5s ResolveV2:3.5s Manifest:2s}
+--- FAIL: TestErrorLogSanitised (0.00s)
+    config_test.go:125: logs [], want ["WARNING accept error" "WARNING connection error" "WARNING connection error" "WARNING connection error"]
+--- FAIL: TestConnectionCap (0.10s)
+    config_test.go:160: accepted 3 with a cap of 2
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/server	0.162s
+FAIL

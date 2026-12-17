@@ -1,0 +1,117 @@
+T3c go-views-search: FINAL REPORT
+================================
+Model: Sonnet 5.5 (claude-sonnet-5-5), Claude Code CLI.
+Status: all gates passed (details and the gaps below). Nothing committed, nothing deployed.
+
+TDD CORRECTION (read first)
+---------------------------
+My first pass wrote production stubs (search.go, then people.go) before the tests of each slice, so its RED runs failed
+against stubs. On your instruction I deleted every T3c production and test file, kept the stub-era logs only in
+superseded-stub-process/ (not evidence), and replayed all slices test-first: tests added, run with NO production symbol
+(RED = "undefined: ..." build failure), then production written fresh, then GREEN. See tdd-correction.txt.
+Only the tdd2-* logs are RED/GREEN evidence. Two replayed tests were wrong and fixed after a failed run; both failed
+runs are kept:
+  tdd2-green-01-specs-attempt1-FAILED-test-asserted-slice2-parser.txt (slice-1 test asserted a slice-2 parser)
+  tdd2-green-06-people-builder-attempt1-FAILED-fixture-path-case.txt  (fixture keyed "dune", term was "Dune")
+Not strictly test-first: the differential, privacy-corpus and fuzz tests, and the mutation matrix, were written after
+the production code. They are verification layers over finished behavior; none has a RED run.
+Two RED limits: every RED is a build failure (no stubs), not a behavioral assertion failure. Slice 4b (byte cap) was
+implemented as the Search builder's trim refactor after its test; its RED is "undefined: searchWithin".
+
+FILES (all under packages/holyarrs-tv-proxy-go/internal/views/ unless stated)
+-----------------------------------------------------------------------------
+Production: search.go, people.go
+Tests: search_test.go, search_support_test.go (all helpers prefixed srch), search_diff_test.go, search_privacy_test.go,
+       search_fuzz_test.go, people_test.go, people_fuzz_test.go
+Data: testdata/search/gen_golden.py (oracle generator), testdata/search/golden.json.gz
+Evidence: .swarm/evidence/T3c/** (incl. mutate.py, mutation-matrix.txt, report.txt)
+No shared view file, other package, go.mod, protected Python path, Nix or doc was edited.
+
+RED / GREEN (one pair per slice, in .swarm/evidence/T3c/)
+---------------------------------------------------------
+01 specs/labels/quoting       tdd2-red-01-specs.txt            tdd2-green-01-specs.txt
+02 lookup parser              tdd2-red-02-parser.txt           tdd2-green-02-parser.txt
+03 top-match ranking          tdd2-red-03-top.txt              tdd2-green-03-top.txt
+04 search builder             tdd2-red-04-search.txt           tdd2-green-04-search.txt
+04b 90 KiB cap and trimming   tdd2-red-04b-fit.txt             tdd2-green-04b-fit.txt
+05a people specs              tdd2-red-05a-people-specs.txt    tdd2-green-05a-people-specs.txt
+05b people parser             tdd2-red-05b-people-parser.txt   tdd2-green-05b-people-parser.txt
+06 people builders            tdd2-red-06-people-builder.txt   tdd2-green-06-people-builder.txt
+
+DIFFERENTIAL (unchanged search.py/explore.py, python3 -I -B gen_golden.py; gen-golden-output.txt, final-focused.txt)
+----------------------------------------------------------------------------------------------------------------
+Cases: 1436 (1030 answered with identical canonical digest AND exact encoded size, 117 refused 400, 289 refused 503;
+  143 trimmed/partial at a patched search.BYTES covering S-1/S/S+1 and spreads; 280 stale; 209 partial; 307 people,
+  160 of them the Library shelf). Loader-call parity (upstream paths, order, count) asserted on every case.
+Terms: 8029 raw q (6284 identical, 1745 refused by both). Public text: 8000 strings, 8000 identical.
+Top-match ranking: 1500 cases (996 at the cap of 6), all identical.
+Oracle errors: 0. Cases where Go's stricter privacy check changed an answer: 0 (the fail-closed escape hatch exists but
+was never needed, so it is untested by this corpus).
+Hostile input: mutated bodies (junk types, hostile text, duplicates, shuffles), non-allowlisted leak fields
+(api_key, url, path, biography, trailer_key, card_art, ...), bad ids/notes/art, null lists, caps 19-21/95-97/150.
+
+PRIVACY / SAFETY TESTS
+----------------------
+TestSearchCorpusAnswersCarryNothingPrivate: over every answered corpus case, no leak value in the body, allowlisted
+title fields only, ids and art paths in their public shapes, people names/departments not text.Private, every row item
+exists in the answer, at most 3 rows, no part name carries the term. Unit tests cover the same per slice.
+Fuzz targets (no panics, answer invariants): FuzzSearchBuilders, FuzzSearchTop, FuzzPeopleParse.
+
+MUTATION MATRIX (mutate.py on 4 scratch copies; mutation-matrix.txt)
+--------------------------------------------------------------------
+109 mutations: 109 matched once, 109 compiled, 103 KILLED, 6 EQUIVALENT (documented), 0 unexplained survivors.
+Equivalents: M39 and M40 (top cap enforced twice: loop and final slice), M41 (the final cut), M70 (Fit high ItemCap vs
+ItemCap-1: the untrimmed answer plus "partial" never fits when the full one did not), M85 (!isString redundant: an
+absent string id is "", which the id pattern refuses), M106 (parser already lists each id once).
+First matrix run had 4 mutations that did not compile and one unexplained survivor (M39). I rewrote the four as valid
+mutants and documented M39 as equivalent, then reran the whole matrix: the numbers above are that rerun. The matrix script itself first
+crashed twice (my scoping error; a sed that deleted its mutation list); no mutant results came from those runs.
+
+COMMANDS / RESULTS
+------------------
+gofmt -l internal/views                      -> no output (gofmt-vet.txt, final-focused.txt)
+go vet ./internal/views                      -> clean
+focused tests (-v)                           -> PASS, 1.7s (final-focused.txt)
+go test -race -count=1 ./internal/views      -> ok 328.651s (race.txt); no code changed after it started
+fuzz, 40s each (fuzz.txt):                   FuzzSearchTop PASS (2.2M execs), FuzzPeopleParse PASS (2.2M execs)
+  FuzzSearchBuilders 40s: FAIL "context deadline exceeded" at 1.06M execs, 0/sec at the end. No counterexample was
+  written (no testdata/fuzz dir) and no input failed; the deadline fired with the worker stalled. I did not accept
+  that. Rerun by exec count, which has no deadline race: -fuzztime 400000x -> PASS, 400k execs, 12 workers
+  (fuzz-builders-rerun.txt). The timed 40s run of that one target remains a FAIL on record.
+Jobs: race and both mutation runs exited; PID 65984 (first full matrix) exited and was collected, 68544 (rerun) exited.
+
+API HANDOFF (package views; frozen shared APIs and Decode used, none changed)
+-----------------------------------------------------------------------------
+  type SearchLabeler func(kind, term string) string
+  NewSearchLabeler(key []byte) SearchLabeler            "search <kind> <16 hex>" HMAC-SHA256 of lower-cased term; key new at start
+  SearchSpecs(kind, rawQ, label) (term, []Spec, error) kind all|movies|shows; Specs carry parsers
+  Search(kind, rawQ, label, load Loader) (*SearchResponse, []byte, error)   body within SearchBytes (90*1024)
+  PeopleSearchSpec(rawQ, label) (term, Spec, error); PeopleLibrarySpec() Spec
+  PeopleSearch(rawQ, label, load) / PeopleLibrary(load) (*PeopleResponse, []byte, error)
+  (*SearchResponse).NoStore() / (*PeopleResponse).NoStore() = true (Python: Cache-Control no-store for search)
+  types: SearchResult{Entries []Entry}, PeopleResult{Entries []PersonEntry}, Person, PersonEntry, PersonRef, PeopleRow
+  consts: SearchBytes, SearchTopCap=6, PeopleCap=96, PersonNameCap=60, PersonDeptCap=24
+Errors: text.ErrBadTerm -> 400; ErrBadType and ErrNoLabeler are caller bugs; ErrUnavailable -> 503, EXCEPT the server
+(T6) must answer 429 when any of the request's part names (from SearchSpecs/PeopleSearchSpec/PeopleLibrarySpec) was
+refused by the ratelimit package's Refusals during this request (compare Count before/after, as search.read does).
+The builders hold no network, bucket, slot or refusal state. Loader contract: called once per request with all Specs;
+a part is absent when unfetched/unparseable; Part.Value must be *SearchResult / *PeopleResult, anything else (Absent,
+Building, nil pointers, other types) is treated as absent. Decode upstream bodies with views.Decode.
+Status line for the server: 200 always on success; source live|stale|partial (people: live|stale only).
+
+GAPS / KNOWN DIVERGENCES
+------------------------
+1. text.DecodeTerm refuses a malformed %XX (e.g. "%zz"); Python's unquote leaves it literal. The route pattern (T1)
+   excludes such raws, so the corpus uses only pattern-valid raws; the builder boundary assumes the route did its job.
+2. Sizes gate on Go's actual bytes: Go escapes U+2028/U+2029 as 6 bytes (Python keeps 3). Test
+   TestSearchNeverSendsMoreThanTheCapEvenWithEscapedText covers a body Python would not trim but Go must (93,695 B > 92,160).
+   The differential avoids U+2028/9 and compares sizes with that correction.
+3. Title text (names, summaries, genres) is not privacy-filtered in Python (plain text only); only people names and
+   departments use public(). Ported as is; "privacy filtering" for titles is the allowlist plus art-path filtering.
+4. No building state exists in search.v2; Absent/Building/Unkept parts are treated as missing (tested).
+5. Lower-casing uses x/text cases.Lower; the 1500-case ranking corpus (incl. final sigma, dotted I, sharp s) found no
+   difference from Python str.lower(), but the corpus is finite.
+6. The Python-side fail-closed branch of the differential was never exercised (0 cases). The private-text parity check
+   over 8000 strings found 0 differences, so no known case currently needs it.
+7. The race run and fuzz runs cover this package as a whole at that time; the full-module test suite was not run
+   (out of scope). Another worker's media-token mutation job was visible in pgrep; I did not touch it.

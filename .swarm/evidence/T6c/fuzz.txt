@@ -1,0 +1,51 @@
+$ go test -run '^$' -fuzz '^FuzzCanon$' -fuzztime 30s ./difftest
+fuzz: elapsed: 0s, gathering baseline coverage: 0/5 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 5/5 completed, now fuzzing with 12 workers
+fuzz: elapsed: 3s, execs: 241629 (80542/sec), new interesting: 148 (total: 153)
+fuzz: elapsed: 6s, execs: 455721 (71361/sec), new interesting: 215 (total: 220)
+fuzz: elapsed: 9s, execs: 627766 (57352/sec), new interesting: 240 (total: 245)
+fuzz: elapsed: 12s, execs: 723028 (31748/sec), new interesting: 254 (total: 259)
+fuzz: elapsed: 15s, execs: 788731 (21904/sec), new interesting: 268 (total: 273)
+fuzz: elapsed: 18s, execs: 824540 (11935/sec), new interesting: 268 (total: 273)
+fuzz: elapsed: 21s, execs: 844411 (6625/sec), new interesting: 269 (total: 274)
+fuzz: elapsed: 24s, execs: 852803 (2795/sec), new interesting: 269 (total: 274)
+fuzz: elapsed: 27s, execs: 852803 (0/sec), new interesting: 269 (total: 274)
+fuzz: elapsed: 30s, execs: 997938 (48443/sec), new interesting: 272 (total: 277)
+fuzz: elapsed: 31s, execs: 997938 (0/sec), new interesting: 272 (total: 277)
+PASS
+ok  	holyarrs-tv-proxy-go/difftest	31.042s
+rc=0
+$ go test -run '^$' -fuzz '^FuzzInventory$' -fuzztime 30s ./difftest
+fuzz: elapsed: 0s, gathering baseline coverage: 0/3 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 3/3 completed, now fuzzing with 12 workers
+fuzz: elapsed: 3s, execs: 29810 (9933/sec), new interesting: 58 (total: 61)
+fuzz: elapsed: 6s, execs: 29810 (0/sec), new interesting: 58 (total: 61)
+fuzz: elapsed: 9s, execs: 29810 (0/sec), new interesting: 58 (total: 61)
+fuzz: elapsed: 12s, execs: 29810 (0/sec), new interesting: 58 (total: 61)
+fuzz: elapsed: 15s, execs: 29810 (0/sec), new interesting: 58 (total: 61)
+fuzz: elapsed: 18s, execs: 29810 (0/sec), new interesting: 58 (total: 61)
+fuzz: elapsed: 21s, execs: 29810 (0/sec), new interesting: 58 (total: 61)
+fuzz: elapsed: 24s, execs: 231013 (67070/sec), new interesting: 59 (total: 62)
+fuzz: elapsed: 27s, execs: 251605 (6868/sec), new interesting: 67 (total: 70)
+fuzz: elapsed: 30s, execs: 273749 (7381/sec), new interesting: 94 (total: 97)
+fuzz: elapsed: 31s, execs: 273749 (0/sec), new interesting: 94 (total: 97)
+PASS
+ok  	holyarrs-tv-proxy-go/difftest	31.038s
+rc=0
+$ go test -run '^$' -fuzz '^FuzzAdmit$' -fuzztime 30s ./difftest
+fuzz: elapsed: 0s, gathering baseline coverage: 0/3 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 3/3 completed, now fuzzing with 12 workers
+fuzz: elapsed: 3s, execs: 97926 (32641/sec), new interesting: 103 (total: 106)
+fuzz: elapsed: 6s, execs: 202036 (34703/sec), new interesting: 123 (total: 126)
+fuzz: elapsed: 9s, execs: 288031 (28666/sec), new interesting: 131 (total: 134)
+fuzz: elapsed: 12s, execs: 344643 (18870/sec), new interesting: 143 (total: 146)
+fuzz: elapsed: 15s, execs: 485798 (47051/sec), new interesting: 153 (total: 156)
+fuzz: elapsed: 18s, execs: 709307 (74505/sec), new interesting: 156 (total: 159)
+fuzz: elapsed: 21s, execs: 845149 (45279/sec), new interesting: 158 (total: 161)
+fuzz: elapsed: 24s, execs: 997485 (50779/sec), new interesting: 161 (total: 164)
+fuzz: elapsed: 27s, execs: 1155269 (52595/sec), new interesting: 164 (total: 167)
+fuzz: elapsed: 30s, execs: 1324181 (56305/sec), new interesting: 166 (total: 169)
+fuzz: elapsed: 31s, execs: 1324181 (0/sec), new interesting: 166 (total: 169)
+PASS
+ok  	holyarrs-tv-proxy-go/difftest	31.021s
+rc=0

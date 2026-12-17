@@ -1,0 +1,6 @@
+--- FAIL: TestHLSOriginRefusesMalformedAndSmuggledHeadsAndHangsUp (2.01s)
+    origin_test.go:452: version 2: got &{200 map[] -1 false 0xefe46ccaec0 0}, <nil>; want ErrResponse
+    origin_test.go:457: version 2: connection left open after a refused answer
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/media/transport	2.422s
+FAIL

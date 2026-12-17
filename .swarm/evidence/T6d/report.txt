@@ -1,0 +1,86 @@
+T6d — independent read-only system verification (PROVISIONAL)
+Date 2026-12-04. go1.26.1 darwin/arm64. PYTHON=/nix/store/llk2h8rxqzv7zh53bi413ffibjrxskxw-python3-3.14.6/bin/python3
+Model: claude-sonnet-5-5 (Sonnet 5.5). No source, tests, Nix, docs or protected file was edited by me.
+Writes: .swarm/evidence/T6d/** only, EXCEPT one file the Go fuzz engine created in the source tree (see B1).
+
+VERDICT: NOT ACCEPTED. One reproducible blocker (B1). T6c four-seed rerun and one cleanup item are not done (see NOT RUN).
+
+BLOCKER
+B1  FuzzBnewPopularPlain — REPRODUCIBLE crasher
+    Package/owner: internal/views, popular.go popularPlain/popularFold (T3b go-views-browse-new; possibly text.Public, T1).
+    Input: string "0&#X81 0", limit 9  ->  popularPlain returns "0  0" (double space).
+    Violated invariant (browse_fuzz_test.go:310): output must not contain "  ".
+    Likely cause (not verified): the &#X81 entity decodes to U+0081 (C1 control); popularFold's whitespace folding runs
+      before text.Public strips it, leaving the two spaces adjacent. Needs a fix in the owner, not a weaker test.
+    Repro: cd packages/holyarrs-tv-proxy-go && go test -count=1 -run 'FuzzBnewPopularPlain/eda1660dae78302c' ./internal/views
+           (replay exit 1: raw/crasher-replay-FuzzBnewPopularPlain.txt; found by raw/fuzz-FuzzBnewPopularPlain.txt, 1.29 s in)
+    Preserved: crashers/internal__views__testdata__fuzz__FuzzBnewPopularPlain__eda1660dae78302c (copy).
+    ATTENTION: the engine also wrote the original into the source tree:
+      packages/holyarrs-tv-proxy-go/internal/views/testdata/fuzz/FuzzBnewPopularPlain/eda1660dae78302c
+      It is the only change versus the pre-run tree (raw/gotree-diff.txt, raw/protected-diff.txt). I left it in place
+      (deleting it is an edit); it makes `go test ./internal/views` fail until the owner fixes popularPlain.
+      Every earlier full-module run in this report predates it.
+    Earlier evidence missed it: T3b/T6f fuzzed other targets; this is the first 20 s sweep of all 51 targets here.
+
+UNRESOLVED / NOT BLOCKERS
+F1  Fuzz FuzzPreviewBody (relay) and FuzzViews (views): first sweep run FAILED with only "context deadline exceeded" after the
+    workers stalled at 0/sec; no crasher written. Isolated reruns, nothing else of mine running:
+    FuzzPreviewBody x2 PASS, FuzzViews x2 PASS (raw/fuzz-rerun-*.txt). Recorded as unresolved-but-nonreproducible
+    fuzz-engine stall. (The sweep ran while the views race job was running; the reruns were isolated.)
+F2  Flaky under repeat on macOS, NOT reproduced when isolated:
+      TestRunLeavesNothing (cmd): "GET /healthz ... Client.Timeout exceeded" (5 s)   ~5 failures in 25 runs
+      TestHLSOriginACancelledCallerEndsSetupAsCancelled (transport): "connection kept after cancellation" 2 of 15
+    Both happened during busy periods with thousands of sockets in TIME_WAIT. Isolated: 0/100 and 0/40 at 72 sockets;
+    0/100 and 0/40 again with TIME_WAIT inflated to ~4400. So I could NOT reproduce them on demand; cause UNPROVEN.
+    Suspected load/environment; do not treat as cleared. Owners if they recur: T6b (cmd), T5b/T6o (transport origin_test.go:763,
+    where a cancel before the connect completes would leave the server handler never called).
+    Files: raw/flake-B.txt, raw/churn-goroutine-fd-count15.txt, raw/flake-*-100*.txt, raw/flake-runleaves-40*.txt.
+E1  macOS loopback stalls (environment, proven): connection-per-request traffic hits multi-second connect stalls
+    (3.5 s / 5 s / 7.79 s). A pure Go client against a pure Go mock, no proxy, shows the same (dialprobe: 275-455 of 6000
+    calls >0.9 s, worst 7.79 s; raw/dialprobe-1.txt, raw/tw-inflate-probe.txt). Goroutine dump of the stalled proxy shows
+    dials blocked in connect (raw/stall-goroutines.txt, produced by SIGQUIT to my own pid). Not a proxy defect; Linux Pi differs.
+S1  Speed: internal/views under -race is very slow. TestDifferentialAgainstPythonTitleAndSeason: 44.9 s without race;
+    >13 min under race and not finished in 25 min. Race gate A failed ONLY from my 25 min timeout, no DATA RACE
+    (evidence preserved: raw/race-A-pure-TIMEOUT-preserved.txt). Per your direction I reran views under race with that one test
+    skipped: PASS 686 s (raw/race-A2-views-skip.txt; slowest TestDownloadsDifferentialCases 283 s), and the title/season
+    differential once without race: PASS 44.9 s (raw/views-title-season-diff-norace.txt). views has no title/season concurrency
+    tests of its own; concurrency for that path is in catalog, which passed race x3.
+
+RESULTS THAT PASSED
+  gofmt -l: empty. go vet ./...: clean. CGO_ENABLED=0 go build ./...: ok.
+  Static linux/arm64: ELF aarch64, statically linked, stripped, 7.2 MB, CGO_ENABLED=0 (raw/build-linux-arm64.txt; go version -m ok).
+  Full module go test -count=1 ./...: 18 packages ok, 92 s (raw/full-module.txt).
+  Race, 0 DATA RACE anywhere:
+    A route,text,contract,hls,ssrf,ratelimit,upstream -count=2 ok (views timed out, see S1);   views minus 1 test ok (above)
+    B cache,catalog -count=3 ok;  C token,transport,source,stream -count=3 ok;  D relay -count=3 ok;
+    E server -count=3 ok;  F cmd -count=2 ok;  G difftest -count=1 ok (54.5 s).
+  Repeat/flake: -count=20 cache, ratelimit, token, stream, source, transport, catalog ok (raw/flake-A.txt);
+    -count=10 server, relay, upstream, route, contract, ssrf ok; cmd and transport had the F2 flakes.
+  Goroutine/FD churn tests (-count=15 of Churn|LeavesNothing|Leak|Disconnect|Shutdown|Signal|Cancel|Cap): all passed except
+    the two F2 tests (raw/churn-goroutine-fd-count15.txt).
+  Fuzz: all 51 discovered targets, one at a time, -fuzztime 20s (raw/fuzz-targets.txt, raw/fuzz-summary.txt):
+    48 PASS; FuzzBnewPopularPlain FAIL (B1); FuzzPreviewBody and FuzzViews first-run stall, then 2/2 pass each (F1).
+  Executable on macOS (darwin binary, real process, loopback mock upstream, ~2900 upstream calls, JSON+artwork+hostile bytes,
+    abrupt mid-body client leave; raw/churn-stdout.txt): RSS 16.3 MB -> peak 25.6 MB -> 10.0 MB settled; FDs 10 -> peak 38 -> 10;
+    threads peak 18; child processes 0; established sockets 0 at end; SIGTERM exit 0 in <1 s; pid gone; listener closed;
+    upstream saw the key on every call (0 without); the key never appeared in stderr; stderr 1574 lines, fixed-word lines only.
+    Limit: MP4/HLS media cannot be churned through the real process because loopback origins are refused by SSRF (by design);
+    media churn rests on the package-level cancel/shutdown/leak tests above.
+  Scans: no hak_ key material, no URLs/tokens in proxy logs, no panic/fatal/DATA RACE in any log except my deliberate SIGQUIT dump
+    and the preserved 25 min timeout dump.
+  Leaks: every process I started has exited (race.sh, views.sh, fuzz.sh jobs, churn child, Python/Go mocks incl. exact pid 80677 and
+    85822 which I stopped by pid). No process named like my binaries remains; listener set unchanged apart from other apps' own
+    ports (raw/listeners-diff.txt); my temp dir holds only my built binaries; Go test temp dirs removed.
+  Protected baseline: sha lists before/after identical (raw/protected-diff.txt: only the B1 generated file); manifest
+    8c2d1a3b6b41bcaa9524937cdfe2cac88eb06eaf8066119a0d9ea176ca7fd24b unchanged; git status identical before/after except B1 file.
+  Pinned oracle Python 3.14.6 used throughout.
+
+NOT RUN (per your instruction to stop expensive experiments)
+  N1  T6c four-seed differential (20261204, 7, 424242, 99991) was NOT rerun by me. It does run once inside the full-module and
+      race G passes (committed seed only). Last evidence: T6f/differential-4seeds.txt (318/317 admitted/0 findings, 4 seeds).
+      The B1 file may affect nothing in difftest, but the claim "4 seeds, 0 findings" is unverified in T6d.
+  N2  Leftover files (not processes): my built binaries in .swarm/evidence/T6d/tmp (holyarrs-darwin, holyarrs-linux-arm64, gomock,
+      dialprobe). Remove if you do not want them kept.
+
+FILES
+  raw/ logs; crashers/ preserved crasher; tools/ churn.py gomock dialprobe sources; race.sh views.sh fuzz.sh env.sh; manifest.txt (sha256).

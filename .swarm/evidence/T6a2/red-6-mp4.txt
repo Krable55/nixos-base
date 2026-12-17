@@ -1,0 +1,69 @@
+--- FAIL: TestMP4Known (0.00s)
+    media_test.go:66: media 500 "HTTP/1.1 500 Internal Server Error\r\nCache-Control: no-store\r\nContent-Length: 96\r\nContent-Type: application/json; charset=utf-8\r\nX-Content-Type-Options: nosniff\r\n\r\n" len 96
+--- FAIL: TestMP4Range (0.00s)
+    media_test.go:99: range 500 "HTTP/1.1 500 Internal Server Error\r\nCache-Control: no-store\r\nContent-Length: 96\r\nContent-Type: application/json; charset=utf-8\r\nX-Content-Type-Options: nosniff\r\n\r\n" "{\"schema_version\":1,\"error\":{\"code\":\"internal\",\"message\":\"The proxy failed.\",\"retryable\":false}}"
+--- FAIL: TestMP4CloseDelimited (10.00s)
+    media_test.go:127: 10: head "HTTP/1.1 500 Internal Server Error\r\nCache-Control: no-store\r\nContent-Length: 96\r\nContent-Type: application/json; charset=utf-8\r\nX-Content-Type-Options: nosniff" body len 96
+--- FAIL: TestMP4Capped (10.00s)
+    media_test.go:164: copied 96, want exactly 67108864
+--- FAIL: TestMP4Abort (10.00s)
+    media_test.go:185: head "HTTP/1.1 500 Internal Server Error\r\nCache-Control: no-store\r\nContent-Length: 96\r\nContent-Type: application/json; charset=utf-8\r\nX-Content-Type-Options: nosniff", 243 body bytes
+panic: test timed out after 2m0s
+	running tests:
+		TestMP4StatusZero (1m29s)
+
+goroutine 337 [running]:
+testing.(*M).startAlarm.func1()
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/testing/testing.go:2802 +0x2c4
+created by time.goFunc
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/time/sleep.go:215 +0x38
+
+goroutine 1 [chan receive, 1 minutes]:
+testing.(*T).Run(0x15a83b08bb08, {0x104bc55f5?, 0x15a83b2dfb18?}, 0x104f80e20)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/testing/testing.go:2109 +0x3bc
+testing.runTests.func1(0x15a83b08bb08)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/testing/testing.go:2585 +0x38
+testing.tRunner(0x15a83b08bb08, 0x15a83b2dfc48)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/testing/testing.go:2036 +0xc4
+testing.runTests({0x104bc7a3c, 0x14}, {0x104bd2211, 0x24}, 0x15a83b04e270, {0x10500f900, 0x24, 0x24}, {0x80808078644e4b20?, 0x104bc3dfb?, ...})
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/testing/testing.go:2583 +0x3f0
+testing.(*M).Run(0x15a83b38dcc0)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/testing/testing.go:2443 +0x578
+main.main()
+	_testmain.go:116 +0x80
+
+goroutine 317 [chan receive]:
+holyarrs-tv-proxy-go/internal/server.TestMP4StatusZero(0x15a83b08ab48)
+	/Users/kyle/Desktop/nixos-base/packages/holyarrs-tv-proxy-go/internal/server/media_test.go:222 +0x1bc
+testing.tRunner(0x15a83b08ab48, 0x104f80e20)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/testing/testing.go:2036 +0xc4
+created by testing.(*T).Run in goroutine 1
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/testing/testing.go:2101 +0x3a8
+
+goroutine 318 [IO wait]:
+internal/poll.runtime_pollWait(0x107466a00, 0x72)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/runtime/netpoll.go:351 +0xa0
+internal/poll.(*pollDesc).wait(0x15a83b41ee80?, 0x104930edc?, 0x0)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/internal/poll/fd_poll_runtime.go:84 +0x28
+internal/poll.(*pollDesc).waitRead(...)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/internal/poll/fd_poll_runtime.go:89
+internal/poll.(*FD).Accept(0x15a83b41ee80)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/internal/poll/fd_unix.go:613 +0x214
+net.(*netFD).accept(0x15a83b41ee80)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/net/fd_unix.go:150 +0x28
+net.(*TCPListener).accept(0x15a83b033540)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/net/tcpsock_posix.go:159 +0x24
+net.(*TCPListener).Accept(0x15a83b033540)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/net/tcpsock.go:387 +0x2c
+holyarrs-tv-proxy-go/internal/server.(*limitListener).Accept(0x15a83b685bc0)
+	/Users/kyle/Desktop/nixos-base/packages/holyarrs-tv-proxy-go/internal/server/limit.go:27 +0x6c
+net/http.(*Server).Serve(0x15a83b0de500, {0x104f88640, 0x15a83b685bc0})
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/net/http/server.go:3434 +0x244
+holyarrs-tv-proxy-go/internal/server.(*Server).Serve(0x15a83b30ab00, {0x104f88880, 0x15a83b033540})
+	/Users/kyle/Desktop/nixos-base/packages/holyarrs-tv-proxy-go/internal/server/server.go:183 +0x3ac
+holyarrs-tv-proxy-go/internal/server.newRig.func1()
+	/Users/kyle/Desktop/nixos-base/packages/holyarrs-tv-proxy-go/internal/server/support_test.go:374 +0x28
+created by holyarrs-tv-proxy-go/internal/server.newRig in goroutine 317
+	/Users/kyle/Desktop/nixos-base/packages/holyarrs-tv-proxy-go/internal/server/support_test.go:374 +0x4fc
+FAIL	holyarrs-tv-proxy-go/internal/server	120.020s
+FAIL

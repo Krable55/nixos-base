@@ -1,0 +1,36 @@
+--- FAIL: TestPeopleSpecsAreTheSearchAndTheLibraryShelf (0.00s)
+    people_test.go:17: search spec: "" {Name: Path: Parse:0x1004f2f80} <nil>
+    people_test.go:24: library spec {Name: Path: Parse:0x1004f2f90}
+    people_test.go:28: "%C3%28": <nil> {Name: Path: Parse:0x1004f2fa0}, want ErrBadTerm
+    people_test.go:28: "a": <nil> {Name: Path: Parse:0x1004f2fa0}, want ErrBadTerm
+    people_test.go:28: "%20%20": <nil> {Name: Path: Parse:0x1004f2fa0}, want ErrBadTerm
+    people_test.go:28: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": <nil> {Name: Path: Parse:0x1004f2fa0}, want ErrBadTerm
+    people_test.go:28: "": <nil> {Name: Path: Parse:0x1004f2fa0}, want ErrBadTerm
+    people_test.go:32: nil labeler: <nil>
+--- FAIL: TestPeopleParserRefusesWhatIsNotAPeopleAnswer (0.00s)
+    people_test.go:44: {"people":[]}: <nil>, want usable and empty
+    people_test.go:44: {"people":null}: <nil>, want usable and empty
+    people_test.go:44: {"people":[1,"x",null,[],true]}: <nil>, want usable and empty
+    people_test.go:44: {"people":[{"name":"No id"}]}: <nil>, want usable and empty
+    people_test.go:50: library parse: <nil>
+--- FAIL: TestPeopleParserIDsMustBeStringsOfAPositiveNumber (0.00s)
+    people_test.go:73: ids <nil>, want [person:1 person:5 person:10 person:123456789012345678 person:9]
+--- FAIL: TestPeopleParserNameIsPublicAndCapped (0.00s)
+panic: runtime error: invalid memory address or nil pointer dereference [recovered, repanicked]
+[signal SIGSEGV: segmentation violation code=0x2 addr=0x0 pc=0x1004da880]
+
+goroutine 7 [running]:
+testing.tRunner.func1.2({0x100706080, 0x100792850})
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/testing/testing.go:1974 +0x1a0
+testing.tRunner.func1()
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/testing/testing.go:1977 +0x318
+panic({0x100706080?, 0x100792850?})
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/runtime/panic.go:860 +0x12c
+holyarrs-tv-proxy-go/internal/views.TestPeopleParserNameIsPublicAndCapped(0x78619608ab48)
+	/Users/kyle/Desktop/nixos-base/packages/holyarrs-tv-proxy-go/internal/views/people_test.go:92 +0x5e0
+testing.tRunner(0x78619608ab48, 0x10074a2a8)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/testing/testing.go:2036 +0xc4
+created by testing.(*T).Run in goroutine 1
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/testing/testing.go:2101 +0x3a8
+FAIL	holyarrs-tv-proxy-go/internal/views	0.010s
+FAIL

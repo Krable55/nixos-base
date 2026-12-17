@@ -1,0 +1,7 @@
+--- PASS: TestRequestPanelRoute (0.00s)
+--- PASS: TestRequestAddWrites (0.00s)
+--- PASS: TestRequestAskWrites (0.00s)
+--- PASS: TestRequestRefusals (0.01s)
+--- PASS: TestRequestUpstreamMapping (0.01s)
+--- PASS: TestRequestInvalidates (0.00s)
+ok  	holyarrs-tv-proxy-go/internal/server	0.043s

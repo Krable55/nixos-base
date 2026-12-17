@@ -1,0 +1,28 @@
+=== RUN   TestSeasonSpecsAreTheSeasonAndItsFiles
+--- PASS: TestSeasonSpecsAreTheSeasonAndItsFiles (0.00s)
+=== RUN   TestSeasonEpisodesAreAllowlistedAndInUpstreamOrder
+--- PASS: TestSeasonEpisodesAreAllowlistedAndInUpstreamOrder (0.00s)
+=== RUN   TestSeasonEpisodesMustBeTheSeasonAsked
+--- PASS: TestSeasonEpisodesMustBeTheSeasonAsked (0.00s)
+=== RUN   TestSeasonFilesAreStateAndFileFactsNeverNamesOrPaths
+    season_test.go:226: file facts: map[4:{State: SizeBytes:1 Resolution:100 Origin:Blu Ray}], want map[4:{State: SizeBytes:1 Resolution:100 Origin:BluRay}]
+--- FAIL: TestSeasonFilesAreStateAndFileFactsNeverNamesOrPaths (0.00s)
+=== RUN   TestSeasonAnswerMergesEpisodesWithTheirFiles
+--- PASS: TestSeasonAnswerMergesEpisodesWithTheirFiles (0.00s)
+=== RUN   TestSeasonWithoutALibraryTitleAsksNoFilesAndSendsNoAvailableCount
+--- PASS: TestSeasonWithoutALibraryTitleAsksNoFilesAndSendsNoAvailableCount (0.00s)
+=== RUN   TestSeasonFilesAreOptionalButMissingFilesMakeItPartial
+--- PASS: TestSeasonFilesAreOptionalButMissingFilesMakeItPartial (0.00s)
+=== RUN   TestSeasonMissingUnavailableAndTheCallsThatFollow
+--- PASS: TestSeasonMissingUnavailableAndTheCallsThatFollow (0.01s)
+=== RUN   TestSeasonBoundaryRefusesBeforeTheLoaderIsAsked
+--- PASS: TestSeasonBoundaryRefusesBeforeTheLoaderIsAsked (0.00s)
+=== RUN   TestSeasonEnvelopeIsTheOldestPartOfBothCalls
+--- PASS: TestSeasonEnvelopeIsTheOldestPartOfBothCalls (0.00s)
+=== RUN   TestSeasonTrimsTrailingEpisodesByThreeQuarters
+--- PASS: TestSeasonTrimsTrailingEpisodesByThreeQuarters (0.03s)
+=== RUN   TestSeasonKeepsStaleSourceWhenTrimmedAndAvailableIsOfTheWholeSeason
+--- PASS: TestSeasonKeepsStaleSourceWhenTrimmedAndAvailableIsOfTheWholeSeason (0.00s)
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/views	0.059s
+FAIL

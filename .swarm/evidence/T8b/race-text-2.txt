@@ -1,0 +1,12 @@
+$ go test -race -count=1 -timeout 1500s ./internal/text  (after ratio gate)
+    longtoken_test.go:154: longToken: 131072 letters 241.041µs, 1048576 letters 1.928458ms, ratio 8.0 (linear 8, quadratic 64)
+    longtoken_test.go:164: Public: 256 KiB 1.495790167s, 2 MiB 11.908011125s, ratio 8.0
+--- PASS: TestLongTokenIsLinear (16.42s)
+ok  	holyarrs-tv-proxy-go/internal/text	17.447s
+ok  	holyarrs-tv-proxy-go/internal/text	60.861s
+exit=0
+$ go test -count=1 -v -run TestLongTokenIsLinear ./internal/text  (no race)
+    longtoken_test.go:154: longToken: 131072 letters 240.958µs, 1048576 letters 1.928042ms, ratio 8.0 (linear 8, quadratic 64)
+    longtoken_test.go:164: Public: 256 KiB 70.260208ms, 2 MiB 565.747459ms, ratio 8.1
+--- PASS: TestLongTokenIsLinear (0.79s)
+ok  	holyarrs-tv-proxy-go/internal/text	0.801s

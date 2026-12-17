@@ -1,0 +1,174 @@
+T3e REPORT: downloads.v2, Go port of downloads.py
+=================================================
+Model: Opus 5.5 (claude-opus-5-5), reasoning effort: low (session default for this run)
+Not committed, not deployed. Nothing outside the T3e scope was edited.
+
+SCOPE
+-----
+Edited only: packages/holyarrs-tv-proxy-go/internal/views/downloads*.go,
+internal/views/testdata/downloads/**, .swarm/evidence/T3e/**.
+Read and reused, not edited: model/home/common/popular.go (Spec, Part, Loader, Envelope, asInt, objects,
+artwork, popularPlain, Decode), internal/contract (Encode, Size), internal/text (Units).
+go.mod, Nix, docs, other packages and the protected Python paths are untouched. Protected tree vs
+baseline manifest: 73/73 identical before (protected-before.txt) and after (protected-after.txt); every
+Python run used -I -B, so no bytecode was written.
+
+FILES (internal/views/)
+-----------------------
+Production (718 lines):
+  downloads.go        DownloadsPath, DownloadsBytes, DownloadsTarget, DownloadsCache + DownloadsLive/Slow,
+                      DownloadIDs/NewDownloadIDs, ErrNoDownloadIDs/ErrNoDownloadLoader, DownloadsPage
+  downloads_parse.go  primitives: Python-3.11 \d table, whole, stamp, stage, partial pack, word, note,
+                      progress
+  downloads_rows.go   DownloadItem/Row/Rows/Posters/Free, DownloadsLiveSpecs/SlowSpecs, the view, posters
+                      and free-space parsers
+  downloads_build.go  DownloadsGroup/Response (+NoStore, CORS), BuildDownloads/buildDownloads,
+                      downloadsFit
+Tests (1,727 lines): downloads_route/prim/rows/build/fit/page/privacy/fuzz/diff/mutkill_test.go
+testdata/downloads/: gen_fixtures.py (live-shape fixtures written from tests/holyarrs-tv-proxy/
+  downloads_support.py, read only), view_*/titles_*/clients*.json, gen_golden.py,
+  golden.json.gz (12.3 MB, sha256 02b54120b061688eb3a4c6592e515506aa68e74b17d6cee8cc3163e84701bd4e)
+
+TDD SLICES (red-NN -> green-NN in this directory)
+-------------------------------------------------
+ 1 route, partitions, ids   red-01-route-ids   -> green-01-route-ids   (3 tests)
+ 2 primitives               red-02-primitives  -> green-02-primitives  (9)
+ 3 parsers + specs          red-03-parsers     -> green-03-parsers     (15)
+ 4 builder                  red-04-builder     -> green-04-builder     (20)
+ 5 encoded-size fit         red-05-fit         -> green-05-fit         (22); green-05b pins the
+                                                  live->partial overshoot (written after production)
+ 6 Loader handoff           red-06-page        -> green-06-page        (27)
+Every RED is a build failure ("undefined: ...") caused by the test alone. No stub was ever written.
+Notes:
+ * Slice 1 first included the specs test (superseded-red-01-with-specs.txt). Spec parsers did not
+   exist yet, so that test moved to slice 3 and RED was taken again before any production code.
+ * Slice 2/3: before the RED runs, three test expectations were corrected against Python (a 229-character
+   line is over the cap; Python drops a 40-digit version as credential-like; the fixture has 14 posters).
+ * Slice 4: NoStore() was written before its test. It was deleted and re-added in slice 6 after the
+   slice-6 test (red-06) failed. ErrNoLoader was renamed ErrNoDownloadLoader after red-06.
+ * Verification layers (privacy, differential, fuzz, mutation, mutkill boundaries) check finished code
+   and have no RED. The mutation run is their check.
+
+DIFFERENTIAL (unchanged downloads.py/explore.py/newpop.py/proxy.py, python3 -I -B, vs Go)
+------------------------------------------------------------------------------------------
+gen_golden.py runs Downloads.answer with fake live/slow loaders that record every call.
+Result: 5,388 / 5,388 cases agree, 0 differences (diff-run2.txt; diff-first-run.txt was before the
+  surrogate fallback).
+  Each case is compared on: the decoded answer (DeepEqual, ordered arrays), the exact encoded size
+  (5,174 sizes), 503 vs answer, and loader call parity per partition (names + paths, every call, in order).
+  Families: fixture 360 (6 live-shape scenarios x 3 types x every titles/clients state: ok, absent,
+  500, unusable, zero free), stale 72, noview 54 (absent, 401, not a list), mutated 1,500 (fixture rows
+  with 1-3 hostile fields), synthetic 2,200 (random rows: every phase, hint, pack, stamp, note, number
+  type), malformed 224, caps 48 (cap-1/cap/cap+1/2cap+3 per group x 3 types), size 366, ids 4
+  (0, -1, 2^53, 2^53+1, 10^20, duplicates), gate 560.
+  Sources compared: live, partial, stale and 503.
+  Size gate: 2 answers land exactly on 30,720 bytes, 6 one to three bytes under, 3 in the live->partial
+  overshoot (Python ends 1-3 bytes over the limit; Go matches). 151 cases are within 64 bytes of it.
+Side tables: 1,856 route targets vs downloads.target; 303 ids vs Downloads.opaque; 3,710 primitive
+  values (stamp, note, progress, stage, word, whole); partition metadata read from proxy.py
+  (live 5 s/120 s/1 entry, slow 300 s/86,400 s/2 entries, ANSWER_BYTES 30,720), no-store and CORS
+  membership of downloads.PATH, spec names/paths, groups (ids, headings, stages, caps). All agree.
+Fallbacks (1,412 cases, each compared against Python's answer for the input as Go reads it):
+  surrogate 1,405: the shared Decode reads a lone-surrogate escape as U+FFFD; Python keeps it.
+  bad_phase 8: Python raises TypeError on a list/dict phase (answer fails, HTTP 500); Go drops the row.
+
+PRIVACY (downloads_privacy_test.go, green-07-privacy.txt)
+---------------------------------------------------------
+Mixed fixture for all/movies/shows: none of the Python test's sentinels, no private key, no HolyArrs
+title id (4018-4031), no raw download id. Payload matrix: 12 payloads x 21 hidden fields x 4 phases
+pass nothing. In the 3 shown text fields, URLs, IPs, user@host and key-shaped tokens are dropped
+(1,152 cells). A reflection test proves only allowlisted keys exist in the response types. Library
+ids, release names (the name field), paths, hashes, trackers, Downloader identity and free text never
+reach the TV. See gap 1 for shown-field text.
+
+FUZZ (timed; seeds are the fixtures; no corpus written to the tree)
+--------------------------------------------------------------------
+  FuzzDownloadsView    90 s    680 K execs  pass  (random view bytes, type, stale, missing clients, and
+                                                    small limits 600-2,385 B that stress the fit loop)
+  FuzzDownloadStamp    45 s    5.5 M execs  pass
+  FuzzDownloadsTarget  45 s    8.4 M execs  pass
+Invariants: no panic; ErrUnavailable exactly when the view is unusable; body decodes and stays within
+limit+3 while items remain; no private key; ids ^dl-[0-9a-f]{16}$; stage/label from the known sets;
+title/covers/version within 200/80/32 UTF-16 units; progress 0-100; eta only for downloading, 0-30 days;
+finished_at only for done/seeding, as a UTC second; notes only HolyArrs' sentences or hints; posters
+local; group caps and count >= items; type filter holds.
+
+MUTATION (scratch copies, 4 workers; mutate.py, mutation-matrix.txt, mutation-matrix-rerun.txt,
+mutate-run.log, mutate-run-rerun.log)
+-------------------------------------------------------------------------------------------------
+145 mutants over the 4 production files: 144 compile and are killed, 1 equivalent, 0 survive
+unexplained, 0 compile failures left.
+ Run 1: 137 killed, 7 survived, 1 did not compile (P39: unused import).
+   (An earlier run 1 was stopped after 4 mutants to add staged testing: aborted-mutate-run-1.log.)
+   M02 was malformed in run 1 (an extra ")" panicked at init). It was rewritten as a real anchor mutant.
+   P39 was rewritten to count bytes.
+ Fix: downloads_mutkill_test.go kills P30 (pack total 100,000), P38/P48 (note exactly 200 / 201
+   characters), P39 (200 characters over 200 bytes), P52 (four-digit episode total), B08 (an unstable
+   sort of more than 12 tied finished rows) and B25 (a wrong-type clients part). Python was checked on
+   each boundary.
+ Rerun (9 mutants): 8 killed, P06 survived.
+Equivalent:
+  P06  year D{4} -> D{3,4}: any 3-digit year is below 1970 and fails the range check that follows.
+
+GATES (gates.txt)
+-----------------
+  go version go1.26.1 darwin/arm64
+  gofmt -l internal/views: clean       go vet ./internal/views: clean     go vet ./...: clean
+  go test ./internal/views -run 'Download|BuildDownloads' -count=1 -v: ok, 41 top-level tests (focused-full.txt)
+  go test -race (same set, including the full 5,388-case differential): ok (476 s)
+  go test ./internal/views -count=1 (whole package): ok (108 s)
+  Module: internal/media/stream was transient (another worker's files changed within the last 20
+    minutes), so it was excluded. Every other package passes:
+    cache, contract, hls, media/source, media/token, media/transport, ratelimit, route, ssrf, text,
+    upstream, views: ok.
+  Fuzz and mutation: see above.
+
+API HANDOFF FOR T6 (package views)
+----------------------------------
+  DownloadsTarget(rawTarget string) (kind string, ok bool)
+      ok only for /tv/v2/downloads?type=all|movies|shows exactly. The server words refusals as Python
+      does (400 for this path with another query, 404 otherwise); no routing is implemented here.
+  DownloadsPath = "/tv/v2/downloads"    DownloadsBytes = 30*1024
+  NewDownloadIDs(key []byte) DownloadIDs    key: 32 random bytes per process (os.urandom in Python);
+      the function copies it. Ids are "dl-"+16 hex digits of HMAC-SHA256("download:<id>").
+  DownloadsLiveSpecs(ids) []Spec   -> read through a cache with DownloadsLive {5 s fresh, 120 s stale, 1}
+  DownloadsSlowSpecs() []Spec      -> read through a cache with DownloadsSlow {300 s, 24 h, 2 entries}
+      Both partitions are their own caches, apart from every other view's. A nil Parse result means
+      unusable: the loader treats it as an upstream failure (serve a stale copy, or leave the part out).
+      Python's 401 drop-copy rule and its single-flight/deadline behavior belong to T4/T6's cache.
+  DownloadsPage(kind, ids, live, slow Loader) (*DownloadsResponse, []byte, error)
+      Calls slow (titles, clients) in its own goroutine and live (view) in the caller's goroutine, each
+      exactly once, as Python's ThreadPoolExecutor(1) does. Loaders must be goroutine-safe and own the
+      deadline, cache and API key. Errors: ErrBadType, ErrNoDownloadIDs, ErrNoDownloadLoader (before any
+      load); ErrUnavailable when there is no usable view (503 upstream_unavailable via contract.General).
+      The returned bytes are the body (contract.Encode).
+  BuildDownloads(kind, parts map[string]Part) is the pure builder underneath: Part carries Fetched and
+      Stale; any other name or a wrong-typed value counts as absent.
+  Response metadata: (*DownloadsResponse).NoStore() == true (Cache-Control: no-store);
+      (*DownloadsResponse).CORS() == true (Access-Control-Allow-Origin: null when the host is allowed and
+      the only Origin is "null"; any other Origin is the server's 403). Content-Type application/json;
+      charset=utf-8. Answers: 200 with source live/partial/stale; generated_at is the oldest part's time.
+
+GAPS AND DECISIONS
+------------------
+1. Privacy, shown text fields (parity kept, decision needed). The shared filter (text.Public via
+   popularPlain, owned by T1) does not treat a filesystem path (/data/..., C:\...), a magnet infohash or a
+   release-shaped string in title/covers/version as private. Python sends these the same way, and the
+   corpus confirms parity. TestDownloadsPrivacyKnownPassThrough pins the behavior and will fail if the
+   shared filter is tightened. Hidden fields never pass anything. Closing this needs a T1/T-level change
+   to the shared filter, or an agreed downloads-only divergence.
+2. Deliberate divergence: a row whose phase is a list/dict makes Python raise TypeError (the whole
+   answer becomes a 500). Go leaves only that row out. Covered by the bad_phase fallback (8 cases).
+3. Lone surrogates: the shared Decode maps them to U+FFFD, which plain text keeps; Python drops them.
+   Text differs only cosmetically; never a privacy difference. Covered by the surrogate fallback.
+4. Size overshoot kept for parity: Python measures with source "live" and then writes "partial", so a
+   trimmed answer can end 1-3 bytes over 30,720 (still below the TV's 32 KiB read cap). Go matches
+   (TestDownloadsFitSourceFlipParity; 3 gate cases).
+5. Python 3.11's \d is Unicode 14 Nd; Go 1.26 is Unicode 15. downloads_parse.go embeds Python's exact
+   62 digit ranges, so times and show lines accept the same characters.
+6. NaN/Infinity JSON literals: Python accepts them, Go's shared Decode refuses them (a Decode concern,
+   as in T3d). The generator never emits them.
+7. Whole-module test excluded internal/media/stream (transient, another worker's task).
+8. Process: while restarting the mutation run I stopped processes by name (pkill -f "go-build.*/
+   views.test"). At that moment they were this task's four mutation workers. Every T3e-owned process
+   (mutation shell PID 64503, fuzz and test runs) has exited, and the mutation scratch copies were deleted.

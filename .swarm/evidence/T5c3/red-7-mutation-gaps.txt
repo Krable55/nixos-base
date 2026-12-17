@@ -1,0 +1,5 @@
+--- FAIL: TestResolveV1Overtaken (0.00s)
+    preview_test.go:123: overtaken: relay: unavailable
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/media/relay	0.075s
+FAIL

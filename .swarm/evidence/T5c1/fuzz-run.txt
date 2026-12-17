@@ -1,0 +1,12 @@
+== FuzzParsePreview (post-refactor, 20s)
+fuzz: elapsed: 21s, execs: 230216 (0/sec), new interesting: 54 (total: 146)
+PASS
+ok  	holyarrs-tv-proxy-go/internal/media/source	21.035s
+== FuzzStateFlow (post-refactor, 20s)
+fuzz: elapsed: 21s, execs: 563037 (0/sec), new interesting: 65 (total: 89)
+PASS
+ok  	holyarrs-tv-proxy-go/internal/media/source	21.029s
+== FuzzRouteName (post-refactor, 20s)
+fuzz: elapsed: 20s, execs: 5370013 (262114/sec), new interesting: 1 (total: 53)
+PASS
+ok  	holyarrs-tv-proxy-go/internal/media/source	20.147s

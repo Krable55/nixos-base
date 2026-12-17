@@ -1,0 +1,11 @@
+--- FAIL: TestDownloadsPartitions (0.00s)
+    downloads_test.go:25: /tv/v2/downloads?type=all: status 500, want 200 (body "")
+--- FAIL: TestDownloadsSlowMissingIsPartial (0.00s)
+    downloads_test.go:57: /tv/v2/downloads?type=all: status 500, want 200 (body "")
+--- FAIL: TestDownloadsConcurrent (5.00s)
+    downloads_test.go:74: no upstream call started
+--- FAIL: TestDeadlinesDownloads (5.00s)
+    downloads_test.go:86: timed out waiting for waiter timer at start+5s
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/catalog	10.586s
+FAIL

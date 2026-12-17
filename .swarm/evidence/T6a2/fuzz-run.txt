@@ -1,0 +1,3 @@
+fuzz: elapsed: 1m0s, execs: 2371625 (13932/sec), new interesting: 88 (total: 453)
+fuzz: elapsed: 1m1s, execs: 2371625 (0/sec), new interesting: 88 (total: 453)
+ok  	holyarrs-tv-proxy-go/internal/server	61.098s

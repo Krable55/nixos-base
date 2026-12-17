@@ -1,0 +1,14 @@
+# holyarrs-tv-proxy-go/internal/media/stream [holyarrs-tv-proxy-go/internal/media/stream.test]
+internal/media/stream/check_test.go:36:13: undefined: check
+internal/media/stream/check_test.go:36:19: undefined: MP4
+internal/media/stream/check_test.go:37:22: undefined: ErrStatus
+internal/media/stream/check_test.go:40:11: undefined: Error
+internal/media/stream/check_test.go:46:16: undefined: check
+internal/media/stream/check_test.go:46:22: undefined: MP4
+internal/media/stream/check_test.go:60:16: undefined: check
+internal/media/stream/check_test.go:60:22: undefined: MP4
+internal/media/stream/check_test.go:60:99: undefined: ErrType
+internal/media/stream/check_test.go:65:16: undefined: check
+internal/media/stream/check_test.go:65:16: too many errors
+FAIL	holyarrs-tv-proxy-go/internal/media/stream [build failed]
+FAIL

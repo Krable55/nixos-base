@@ -1,0 +1,6591 @@
+[
+ {
+  "id": "H-aac-audio-only",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.01s)",
+  "file": "sniff.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-admit-order",
+  "status": "KILLED",
+  "by": "--- FAIL: TestAdmitChecksTheAllowanceBeforeTakingASlot (0.00s)",
+  "file": "slots.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-adts-f0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.06s)",
+  "file": "sniff.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-adts-ff",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.03s)",
+  "file": "sniff.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-adts-mask",
+  "status": "KILLED",
+  "by": "--- FAIL: TestSegmentTypeMappingFromPythonH13 (0.00s)",
+  "file": "sniff.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-afterhead",
+  "status": "KILLED",
+  "by": "--- FAIL: TestTimeoutsAreNamedByTheLimitThatEndedThem (0.00s)",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-audio-prefix",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.01s)",
+  "file": "sniff.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-bound",
+  "status": "KILLED",
+  "by": "--- FAIL: TestTimeoutsAreNamedByTheLimitThatEndedThem (0.00s)",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-bound2",
+  "status": "KILLED",
+  "by": "--- FAIL: TestSetupBoundsTheFirstByteThenIdleBoundsEachRead (0.00s)",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-box-at",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.01s)",
+  "file": "sniff.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-budget-zero",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": "if h.length > s.allow.Left() {"
+ },
+ {
+  "id": "H-busy-status",
+  "status": "KILLED",
+  "by": "--- FAIL: TestAdmitChecksTheAllowanceBeforeTakingASlot (0.00s)",
+  "file": "slots.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-cap-swap",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckLengths (0.00s)",
+  "file": "check.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-capped",
+  "status": "KILLED",
+  "by": "--- FAIL: TestABodyWithoutALengthIsCutAt64MiB (0.01s)",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-cause-ctx",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-cause-ctx-first",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": "return ErrRevoked"
+ },
+ {
+  "id": "H-cause-revoked",
+  "status": "KILLED",
+  "by": "--- FAIL: TestRevocationEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-cause-timeout",
+  "status": "KILLED",
+  "by": "--- FAIL: TestTimeoutsAreNamedByTheLimitThatEndedThem (0.00s)",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-ce-name",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckIdentityEncodingOnly (0.00s)",
+  "file": "check.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-chunk",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-chunk2",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-chunked",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckFraming (0.00s)",
+  "file": "check.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-cl-name",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-clear",
+  "status": "INVALID",
+  "why": "internal/media/stream/stream.go:330:5: declared and not used: d",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-clear-defer",
+  "status": "KILLED",
+  "by": "--- FAIL: TestStreamsIn64KiBChunksWith20SecondIdleBothWays (0.00s)",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-close-body",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCloseDuringCopyIsSafe (5.00s)",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-close-wait",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": "close(s.stop)"
+ },
+ {
+  "id": "H-config-entry",
+  "status": "KILLED",
+  "by": "--- FAIL: TestConfigIsRequired (0.00s)",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-config-kind",
+  "status": "KILLED",
+  "by": "--- FAIL: TestConfigIsRequired (0.00s)",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-config-neg",
+  "status": "KILLED",
+  "by": "--- FAIL: TestNegativeLimitsAreRefused (0.00s)",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-copy-closed",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCopyAfterCloseDoesNothing (0.00s)",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-copy-ctx",
+  "status": "KILLED",
+  "by": "--- FAIL: TestAReadThatEndsWithAHangUpIsNotWritten (0.00s)",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-copy-live-after",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-copy-once",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCopyRunsOnce (0.00s)",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-copy-spent",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": "case n == 0 && granted == 0:"
+ },
+ {
+  "id": "H-copy-spent2",
+  "status": "INVALID",
+  "why": "internal/media/stream/stream.go:212:6: declared and not used: granted",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": "case n == 0 && !s.eof:"
+ },
+ {
+  "id": "H-copy-total",
+  "status": "KILLED",
+  "by": "--- FAIL: TestTotalCapsEveryDeadlineAndStopsBetweenChunks (0.00s)",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-crosscheck-chunked",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckFramingMustAgreeWithTransport (0.00s)",
+  "file": "check.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-crosscheck-length",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckFramingMustAgreeWithTransport (0.00s)",
+  "file": "check.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-ct-name",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-ctx-precheck",
+  "status": "KILLED",
+  "by": "--- FAIL: TestACanceledCallerGetsNothing (0.00s)",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-deadline",
+  "status": "INVALID",
+  "why": "internal/media/stream/stream.go:255:3: declared and not used: at",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-digit-range",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-eof-any",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-eof-soft",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-err-is",
+  "status": "INVALID",
+  "why": "internal/media/stream/errors.go:27:2: declared and not used: t",
+  "file": "errors.go",
+  "kind": "hand",
+  "mutation": "return ok"
+ },
+ {
+  "id": "H-err-prefix",
+  "status": "KILLED",
+  "by": "--- FAIL: TestEveryErrorIsFixedTextWithNothingToUnwrap (0.00s)",
+  "file": "errors.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-fail-close",
+  "status": "KILLED",
+  "by": "--- FAIL: TestACanceledCallerGetsNothing (0.00s)",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-first-ctx",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-first-live",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-first-write",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-ftyp",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.01s)",
+  "file": "sniff.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-id3",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.18s)",
+  "file": "sniff.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-identity",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckIdentityEncodingOnly (0.00s)",
+  "file": "check.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-idle",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDefaultsAre20SecondsAndNoTotal (0.00s)",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-idle-default",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDefaultsAre20SecondsAndNoTotal (0.00s)",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-later-206",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.03s)",
+  "file": "sniff.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-later-part",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "sniff.go",
+  "kind": "hand",
+  "mutation": "hasPrefix(h.contentRange, \"bytes 0\")"
+ },
+ {
+  "id": "H-lower",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckMP4TypesAreVideoOnly (0.00s)",
+  "file": "check.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-lower-range",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "check.go",
+  "kind": "hand",
+  "mutation": "if c >= 'A' && c <= 'Y' {"
+ },
+ {
+  "id": "H-moof",
+  "status": "KILLED",
+  "by": "--- FAIL: TestSegmentTypeMappingFromPythonH13 (0.00s)",
+  "file": "sniff.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-mp4-type",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-passable-hi",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckPassedHeaders (0.00s)",
+  "file": "check.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-passable-lo",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckPassedHeaders (0.00s)",
+  "file": "check.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-passed-ar",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckPassedHeaders (0.00s)",
+  "file": "check.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-passed-cr",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckPassedHeaders (0.00s)",
+  "file": "check.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-plan-ar",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCheck (0.08s)",
+  "file": "plan.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-plan-cache",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCheck (0.20s)",
+  "file": "plan.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-plan-cl",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCheck (0.09s)",
+  "file": "plan.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-plan-cr",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCheck (0.18s)",
+  "file": "plan.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-plan-ct",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCheck (0.07s)",
+  "file": "plan.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-plan-mode",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCheck (0.16s)",
+  "file": "plan.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-plan-nosniff",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCheck (0.10s)",
+  "file": "plan.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-plan-order",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCheck (0.39s)",
+  "file": "plan.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-prepare-close",
+  "status": "KILLED",
+  "by": "--- FAIL: TestTimeoutsAreNamedByTheLimitThatEndedThem (0.00s)",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-range-len",
+  "status": "KILLED",
+  "by": "--- FAIL: TestValidRangesAreForwardedVerbatim (0.00s)",
+  "file": "slots.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-range-many",
+  "status": "KILLED",
+  "by": "--- FAIL: TestEveryOtherRangeIs416 (0.00s)",
+  "file": "slots.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-range-order",
+  "status": "INVALID",
+  "why": "internal/media/stream/slots.go:98:3: declared and not used: n",
+  "file": "slots.go",
+  "kind": "hand",
+  "mutation": "if !ok {"
+ },
+ {
+  "id": "H-range-prefix",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "slots.go",
+  "kind": "hand",
+  "mutation": "hasPrefix(values[0], \"bytes\")"
+ },
+ {
+  "id": "H-reason-status",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCheck (0.14s)",
+  "file": "errors.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-redact-format",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "redact.go",
+  "kind": "hand",
+  "mutation": "fmt.Fprintf(f, \"%v\", f)"
+ },
+ {
+  "id": "H-redact-gostring",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "redact.go",
+  "kind": "hand",
+  "mutation": "func (*Stream) GoString() string { return \"x\" }"
+ },
+ {
+  "id": "H-redact-json",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "redact.go",
+  "kind": "hand",
+  "mutation": "[]byte(`{}`)"
+ },
+ {
+  "id": "H-redact-log",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "redact.go",
+  "kind": "hand",
+  "mutation": "slog.StringValue(\"\")"
+ },
+ {
+  "id": "H-redact-string",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "redact.go",
+  "kind": "hand",
+  "mutation": "func (*Stream) String() string { return \"\" }"
+ },
+ {
+  "id": "H-redact-text",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "redact.go",
+  "kind": "hand",
+  "mutation": "[]byte(\"\"), nil"
+ },
+ {
+  "id": "H-refund",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-refund2",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-release-once",
+  "status": "INVALID",
+  "why": "internal/media/stream/slots.go:45:6: declared and not used: once",
+  "file": "slots.go",
+  "kind": "hand",
+  "mutation": "s.mu.Lock()\n\t\ts.used--\n\t\ts.mu.Unlock()"
+ },
+ {
+  "id": "H-revoked-gone",
+  "status": "KILLED",
+  "by": "--- FAIL: TestRevocationDuringTheFirstSegmentReadIs404 (0.00s)",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-segtype-aac",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckSegmentTypes (0.00s)",
+  "file": "check.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-segtype-amp4",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckSegmentTypes (0.00s)",
+  "file": "check.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-segtype-iso",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckSegmentTypes (0.00s)",
+  "file": "check.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-segtype-ts",
+  "status": "KILLED",
+  "by": "--- FAIL: TestRevocationDuringTheFirstSegmentReadIs404 (0.00s)",
+  "file": "check.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-semicolon",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckSegmentTypes (0.00s)",
+  "file": "check.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-sent-a-aac",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "sniff.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-sent-a-amp4",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "sniff.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-sent-a-iso",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "sniff.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-sent-a-ts",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.01s)",
+  "file": "sniff.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-sent-a-vmp4",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "sniff.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-sent-v-iso",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "sniff.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-sent-v-mp4",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.01s)",
+  "file": "sniff.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-sent-v-ts",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.01s)",
+  "file": "sniff.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-setup-default",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": "cfg.Setup = Idle"
+ },
+ {
+  "id": "H-slash",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-slash-present",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "check.go",
+  "kind": "hand",
+  "mutation": "false"
+ },
+ {
+  "id": "H-soft",
+  "status": "KILLED",
+  "by": "--- FAIL: TestAChunkedBodyCutShortIsABrokenRead (0.00s)",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-soft2",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": "soft: h.length >= 0,"
+ },
+ {
+  "id": "H-space-1c",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "check.go",
+  "kind": "hand",
+  "mutation": "c == ' '"
+ },
+ {
+  "id": "H-space-85",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCheck (0.09s)",
+  "file": "check.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-space-a0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckMP4TypesAreVideoOnly (0.00s)",
+  "file": "check.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-space-tab",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCheck (0.22s)",
+  "file": "check.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-stall",
+  "status": "INVALID",
+  "why": "internal/media/stream/stream.go:249:5: declared and not used: empty",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": "if false {"
+ },
+ {
+  "id": "H-stall-reset",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-started",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": "s.started = true"
+ },
+ {
+  "id": "H-started2",
+  "status": "KILLED",
+  "by": "--- FAIL: TestSetupBoundsTheFirstByteThenIdleBoundsEachRead (0.00s)",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-strip-left",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckMP4TypesAreVideoOnly (0.00s)",
+  "file": "check.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-strip-right",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckSegmentTypes (0.00s)",
+  "file": "check.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-styp",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.04s)",
+  "file": "sniff.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-sync",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.01s)",
+  "file": "sniff.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-te-name",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckFraming (0.00s)",
+  "file": "check.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-text-plain",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckMP4TypesAreVideoOnly (0.00s)",
+  "file": "check.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-total-start",
+  "status": "KILLED",
+  "by": "--- FAIL: TestTotalCapsEveryDeadlineAndStopsBetweenChunks (0.00s)",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-untyped",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckSegmentTypes (0.00s)",
+  "file": "check.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-upstream-status",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckStatusIsOnly200Or206 (0.00s)",
+  "file": "check.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-values-fold",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckNamesAreCaseInsensitive (0.00s)",
+  "file": "check.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-video-prefix",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCheck (0.09s)",
+  "file": "check.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-watch-close",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (5.00s)",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-watch-ctx",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (5.02s)",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-watch-revoked",
+  "status": "KILLED",
+  "by": "--- FAIL: TestRevocationEndsABlockedRead (5.00s)",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-write-deadline",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": "d.SetWriteDeadline(at)"
+ },
+ {
+  "id": "H-write-deadline2",
+  "status": "KILLED",
+  "by": "--- FAIL: TestTotalCapsEveryDeadlineAndStopsBetweenChunks (0.00s)",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": ""
+ },
+ {
+  "id": "H-write-short",
+  "status": "INVALID",
+  "why": "internal/media/stream/stream.go:315:2: declared and not used: n",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": "if err != nil {"
+ },
+ {
+  "id": "H-wrote-ctx",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "stream.go",
+  "kind": "hand",
+  "mutation": "return ErrWrite"
+ },
+ {
+  "id": "check.go:101:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/check.go:102:1: missing return",
+  "file": "check.go",
+  "line": 101,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:109:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/check.go:107:9: declared and not used: v",
+  "file": "check.go",
+  "line": 109,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:112:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/check.go:113:1: missing return",
+  "file": "check.go",
+  "line": 112,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:118:ge->gt:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "check.go",
+  "line": 118,
+  "kind": "ge->gt",
+  "mutation": "if i := indexByte(v, ';'); i > 0 {"
+ },
+ {
+  "id": "check.go:118:int+1:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "check.go",
+  "line": 118,
+  "kind": "int+1",
+  "mutation": "if i := indexByte(v, ';'); i >= 1 {"
+ },
+ {
+  "id": "check.go:119:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckSegmentTypes (0.00s)",
+  "file": "check.go",
+  "line": 119,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:121:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckMP4TypesAreVideoOnly (0.00s)",
+  "file": "check.go",
+  "line": 121,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:122:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/check.go:128:5: undefined: slashes",
+  "file": "check.go",
+  "line": 122,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:122:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 122,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:123:int+1:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "check.go",
+  "line": 123,
+  "kind": "int+1",
+  "mutation": "for i := 1; i < len(v); i++ {"
+ },
+ {
+  "id": "check.go:123:lt->le:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 123,
+  "kind": "lt->le",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:124:eq->ne:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 124,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:125:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 125,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:128:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 128,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:128:int-1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 128,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:128:ne->eq:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 128,
+  "kind": "ne->eq",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:129:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckMP4TypesAreVideoOnly (0.00s)",
+  "file": "check.go",
+  "line": 129,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:131:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/check.go:132:1: missing return",
+  "file": "check.go",
+  "line": 131,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:136:gt->ge:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestValidRangesAreForwardedVerbatim (0.00s)",
+  "file": "check.go",
+  "line": 136,
+  "kind": "gt->ge",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:136:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestACanceledCallerGetsNothing (0.00s)",
+  "file": "check.go",
+  "line": 136,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:136:int+1:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestEveryOtherRangeIs416 (0.00s)",
+  "file": "check.go",
+  "line": 136,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:136:int-1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckLengths (0.00s)",
+  "file": "check.go",
+  "line": 136,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:136:int-1:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestValidRangesAreForwardedVerbatim (0.00s)",
+  "file": "check.go",
+  "line": 136,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:136:lt->le:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestACanceledCallerGetsNothing (0.00s)",
+  "file": "check.go",
+  "line": 136,
+  "kind": "lt->le",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:136:or->and:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckLengths (0.00s)",
+  "file": "check.go",
+  "line": 136,
+  "kind": "or->and",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:137:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckLengths (0.00s)",
+  "file": "check.go",
+  "line": 137,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:137:false->true:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckLengths (0.00s)",
+  "file": "check.go",
+  "line": 137,
+  "kind": "false->true",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:137:int+1:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "check.go",
+  "line": 137,
+  "kind": "int+1",
+  "mutation": "return 1, false"
+ },
+ {
+  "id": "check.go:13:int+1:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "check.go",
+  "line": 13,
+  "kind": "int+1",
+  "mutation": "MP4   Kind = iota + 2 // /tv/v1/media: any video/* type, up to ResponseCap"
+ },
+ {
+  "id": "check.go:13:int-1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestConfigIsRequired (0.00s)",
+  "file": "check.go",
+  "line": 13,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:13:plus->minus:0",
+  "status": "INVALID",
+  "why": "internal/media/stream/check.go:13:15: cannot use iota - 1 (untyped int constant -1) as Kind value in",
+  "file": "check.go",
+  "line": 13,
+  "kind": "plus->minus",
+  "mutation": "MP4   Kind = iota - 1 // /tv/v1/media: any video/* type, up to ResponseCap"
+ },
+ {
+  "id": "check.go:140:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 140,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:140:lt->le:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 140,
+  "kind": "lt->le",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:141:gt->ge:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 141,
+  "kind": "gt->ge",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:141:lt->le:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 141,
+  "kind": "lt->le",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:141:or->and:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckLengths (0.00s)",
+  "file": "check.go",
+  "line": 141,
+  "kind": "or->and",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:142:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckLengths (0.00s)",
+  "file": "check.go",
+  "line": 142,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:142:false->true:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckLengths (0.00s)",
+  "file": "check.go",
+  "line": 142,
+  "kind": "false->true",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:142:int+1:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "check.go",
+  "line": 142,
+  "kind": "int+1",
+  "mutation": "return 1, false"
+ },
+ {
+  "id": "check.go:144:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 144,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:144:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 144,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:144:int-1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 144,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:144:plus->minus:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 144,
+  "kind": "plus->minus",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:146:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/check.go:147:1: missing return",
+  "file": "check.go",
+  "line": 146,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:146:true->false:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 146,
+  "kind": "true->false",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:151:gt->ge:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckPassedHeaders (0.00s)",
+  "file": "check.go",
+  "line": 151,
+  "kind": "gt->ge",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:151:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCheck (0.21s)",
+  "file": "check.go",
+  "line": 151,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:151:int+1:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckPassedHeaders (0.00s)",
+  "file": "check.go",
+  "line": 151,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:151:int-1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckPassedHeaders (0.00s)",
+  "file": "check.go",
+  "line": 151,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:151:int-1:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckPassedHeaders (0.00s)",
+  "file": "check.go",
+  "line": 151,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:151:lt->le:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCheck (0.35s)",
+  "file": "check.go",
+  "line": 151,
+  "kind": "lt->le",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:151:or->and:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckPassedHeaders (0.00s)",
+  "file": "check.go",
+  "line": 151,
+  "kind": "or->and",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:152:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckPassedHeaders (0.00s)",
+  "file": "check.go",
+  "line": 152,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:152:false->true:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckPassedHeaders (0.00s)",
+  "file": "check.go",
+  "line": 152,
+  "kind": "false->true",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:154:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckPassedHeaders (0.00s)",
+  "file": "check.go",
+  "line": 154,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:154:lt->le:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckPassedHeaders (0.00s)",
+  "file": "check.go",
+  "line": 154,
+  "kind": "lt->le",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:155:gt->ge:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckPassedHeaders (0.00s)",
+  "file": "check.go",
+  "line": 155,
+  "kind": "gt->ge",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:155:lt->le:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckPassedHeaders (0.00s)",
+  "file": "check.go",
+  "line": 155,
+  "kind": "lt->le",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:155:or->and:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckPassedHeaders (0.00s)",
+  "file": "check.go",
+  "line": 155,
+  "kind": "or->and",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:156:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckPassedHeaders (0.00s)",
+  "file": "check.go",
+  "line": 156,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:156:false->true:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckPassedHeaders (0.00s)",
+  "file": "check.go",
+  "line": 156,
+  "kind": "false->true",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:159:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/check.go:160:1: missing return",
+  "file": "check.go",
+  "line": 159,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:159:true->false:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckPassedHeaders (0.00s)",
+  "file": "check.go",
+  "line": 159,
+  "kind": "true->false",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:164:and->or:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 164,
+  "kind": "and->or",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:164:and->or:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 164,
+  "kind": "and->or",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:164:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/check.go:165:1: missing return",
+  "file": "check.go",
+  "line": 164,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:164:eq->ne:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 164,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:164:eq->ne:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 164,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:164:ge->gt:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckIdentityEncodingOnly (0.00s)",
+  "file": "check.go",
+  "line": 164,
+  "kind": "ge->gt",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:164:ge->gt:1",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "check.go",
+  "line": 164,
+  "kind": "ge->gt",
+  "mutation": "return c >= '\\t' && c <= '\\r' || c > 0x1c && c <= ' ' || c == 0x85 || c == 0xa0"
+ },
+ {
+  "id": "check.go:164:le->lt:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCheck (0.23s)",
+  "file": "check.go",
+  "line": 164,
+  "kind": "le->lt",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:164:le->lt:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckMP4TypesAreVideoOnly (0.00s)",
+  "file": "check.go",
+  "line": 164,
+  "kind": "le->lt",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:164:or->and:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckMP4TypesAreVideoOnly (0.00s)",
+  "file": "check.go",
+  "line": 164,
+  "kind": "or->and",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:164:or->and:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckMP4TypesAreVideoOnly (0.00s)",
+  "file": "check.go",
+  "line": 164,
+  "kind": "or->and",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:164:or->and:2",
+  "status": "KILLED",
+  "by": "",
+  "file": "check.go",
+  "line": 164,
+  "kind": "or->and",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:169:and->or:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 169,
+  "kind": "and->or",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:169:gt->ge:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckMP4TypesAreVideoOnly (0.00s)",
+  "file": "check.go",
+  "line": 169,
+  "kind": "gt->ge",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:169:int+1:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "check.go",
+  "line": 169,
+  "kind": "int+1",
+  "mutation": "for len(v) > 1 && space(v[0]) {"
+ },
+ {
+  "id": "check.go:169:int+1:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckMP4TypesAreVideoOnly (0.00s)",
+  "file": "check.go",
+  "line": 169,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:170:delete",
+  "status": "KILLED",
+  "by": "panic: test timed out after 1m30s",
+  "file": "check.go",
+  "line": 170,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:170:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckMP4TypesAreVideoOnly (0.00s)",
+  "file": "check.go",
+  "line": 170,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:170:int-1:0",
+  "status": "KILLED",
+  "by": "panic: test timed out after 1m30s",
+  "file": "check.go",
+  "line": 170,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:172:and->or:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 172,
+  "kind": "and->or",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:172:gt->ge:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckMP4TypesAreVideoOnly (0.00s)",
+  "file": "check.go",
+  "line": 172,
+  "kind": "gt->ge",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:172:int+1:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "check.go",
+  "line": 172,
+  "kind": "int+1",
+  "mutation": "for len(v) > 1 && space(v[len(v)-1]) {"
+ },
+ {
+  "id": "check.go:172:int+1:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckSegmentTypes (0.00s)",
+  "file": "check.go",
+  "line": 172,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:172:int-1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 172,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:173:delete",
+  "status": "KILLED",
+  "by": "panic: test timed out after 1m30s",
+  "file": "check.go",
+  "line": 173,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:173:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckSegmentTypes (0.00s)",
+  "file": "check.go",
+  "line": 173,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:173:int-1:0",
+  "status": "KILLED",
+  "by": "panic: test timed out after 1m30s",
+  "file": "check.go",
+  "line": 173,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:175:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/check.go:176:1: missing return",
+  "file": "check.go",
+  "line": 175,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:181:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/check.go:187:16: undefined: b",
+  "file": "check.go",
+  "line": 181,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:183:and->or:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 183,
+  "kind": "and->or",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:183:ge->gt:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckSegmentTypes (0.00s)",
+  "file": "check.go",
+  "line": 183,
+  "kind": "ge->gt",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:183:le->lt:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "check.go",
+  "line": 183,
+  "kind": "le->lt",
+  "mutation": "if c >= 'A' && c < 'Z' {"
+ },
+ {
+  "id": "check.go:184:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/check.go:182:6: declared and not used: i",
+  "file": "check.go",
+  "line": 184,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:187:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/check.go:188:1: missing return",
+  "file": "check.go",
+  "line": 187,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:190:and->or:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckPassedHeaders (0.00s)",
+  "file": "check.go",
+  "line": 190,
+  "kind": "and->or",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:190:eq->ne:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 190,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:190:eq->ne:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 190,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:192:and->or:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckMP4TypesAreVideoOnly (0.00s)",
+  "file": "check.go",
+  "line": 192,
+  "kind": "and->or",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:192:eq->ne:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 192,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:192:ge->gt:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckMP4TypesAreVideoOnly (0.00s)",
+  "file": "check.go",
+  "line": 192,
+  "kind": "ge->gt",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:195:int+1:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "check.go",
+  "line": 195,
+  "kind": "int+1",
+  "mutation": "for i := 1; i < len(s); i++ {"
+ },
+ {
+  "id": "check.go:195:lt->le:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 195,
+  "kind": "lt->le",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:196:eq->ne:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 196,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:197:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 197,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:200:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/check.go:201:1: missing return",
+  "file": "check.go",
+  "line": 200,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:200:int+1:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "check.go",
+  "line": 200,
+  "kind": "int+1",
+  "mutation": "return -2"
+ },
+ {
+  "id": "check.go:200:int-1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 200,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:20:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckLengths (0.00s)",
+  "file": "check.go",
+  "line": 20,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:20:int+1:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckLengths (0.00s)",
+  "file": "check.go",
+  "line": 20,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:20:int-1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckLengths (0.00s)",
+  "file": "check.go",
+  "line": 20,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:20:int-1:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckLengths (0.00s)",
+  "file": "check.go",
+  "line": 20,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:22:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckLengths (0.00s)",
+  "file": "check.go",
+  "line": 22,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:22:int+1:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckLengths (0.00s)",
+  "file": "check.go",
+  "line": 22,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:22:int-1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckLengths (0.00s)",
+  "file": "check.go",
+  "line": 22,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:22:int-1:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckLengths (0.00s)",
+  "file": "check.go",
+  "line": 22,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:29:true->false:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestRevocationDuringTheFirstSegmentReadIs404 (0.00s)",
+  "file": "check.go",
+  "line": 29,
+  "kind": "true->false",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:29:true->false:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckSegmentTypes (0.00s)",
+  "file": "check.go",
+  "line": 29,
+  "kind": "true->false",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:29:true->false:2",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckSegmentTypes (0.00s)",
+  "file": "check.go",
+  "line": 29,
+  "kind": "true->false",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:33:eq->ne:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckLengths (0.00s)",
+  "file": "check.go",
+  "line": 33,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:34:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckLengths (0.00s)",
+  "file": "check.go",
+  "line": 34,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:36:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/check.go:37:1: missing return",
+  "file": "check.go",
+  "line": 36,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:51:eq->ne:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 51,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:51:eq->ne:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 51,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:51:or->and:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckFramingMustAgreeWithTransport (0.00s)",
+  "file": "check.go",
+  "line": 51,
+  "kind": "or->and",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:52:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckFramingMustAgreeWithTransport (0.00s)",
+  "file": "check.go",
+  "line": 52,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:54:and->or:0",
+  "status": "KILLED",
+  "by": "",
+  "file": "check.go",
+  "line": 54,
+  "kind": "and->or",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:54:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 54,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:54:int+1:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckStatusIsOnly200Or206 (0.00s)",
+  "file": "check.go",
+  "line": 54,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:54:int-1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 54,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:54:int-1:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckStatusIsOnly200Or206 (0.00s)",
+  "file": "check.go",
+  "line": 54,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:54:ne->eq:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 54,
+  "kind": "ne->eq",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:54:ne->eq:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestACanceledCallerGetsNothing (0.00s)",
+  "file": "check.go",
+  "line": 54,
+  "kind": "ne->eq",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:55:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestACanceledCallerGetsNothing (0.00s)",
+  "file": "check.go",
+  "line": 55,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:57:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/check.go:61:23: undefined: types",
+  "file": "check.go",
+  "line": 57,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:58:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 58,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:58:int+1:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 58,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:58:int+1:2",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "check.go",
+  "line": 58,
+  "kind": "int+1",
+  "mutation": "if len(types) != 1 || indexByte(types[0], '/') < 1 {"
+ },
+ {
+  "id": "check.go:58:int-1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 58,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:58:lt->le:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "check.go",
+  "line": 58,
+  "kind": "lt->le",
+  "mutation": "if len(types) != 1 || indexByte(types[0], '/') <= 0 {"
+ },
+ {
+  "id": "check.go:58:ne->eq:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 58,
+  "kind": "ne->eq",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:58:or->and:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckMP4TypesAreVideoOnly (0.00s)",
+  "file": "check.go",
+  "line": 58,
+  "kind": "or->and",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:59:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckMP4TypesAreVideoOnly (0.00s)",
+  "file": "check.go",
+  "line": 59,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:61:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/check.go:84:37: undefined: ctype",
+  "file": "check.go",
+  "line": 61,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:61:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 61,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:62:and->or:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 62,
+  "kind": "and->or",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:62:and->or:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestRevocationDuringTheFirstSegmentReadIs404 (0.00s)",
+  "file": "check.go",
+  "line": 62,
+  "kind": "and->or",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:62:and->or:2",
+  "status": "KILLED",
+  "by": "--- FAIL: TestRevocationDuringTheFirstSegmentReadIs404 (0.00s)",
+  "file": "check.go",
+  "line": 62,
+  "kind": "and->or",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:62:eq->ne:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckMP4TypesAreVideoOnly (0.00s)",
+  "file": "check.go",
+  "line": 62,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:62:ne->eq:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestAStreamNeverClosedByItsCallerStillStopsWatchingAtCancel (0.00s)",
+  "file": "check.go",
+  "line": 62,
+  "kind": "ne->eq",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:62:ne->eq:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckSegmentTypes (0.00s)",
+  "file": "check.go",
+  "line": 62,
+  "kind": "ne->eq",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:62:not-removed:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 62,
+  "kind": "not-removed",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:62:not-removed:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestRevocationDuringTheFirstSegmentReadIs404 (0.00s)",
+  "file": "check.go",
+  "line": 62,
+  "kind": "not-removed",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:62:or->and:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckMP4TypesAreVideoOnly (0.00s)",
+  "file": "check.go",
+  "line": 62,
+  "kind": "or->and",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:63:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckMP4TypesAreVideoOnly (0.00s)",
+  "file": "check.go",
+  "line": 63,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:66:ne->eq:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckIdentityEncodingOnly (0.00s)",
+  "file": "check.go",
+  "line": 66,
+  "kind": "ne->eq",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:67:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckIdentityEncodingOnly (0.00s)",
+  "file": "check.go",
+  "line": 67,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:70:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/check.go:73:9: undefined: codings",
+  "file": "check.go",
+  "line": 70,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:71:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/check.go:78:20: undefined: lengths",
+  "file": "check.go",
+  "line": 71,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:72:and->or:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 72,
+  "kind": "and->or",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:72:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/check.go:98:18: undefined: chunked",
+  "file": "check.go",
+  "line": 72,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:72:eq->ne:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 72,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:72:eq->ne:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckFraming (0.00s)",
+  "file": "check.go",
+  "line": 72,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:72:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckFraming (0.00s)",
+  "file": "check.go",
+  "line": 72,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:72:int+1:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckFraming (0.00s)",
+  "file": "check.go",
+  "line": 72,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:72:int-1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 72,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:73:and->or:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 73,
+  "kind": "and->or",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:73:gt->ge:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 73,
+  "kind": "gt->ge",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:73:gt->ge:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 73,
+  "kind": "gt->ge",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:73:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckFraming (0.00s)",
+  "file": "check.go",
+  "line": 73,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:73:int+1:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckFraming (0.00s)",
+  "file": "check.go",
+  "line": 73,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:73:int-1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 73,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:73:not-removed:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckFraming (0.00s)",
+  "file": "check.go",
+  "line": 73,
+  "kind": "not-removed",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:73:or->and:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckFraming (0.00s)",
+  "file": "check.go",
+  "line": 73,
+  "kind": "or->and",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:74:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckFraming (0.00s)",
+  "file": "check.go",
+  "line": 74,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:76:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/check.go:98:48: undefined: length",
+  "file": "check.go",
+  "line": 76,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:76:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestRevocationDuringTheFirstSegmentReadIs404 (0.00s)",
+  "file": "check.go",
+  "line": 76,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:76:int-1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestRevocationDuringTheFirstSegmentReadIs404 (0.00s)",
+  "file": "check.go",
+  "line": 76,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:77:eq->ne:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 77,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:77:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 77,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:77:int-1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 77,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:78:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/check.go:82:12: undefined: n",
+  "file": "check.go",
+  "line": 78,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:78:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 78,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:79:gt->ge:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckLengths (0.00s)",
+  "file": "check.go",
+  "line": 79,
+  "kind": "gt->ge",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:79:not-removed:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 79,
+  "kind": "not-removed",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:79:or->and:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckLengths (0.00s)",
+  "file": "check.go",
+  "line": 79,
+  "kind": "or->and",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:80:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckLengths (0.00s)",
+  "file": "check.go",
+  "line": 80,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:82:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 82,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:84:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/check.go:101:9: undefined: h",
+  "file": "check.go",
+  "line": 84,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:85:int+1:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "check.go",
+  "line": 85,
+  "kind": "int+1",
+  "mutation": "for i, name := range [3]string{\"Content-Range\", \"Accept-Ranges\"} {"
+ },
+ {
+  "id": "check.go:85:int-1:0",
+  "status": "INVALID",
+  "why": "internal/media/stream/check.go:85:50: index 1 is out of bounds (>= 1)",
+  "file": "check.go",
+  "line": 85,
+  "kind": "int-1",
+  "mutation": "for i, name := range [1]string{\"Content-Range\", \"Accept-Ranges\"} {"
+ },
+ {
+  "id": "check.go:86:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/check.go:94:22: undefined: got",
+  "file": "check.go",
+  "line": 86,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:87:and->or:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 87,
+  "kind": "and->or",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:87:eq->ne:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 87,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:87:gt->ge:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckPassedHeaders (0.00s)",
+  "file": "check.go",
+  "line": 87,
+  "kind": "gt->ge",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:87:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckPassedHeaders (0.00s)",
+  "file": "check.go",
+  "line": 87,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:87:int+1:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckPassedHeaders (0.00s)",
+  "file": "check.go",
+  "line": 87,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:87:int+1:2",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckPassedHeaders (0.00s)",
+  "file": "check.go",
+  "line": 87,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:87:int-1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckPassedHeaders (0.00s)",
+  "file": "check.go",
+  "line": 87,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:87:int-1:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 87,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:87:not-removed:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckPassedHeaders (0.00s)",
+  "file": "check.go",
+  "line": 87,
+  "kind": "not-removed",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:87:or->and:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckPassedHeaders (0.00s)",
+  "file": "check.go",
+  "line": 87,
+  "kind": "or->and",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:88:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckPassedHeaders (0.00s)",
+  "file": "check.go",
+  "line": 88,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:90:eq->ne:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 90,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:90:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckPassedHeaders (0.00s)",
+  "file": "check.go",
+  "line": 90,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:90:int-1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 90,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:91:eq->ne:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckPassedHeaders (0.00s)",
+  "file": "check.go",
+  "line": 91,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:91:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckPassedHeaders (0.00s)",
+  "file": "check.go",
+  "line": 91,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:92:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckPassedHeaders (0.00s)",
+  "file": "check.go",
+  "line": 92,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:92:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckPassedHeaders (0.00s)",
+  "file": "check.go",
+  "line": 92,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:94:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckPassedHeaders (0.00s)",
+  "file": "check.go",
+  "line": 94,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:94:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckPassedHeaders (0.00s)",
+  "file": "check.go",
+  "line": 94,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:98:ne->eq:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 98,
+  "kind": "ne->eq",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:98:ne->eq:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "check.go",
+  "line": 98,
+  "kind": "ne->eq",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:98:or->and:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckFramingMustAgreeWithTransport (0.00s)",
+  "file": "check.go",
+  "line": 98,
+  "kind": "or->and",
+  "mutation": ""
+ },
+ {
+  "id": "check.go:99:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckFramingMustAgreeWithTransport (0.00s)",
+  "file": "check.go",
+  "line": 99,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "errors.go:12:plus->minus:0",
+  "status": "INVALID",
+  "why": "internal/media/stream/errors.go:12:41: invalid operation: operator - not defined on \"stream: \" (cons",
+  "file": "errors.go",
+  "line": 12,
+  "kind": "plus->minus",
+  "mutation": "func (e *Error) Error() string { return \"stream: \" - e.reason }"
+ },
+ {
+  "id": "errors.go:27:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/errors.go:28:15: undefined: t",
+  "file": "errors.go",
+  "line": 27,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "errors.go:28:and->or:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelDuringTheFirstSegmentReadSendsNothing (0.00s)",
+  "file": "errors.go",
+  "line": 28,
+  "kind": "and->or",
+  "mutation": ""
+ },
+ {
+  "id": "errors.go:28:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/errors.go:29:1: missing return",
+  "file": "errors.go",
+  "line": 28,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "errors.go:28:eq->ne:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "errors.go",
+  "line": 28,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "errors.go:33:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckStatusIsOnly200Or206 (0.00s)",
+  "file": "errors.go",
+  "line": 33,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "errors.go:33:int-1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCheckStatusIsOnly200Or206 (0.00s)",
+  "file": "errors.go",
+  "line": 33,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "errors.go:34:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "errors.go",
+  "line": 34,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "errors.go:34:int-1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "errors.go",
+  "line": 34,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "errors.go:35:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/check.go:67:19: undefined: ErrEncoding",
+  "file": "errors.go",
+  "line": 35,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "errors.go:35:int+1:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "errors.go",
+  "line": 35,
+  "kind": "int+1",
+  "mutation": "ErrEncoding = &Error{reason: \"encoding\", status: 503}"
+ },
+ {
+  "id": "errors.go:35:int-1:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "errors.go",
+  "line": 35,
+  "kind": "int-1",
+  "mutation": "ErrEncoding = &Error{reason: \"encoding\", status: 501}"
+ },
+ {
+  "id": "errors.go:36:int+1:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "errors.go",
+  "line": 36,
+  "kind": "int+1",
+  "mutation": "ErrFraming  = &Error{reason: \"framing\", status: 503}"
+ },
+ {
+  "id": "errors.go:36:int-1:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "errors.go",
+  "line": 36,
+  "kind": "int-1",
+  "mutation": "ErrFraming  = &Error{reason: \"framing\", status: 501}"
+ },
+ {
+  "id": "errors.go:37:int+1:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "errors.go",
+  "line": 37,
+  "kind": "int+1",
+  "mutation": "ErrLength   = &Error{reason: \"length\", status: 503}"
+ },
+ {
+  "id": "errors.go:37:int-1:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "errors.go",
+  "line": 37,
+  "kind": "int-1",
+  "mutation": "ErrLength   = &Error{reason: \"length\", status: 501}"
+ },
+ {
+  "id": "errors.go:38:int+1:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "errors.go",
+  "line": 38,
+  "kind": "int+1",
+  "mutation": "ErrHeader   = &Error{reason: \"header\", status: 503}"
+ },
+ {
+  "id": "errors.go:38:int-1:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "errors.go",
+  "line": 38,
+  "kind": "int-1",
+  "mutation": "ErrHeader   = &Error{reason: \"header\", status: 501}"
+ },
+ {
+  "id": "plan.go:10:int+1:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "plan.go",
+  "line": 10,
+  "kind": "int+1",
+  "mutation": "Known Mode = iota + 2"
+ },
+ {
+  "id": "plan.go:10:int-1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestZeroPlanHasNoMode (0.00s)",
+  "file": "plan.go",
+  "line": 10,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "plan.go:10:plus->minus:0",
+  "status": "INVALID",
+  "why": "internal/media/stream/plan.go:10:15: cannot use iota - 1 (untyped int constant -1) as Mode value in ",
+  "file": "plan.go",
+  "line": 10,
+  "kind": "plus->minus",
+  "mutation": "Known Mode = iota - 1"
+ },
+ {
+  "id": "plan.go:29:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/plan.go:31:2: syntax error: non-declaration statement outside function body",
+  "file": "plan.go",
+  "line": 29,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "plan.go:31:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCheck (0.09s)",
+  "file": "plan.go",
+  "line": 31,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "plan.go:31:lt->le:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCheck (0.17s)",
+  "file": "plan.go",
+  "line": 31,
+  "kind": "lt->le",
+  "mutation": ""
+ },
+ {
+  "id": "plan.go:32:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCheck (0.10s)",
+  "file": "plan.go",
+  "line": 32,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "plan.go:32:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestPlanUnknownLengthIsCloseDelimitedWithoutContentLength (0.00s)",
+  "file": "plan.go",
+  "line": 32,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "plan.go:32:int-1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestPlanUnknownLengthIsCloseDelimitedWithoutContentLength (0.00s)",
+  "file": "plan.go",
+  "line": 32,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "plan.go:34:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/plan.go:35:1: missing return",
+  "file": "plan.go",
+  "line": 34,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "plan.go:38:int+1:0",
+  "status": "INVALID",
+  "why": "internal/media/stream/plan.go:49:9: cannot use append(out, [2]string{\u2026}, [2]string{\u2026}) (value of typ",
+  "file": "plan.go",
+  "line": 38,
+  "kind": "int+1",
+  "mutation": "func (p Plan) Header() [][3]string {"
+ },
+ {
+  "id": "plan.go:38:int-1:0",
+  "status": "INVALID",
+  "why": "internal/media/stream/plan.go:49:9: cannot use append(out, [2]string{\u2026}, [2]string{\u2026}) (value of typ",
+  "file": "plan.go",
+  "line": 38,
+  "kind": "int-1",
+  "mutation": "func (p Plan) Header() [][1]string {"
+ },
+ {
+  "id": "plan.go:39:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/plan.go:49:16: undefined: out",
+  "file": "plan.go",
+  "line": 39,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "plan.go:39:int+1:0",
+  "status": "INVALID",
+  "why": "internal/media/stream/plan.go:49:21: cannot use [2]string{\u2026} (value of type [2]string) as [3]string ",
+  "file": "plan.go",
+  "line": 39,
+  "kind": "int+1",
+  "mutation": "out := [][3]string{{\"Content-Type\", p.ContentType}}"
+ },
+ {
+  "id": "plan.go:39:int-1:0",
+  "status": "INVALID",
+  "why": "internal/media/stream/plan.go:49:21: cannot use [2]string{\u2026} (value of type [2]string) as [1]string ",
+  "file": "plan.go",
+  "line": 39,
+  "kind": "int-1",
+  "mutation": "out := [][1]string{{\"Content-Type\", p.ContentType}}"
+ },
+ {
+  "id": "plan.go:40:eq->ne:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCheck (0.19s)",
+  "file": "plan.go",
+  "line": 40,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "plan.go:41:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/plan.go:3:8: \"strconv\" imported and not used",
+  "file": "plan.go",
+  "line": 41,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "plan.go:41:int+1:0",
+  "status": "INVALID",
+  "why": "internal/media/stream/plan.go:41:21: cannot use [3]string{\u2026} (value of type [3]string) as [2]string ",
+  "file": "plan.go",
+  "line": 41,
+  "kind": "int+1",
+  "mutation": "out = append(out, [3]string{\"Content-Length\", strconv.FormatInt(p.Length, 10)})"
+ },
+ {
+  "id": "plan.go:41:int+1:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCheck (0.22s)",
+  "file": "plan.go",
+  "line": 41,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "plan.go:41:int-1:0",
+  "status": "INVALID",
+  "why": "internal/media/stream/plan.go:41:49: index 1 is out of bounds (>= 1)",
+  "file": "plan.go",
+  "line": 41,
+  "kind": "int-1",
+  "mutation": "out = append(out, [1]string{\"Content-Length\", strconv.FormatInt(p.Length, 10)})"
+ },
+ {
+  "id": "plan.go:41:int-1:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCheck (0.15s)",
+  "file": "plan.go",
+  "line": 41,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "plan.go:43:ne->eq:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCheck (0.15s)",
+  "file": "plan.go",
+  "line": 43,
+  "kind": "ne->eq",
+  "mutation": ""
+ },
+ {
+  "id": "plan.go:44:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCheck (0.15s)",
+  "file": "plan.go",
+  "line": 44,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "plan.go:44:int+1:0",
+  "status": "INVALID",
+  "why": "internal/media/stream/plan.go:44:21: cannot use [3]string{\u2026} (value of type [3]string) as [2]string ",
+  "file": "plan.go",
+  "line": 44,
+  "kind": "int+1",
+  "mutation": "out = append(out, [3]string{\"Content-Range\", p.ContentRange})"
+ },
+ {
+  "id": "plan.go:44:int-1:0",
+  "status": "INVALID",
+  "why": "internal/media/stream/plan.go:44:48: index 1 is out of bounds (>= 1)",
+  "file": "plan.go",
+  "line": 44,
+  "kind": "int-1",
+  "mutation": "out = append(out, [1]string{\"Content-Range\", p.ContentRange})"
+ },
+ {
+  "id": "plan.go:46:ne->eq:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCheck (0.15s)",
+  "file": "plan.go",
+  "line": 46,
+  "kind": "ne->eq",
+  "mutation": ""
+ },
+ {
+  "id": "plan.go:47:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCheck (0.21s)",
+  "file": "plan.go",
+  "line": 47,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "plan.go:47:int+1:0",
+  "status": "INVALID",
+  "why": "internal/media/stream/plan.go:47:21: cannot use [3]string{\u2026} (value of type [3]string) as [2]string ",
+  "file": "plan.go",
+  "line": 47,
+  "kind": "int+1",
+  "mutation": "out = append(out, [3]string{\"Accept-Ranges\", p.AcceptRanges})"
+ },
+ {
+  "id": "plan.go:47:int-1:0",
+  "status": "INVALID",
+  "why": "internal/media/stream/plan.go:47:48: index 1 is out of bounds (>= 1)",
+  "file": "plan.go",
+  "line": 47,
+  "kind": "int-1",
+  "mutation": "out = append(out, [1]string{\"Accept-Ranges\", p.AcceptRanges})"
+ },
+ {
+  "id": "plan.go:49:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/plan.go:50:1: missing return",
+  "file": "plan.go",
+  "line": 49,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "plan.go:49:int+1:0",
+  "status": "INVALID",
+  "why": "internal/media/stream/plan.go:49:21: cannot use [3]string{\u2026} (value of type [3]string) as [2]string ",
+  "file": "plan.go",
+  "line": 49,
+  "kind": "int+1",
+  "mutation": "return append(out, [3]string{\"Cache-Control\", \"no-store\"}, [2]string{\"X-Content-Type-Options\", \"nosniff\"})"
+ },
+ {
+  "id": "plan.go:49:int+1:1",
+  "status": "INVALID",
+  "why": "internal/media/stream/plan.go:49:61: cannot use [3]string{\u2026} (value of type [3]string) as [2]string ",
+  "file": "plan.go",
+  "line": 49,
+  "kind": "int+1",
+  "mutation": "return append(out, [2]string{\"Cache-Control\", \"no-store\"}, [3]string{\"X-Content-Type-Options\", \"nosniff\"})"
+ },
+ {
+  "id": "plan.go:49:int-1:0",
+  "status": "INVALID",
+  "why": "internal/media/stream/plan.go:49:48: index 1 is out of bounds (>= 1)",
+  "file": "plan.go",
+  "line": 49,
+  "kind": "int-1",
+  "mutation": "return append(out, [1]string{\"Cache-Control\", \"no-store\"}, [2]string{\"X-Content-Type-Options\", \"nosniff\"})"
+ },
+ {
+  "id": "plan.go:49:int-1:1",
+  "status": "INVALID",
+  "why": "internal/media/stream/plan.go:49:97: index 1 is out of bounds (>= 1)",
+  "file": "plan.go",
+  "line": 49,
+  "kind": "int-1",
+  "mutation": "return append(out, [2]string{\"Cache-Control\", \"no-store\"}, [1]string{\"X-Content-Type-Options\", \"nosniff\"})"
+ },
+ {
+  "id": "slots.go:100:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestEveryOtherRangeIs416 (0.00s)",
+  "file": "slots.go",
+  "line": 100,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:103:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/slots.go:104:1: missing return",
+  "file": "slots.go",
+  "line": 103,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:103:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestValidRangesAreForwardedVerbatim (0.00s)",
+  "file": "slots.go",
+  "line": 103,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:11:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestPythonSlotCounts (0.00s)",
+  "file": "slots.go",
+  "line": 11,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:11:int-1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestPythonSlotCounts (0.00s)",
+  "file": "slots.go",
+  "line": 11,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:12:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestPythonSlotCounts (0.00s)",
+  "file": "slots.go",
+  "line": 12,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:12:int-1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestPythonSlotCounts (0.00s)",
+  "file": "slots.go",
+  "line": 12,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:13:delete",
+  "status": "KILLED",
+  "by": "",
+  "file": "slots.go",
+  "line": 13,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:13:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestPythonSlotCounts (0.00s)",
+  "file": "slots.go",
+  "line": 13,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:13:int-1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestPythonSlotCounts (0.00s)",
+  "file": "slots.go",
+  "line": 13,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:18:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestAdmitChecksTheAllowanceBeforeTakingASlot (0.00s)",
+  "file": "slots.go",
+  "line": 18,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:18:int-1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestAdmitChecksTheAllowanceBeforeTakingASlot (0.00s)",
+  "file": "slots.go",
+  "line": 18,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:19:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/slots.go:100:15: undefined: ErrRange",
+  "file": "slots.go",
+  "line": 19,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:19:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestEveryOtherRangeIs416 (0.00s)",
+  "file": "slots.go",
+  "line": 19,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:19:int-1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestEveryOtherRangeIs416 (0.00s)",
+  "file": "slots.go",
+  "line": 19,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:36:eq->ne:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestAThirdStreamWaitsForAFreeSlot (0.00s)",
+  "file": "slots.go",
+  "line": 36,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:37:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestZeroOrNegativeSlotsAdmitNothing (0.00s)",
+  "file": "slots.go",
+  "line": 37,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:37:false->true:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestZeroOrNegativeSlotsAdmitNothing (0.00s)",
+  "file": "slots.go",
+  "line": 37,
+  "kind": "false->true",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:41:ge->gt:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestAThirdStreamWaitsForAFreeSlot (0.00s)",
+  "file": "slots.go",
+  "line": 41,
+  "kind": "ge->gt",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:42:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestAThirdStreamWaitsForAFreeSlot (0.00s)",
+  "file": "slots.go",
+  "line": 42,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:42:false->true:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestAThirdStreamWaitsForAFreeSlot (0.00s)",
+  "file": "slots.go",
+  "line": 42,
+  "kind": "false->true",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:44:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestAThirdStreamWaitsForAFreeSlot (0.00s)",
+  "file": "slots.go",
+  "line": 44,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:52:true->false:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestAThirdStreamWaitsForAFreeSlot (0.00s)",
+  "file": "slots.go",
+  "line": 52,
+  "kind": "true->false",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:57:eq->ne:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestAThirdStreamWaitsForAFreeSlot (0.00s)",
+  "file": "slots.go",
+  "line": 57,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:58:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestZeroOrNegativeSlotsAdmitNothing (0.00s)",
+  "file": "slots.go",
+  "line": 58,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:58:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestZeroOrNegativeSlotsAdmitNothing (0.00s)",
+  "file": "slots.go",
+  "line": 58,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:62:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/slots.go:63:1: missing return",
+  "file": "slots.go",
+  "line": 62,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:68:eq->ne:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestEveryErrorIsFixedTextWithNothingToUnwrap (0.00s)",
+  "file": "slots.go",
+  "line": 68,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:68:eq->ne:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestAdmitChecksTheAllowanceBeforeTakingASlot (0.00s)",
+  "file": "slots.go",
+  "line": 68,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:68:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestAdmitChecksTheAllowanceBeforeTakingASlot (0.00s)",
+  "file": "slots.go",
+  "line": 68,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:68:or->and:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestEveryErrorIsFixedTextWithNothingToUnwrap (0.00s)",
+  "file": "slots.go",
+  "line": 68,
+  "kind": "or->and",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:69:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestAdmitChecksTheAllowanceBeforeTakingASlot (0.00s)",
+  "file": "slots.go",
+  "line": 69,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:71:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/slots.go:72:6: undefined: ok",
+  "file": "slots.go",
+  "line": 71,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:72:not-removed:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestAdmitChecksTheAllowanceBeforeTakingASlot (0.00s)",
+  "file": "slots.go",
+  "line": 72,
+  "kind": "not-removed",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:73:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestAdmitChecksTheAllowanceBeforeTakingASlot (0.00s)",
+  "file": "slots.go",
+  "line": 73,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:75:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/slots.go:76:1: missing return",
+  "file": "slots.go",
+  "line": 75,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:82:eq->ne:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestValidRangesAreForwardedVerbatim (0.00s)",
+  "file": "slots.go",
+  "line": 82,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:82:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestValidRangesAreForwardedVerbatim (0.00s)",
+  "file": "slots.go",
+  "line": 82,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:83:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestValidRangesAreForwardedVerbatim (0.00s)",
+  "file": "slots.go",
+  "line": 83,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:85:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestValidRangesAreForwardedVerbatim (0.00s)",
+  "file": "slots.go",
+  "line": 85,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:85:int+1:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestEveryErrorIsFixedTextWithNothingToUnwrap (0.00s)",
+  "file": "slots.go",
+  "line": 85,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:85:int-1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestValidRangesAreForwardedVerbatim (0.00s)",
+  "file": "slots.go",
+  "line": 85,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:85:ne->eq:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestValidRangesAreForwardedVerbatim (0.00s)",
+  "file": "slots.go",
+  "line": 85,
+  "kind": "ne->eq",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:85:not-removed:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestValidRangesAreForwardedVerbatim (0.00s)",
+  "file": "slots.go",
+  "line": 85,
+  "kind": "not-removed",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:85:or->and:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestEveryOtherRangeIs416 (0.00s)",
+  "file": "slots.go",
+  "line": 85,
+  "kind": "or->and",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:86:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestEveryOtherRangeIs416 (0.00s)",
+  "file": "slots.go",
+  "line": 86,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:88:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/slots.go:97:13: undefined: spec",
+  "file": "slots.go",
+  "line": 88,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:88:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestEveryErrorIsFixedTextWithNothingToUnwrap (0.00s)",
+  "file": "slots.go",
+  "line": 88,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:89:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/slots.go:97:18: undefined: dash",
+  "file": "slots.go",
+  "line": 89,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:90:int+1:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "slots.go",
+  "line": 90,
+  "kind": "int+1",
+  "mutation": "if dash < 1 {"
+ },
+ {
+  "id": "slots.go:90:lt->le:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "slots.go",
+  "line": 90,
+  "kind": "lt->le",
+  "mutation": "if dash <= 0 {"
+ },
+ {
+  "id": "slots.go:91:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestEveryErrorIsFixedTextWithNothingToUnwrap (0.00s)",
+  "file": "slots.go",
+  "line": 91,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:93:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/slots.go:99:17: undefined: first",
+  "file": "slots.go",
+  "line": 93,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:94:not-removed:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestValidRangesAreForwardedVerbatim (0.00s)",
+  "file": "slots.go",
+  "line": 94,
+  "kind": "not-removed",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:95:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestEveryOtherRangeIs416 (0.00s)",
+  "file": "slots.go",
+  "line": 95,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:97:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestValidRangesAreForwardedVerbatim (0.00s)",
+  "file": "slots.go",
+  "line": 97,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:97:int-1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestValidRangesAreForwardedVerbatim (0.00s)",
+  "file": "slots.go",
+  "line": 97,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:97:ne->eq:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestValidRangesAreForwardedVerbatim (0.00s)",
+  "file": "slots.go",
+  "line": 97,
+  "kind": "ne->eq",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:98:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/slots.go:99:13: undefined: n",
+  "file": "slots.go",
+  "line": 98,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:99:lt->le:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestValidRangesAreForwardedVerbatim (0.00s)",
+  "file": "slots.go",
+  "line": 99,
+  "kind": "lt->le",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:99:not-removed:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestValidRangesAreForwardedVerbatim (0.00s)",
+  "file": "slots.go",
+  "line": 99,
+  "kind": "not-removed",
+  "mutation": ""
+ },
+ {
+  "id": "slots.go:99:or->and:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestEveryOtherRangeIs416 (0.00s)",
+  "file": "slots.go",
+  "line": 99,
+  "kind": "or->and",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:14:and->or:0",
+  "status": "KILLED",
+  "by": "",
+  "file": "sniff.go",
+  "line": 14,
+  "kind": "and->or",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:14:ne->eq:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "sniff.go",
+  "line": 14,
+  "kind": "ne->eq",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:14:ne->eq:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "sniff.go",
+  "line": 14,
+  "kind": "ne->eq",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:15:delete",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "sniff.go",
+  "line": 15,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:15:false->true:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestSegmentTypeMappingFromPythonH13 (0.00s)",
+  "file": "sniff.go",
+  "line": 15,
+  "kind": "false->true",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:17:ne->eq:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "sniff.go",
+  "line": 17,
+  "kind": "ne->eq",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:18:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/sniff.go:19:13: undefined: ok",
+  "file": "sniff.go",
+  "line": 18,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:19:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/sniff.go:18:6: declared and not used: ok",
+  "file": "sniff.go",
+  "line": 19,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:21:and->or:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.02s)",
+  "file": "sniff.go",
+  "line": 21,
+  "kind": "and->or",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:21:eq->ne:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.06s)",
+  "file": "sniff.go",
+  "line": 21,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:21:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.08s)",
+  "file": "sniff.go",
+  "line": 21,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:21:int-1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.05s)",
+  "file": "sniff.go",
+  "line": 21,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:21:not-removed:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.02s)",
+  "file": "sniff.go",
+  "line": 21,
+  "kind": "not-removed",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:22:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.03s)",
+  "file": "sniff.go",
+  "line": 22,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:22:false->true:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.05s)",
+  "file": "sniff.go",
+  "line": 22,
+  "kind": "false->true",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:24:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/sniff.go:33:11: undefined: prefix",
+  "file": "sniff.go",
+  "line": 24,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:25:eq->ne:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.03s)",
+  "file": "sniff.go",
+  "line": 25,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:26:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.01s)",
+  "file": "sniff.go",
+  "line": 26,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:28:and->or:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "sniff.go",
+  "line": 28,
+  "kind": "and->or",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:28:eq->ne:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "sniff.go",
+  "line": 28,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:28:ge->gt:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.02s)",
+  "file": "sniff.go",
+  "line": 28,
+  "kind": "ge->gt",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:28:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.01s)",
+  "file": "sniff.go",
+  "line": 28,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:28:int+1:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.03s)",
+  "file": "sniff.go",
+  "line": 28,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:28:int-1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "sniff.go",
+  "line": 28,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:29:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.02s)",
+  "file": "sniff.go",
+  "line": 29,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:29:plus->minus:0",
+  "status": "INVALID",
+  "why": "internal/media/stream/sniff.go:29:10: invalid operation: operator - not defined on prefix (variable ",
+  "file": "sniff.go",
+  "line": 29,
+  "kind": "plus->minus",
+  "mutation": "return prefix - \"mp2t\", true"
+ },
+ {
+  "id": "sniff.go:29:true->false:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.03s)",
+  "file": "sniff.go",
+  "line": 29,
+  "kind": "true->false",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:31:ge->gt:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestSegmentTypeMappingFromPythonH13 (0.00s)",
+  "file": "sniff.go",
+  "line": 31,
+  "kind": "ge->gt",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:31:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestSegmentTypeMappingFromPythonH13 (0.00s)",
+  "file": "sniff.go",
+  "line": 31,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:31:int-1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestSegmentTypeMappingFromPythonH13 (0.00s)",
+  "file": "sniff.go",
+  "line": 31,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:32:eq->ne:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.02s)",
+  "file": "sniff.go",
+  "line": 32,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:32:eq->ne:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.01s)",
+  "file": "sniff.go",
+  "line": 32,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:32:eq->ne:2",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.01s)",
+  "file": "sniff.go",
+  "line": 32,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:32:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.02s)",
+  "file": "sniff.go",
+  "line": 32,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:32:int+1:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.03s)",
+  "file": "sniff.go",
+  "line": 32,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:32:int-1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.01s)",
+  "file": "sniff.go",
+  "line": 32,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:32:int-1:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.12s)",
+  "file": "sniff.go",
+  "line": 32,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:32:or->and:0",
+  "status": "KILLED",
+  "by": "",
+  "file": "sniff.go",
+  "line": 32,
+  "kind": "or->and",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:32:or->and:1",
+  "status": "KILLED",
+  "by": "",
+  "file": "sniff.go",
+  "line": 32,
+  "kind": "or->and",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:33:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.02s)",
+  "file": "sniff.go",
+  "line": 33,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:33:plus->minus:0",
+  "status": "INVALID",
+  "why": "internal/media/stream/sniff.go:33:11: invalid operation: operator - not defined on prefix (variable ",
+  "file": "sniff.go",
+  "line": 33,
+  "kind": "plus->minus",
+  "mutation": "return prefix - \"mp4\", true"
+ },
+ {
+  "id": "sniff.go:33:true->false:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.14s)",
+  "file": "sniff.go",
+  "line": 33,
+  "kind": "true->false",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:37:and->or:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.01s)",
+  "file": "sniff.go",
+  "line": 37,
+  "kind": "and->or",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:37:and->or:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "sniff.go",
+  "line": 37,
+  "kind": "and->or",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:37:eq->ne:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.02s)",
+  "file": "sniff.go",
+  "line": 37,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:37:eq->ne:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "sniff.go",
+  "line": 37,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:37:ge->gt:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "sniff.go",
+  "line": 37,
+  "kind": "ge->gt",
+  "mutation": "if kind == Audio && (len(first) > 3 && string(first[:3]) == \"ID3\" ||"
+ },
+ {
+  "id": "sniff.go:37:int+1:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "sniff.go",
+  "line": 37,
+  "kind": "int+1",
+  "mutation": "if kind == Audio && (len(first) >= 4 && string(first[:3]) == \"ID3\" ||"
+ },
+ {
+  "id": "sniff.go:37:int+1:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.21s)",
+  "file": "sniff.go",
+  "line": 37,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:37:int-1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestSegmentTypeMappingFromPythonH13 (0.00s)",
+  "file": "sniff.go",
+  "line": 37,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:37:int-1:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.35s)",
+  "file": "sniff.go",
+  "line": 37,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:37:or->and:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.03s)",
+  "file": "sniff.go",
+  "line": 37,
+  "kind": "or->and",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:38:and->or:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "sniff.go",
+  "line": 38,
+  "kind": "and->or",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:38:and->or:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "sniff.go",
+  "line": 38,
+  "kind": "and->or",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:38:eq->ne:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.07s)",
+  "file": "sniff.go",
+  "line": 38,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:38:eq->ne:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.05s)",
+  "file": "sniff.go",
+  "line": 38,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:38:ge->gt:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestSegmentTypeMappingFromPythonH13 (0.00s)",
+  "file": "sniff.go",
+  "line": 38,
+  "kind": "ge->gt",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:38:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestSegmentTypeMappingFromPythonH13 (0.00s)",
+  "file": "sniff.go",
+  "line": 38,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:38:int+1:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.06s)",
+  "file": "sniff.go",
+  "line": 38,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:38:int+1:2",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.02s)",
+  "file": "sniff.go",
+  "line": 38,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:38:int-1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.72s)",
+  "file": "sniff.go",
+  "line": 38,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:38:int-1:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.03s)",
+  "file": "sniff.go",
+  "line": 38,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:39:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.06s)",
+  "file": "sniff.go",
+  "line": 39,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:39:true->false:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.04s)",
+  "file": "sniff.go",
+  "line": 39,
+  "kind": "true->false",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:41:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/sniff.go:42:1: missing return",
+  "file": "sniff.go",
+  "line": 41,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "sniff.go:41:false->true:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "sniff.go",
+  "line": 41,
+  "kind": "false->true",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:101:eq->ne:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 101,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:101:eq->ne:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 101,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:101:eq->ne:2",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 101,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:101:eq->ne:3",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 101,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:101:gt->ge:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "stream.go",
+  "line": 101,
+  "kind": "gt->ge",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:101:lt->le:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 101,
+  "kind": "lt->le",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:101:or->and:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestConfigIsRequired (0.00s)",
+  "file": "stream.go",
+  "line": 101,
+  "kind": "or->and",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:101:or->and:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestConfigIsRequired (0.00s)",
+  "file": "stream.go",
+  "line": 101,
+  "kind": "or->and",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:101:or->and:2",
+  "status": "KILLED",
+  "by": "--- FAIL: TestConfigIsRequired (0.00s)",
+  "file": "stream.go",
+  "line": 101,
+  "kind": "or->and",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:101:or->and:3",
+  "status": "KILLED",
+  "by": "--- FAIL: TestConfigIsRequired (0.00s)",
+  "file": "stream.go",
+  "line": 101,
+  "kind": "or->and",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:101:or->and:4",
+  "status": "KILLED",
+  "by": "--- FAIL: TestConfigIsRequired (0.00s)",
+  "file": "stream.go",
+  "line": 101,
+  "kind": "or->and",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:101:or->and:5",
+  "status": "KILLED",
+  "by": "--- FAIL: TestNegativeLimitsAreRefused (0.00s)",
+  "file": "stream.go",
+  "line": 101,
+  "kind": "or->and",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:102:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 102,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:102:int+1:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 102,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:102:int+1:2",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 102,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:102:lt->le:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 102,
+  "kind": "lt->le",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:102:lt->le:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 102,
+  "kind": "lt->le",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:102:lt->le:2",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 102,
+  "kind": "lt->le",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:102:or->and:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestNegativeLimitsAreRefused (0.00s)",
+  "file": "stream.go",
+  "line": 102,
+  "kind": "or->and",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:102:or->and:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestNegativeLimitsAreRefused (0.00s)",
+  "file": "stream.go",
+  "line": 102,
+  "kind": "or->and",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:103:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestNegativeLimitsAreRefused (0.00s)",
+  "file": "stream.go",
+  "line": 103,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:105:eq->ne:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestSetupBoundsTheFirstByteThenIdleBoundsEachRead (0.00s)",
+  "file": "stream.go",
+  "line": 105,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:105:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDefaultsAre20SecondsAndNoTotal (0.00s)",
+  "file": "stream.go",
+  "line": 105,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:106:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDefaultsAre20SecondsAndNoTotal (0.00s)",
+  "file": "stream.go",
+  "line": 106,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:108:eq->ne:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestSetupBoundsTheFirstByteThenIdleBoundsEachRead (0.00s)",
+  "file": "stream.go",
+  "line": 108,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:108:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDefaultsAre20SecondsAndNoTotal (0.00s)",
+  "file": "stream.go",
+  "line": 108,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:109:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDefaultsAre20SecondsAndNoTotal (0.00s)",
+  "file": "stream.go",
+  "line": 109,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:111:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/stream.go:125:27: undefined: h",
+  "file": "stream.go",
+  "line": 111,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:112:ne->eq:0",
+  "status": "KILLED",
+  "by": "panic: runtime error: invalid memory address or nil pointer dereference",
+  "file": "stream.go",
+  "line": 112,
+  "kind": "ne->eq",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:113:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestACanceledCallerGetsNothing (0.00s)",
+  "file": "stream.go",
+  "line": 113,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:115:ne->eq:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 115,
+  "kind": "ne->eq",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:116:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestACanceledCallerGetsNothing (0.00s)",
+  "file": "stream.go",
+  "line": 116,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:118:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/stream.go:120:27: syntax error: unexpected ) after top level declaration",
+  "file": "stream.go",
+  "line": 118,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:119:and->or:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestAChunkedBodyCutShortIsABrokenRead (0.00s)",
+  "file": "stream.go",
+  "line": 119,
+  "kind": "and->or",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:119:ge->gt:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "stream.go",
+  "line": 119,
+  "kind": "ge->gt",
+  "mutation": "soft: !resp.Chunked && h.length > 0, buf: make([]byte, Chunk),"
+ },
+ {
+  "id": "stream.go:119:int+1:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "stream.go",
+  "line": 119,
+  "kind": "int+1",
+  "mutation": "soft: !resp.Chunked && h.length >= 1, buf: make([]byte, Chunk),"
+ },
+ {
+  "id": "stream.go:119:not-removed:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "stream.go",
+  "line": 119,
+  "kind": "not-removed",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:121:gt->ge:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 121,
+  "kind": "gt->ge",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:121:int+1:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "stream.go",
+  "line": 121,
+  "kind": "int+1",
+  "mutation": "if cfg.Total > 1 {"
+ },
+ {
+  "id": "stream.go:122:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestTimeoutsAreNamedByTheLimitThatEndedThem (0.00s)",
+  "file": "stream.go",
+  "line": 122,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:125:ne->eq:0",
+  "status": "KILLED",
+  "by": "panic: runtime error: invalid memory address or nil pointer dereference",
+  "file": "stream.go",
+  "line": 125,
+  "kind": "ne->eq",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:127:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestRevocationDuringTheFirstSegmentReadIs404 (0.00s)",
+  "file": "stream.go",
+  "line": 127,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:129:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/stream.go:130:1: missing return",
+  "file": "stream.go",
+  "line": 129,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:133:not-removed:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 133,
+  "kind": "not-removed",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:134:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "stream.go",
+  "line": 134,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:136:and->or:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 136,
+  "kind": "and->or",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:136:gt->ge:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "stream.go",
+  "line": 136,
+  "kind": "gt->ge",
+  "mutation": "if h.length >= 0 && h.length > s.allow.Left() {"
+ },
+ {
+  "id": "stream.go:136:gt->ge:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.01s)",
+  "file": "stream.go",
+  "line": 136,
+  "kind": "gt->ge",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:136:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.06s)",
+  "file": "stream.go",
+  "line": 136,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:137:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "stream.go",
+  "line": 137,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:139:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestRevocationDuringTheFirstSegmentReadIs404 (0.00s)",
+  "file": "stream.go",
+  "line": 139,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:140:ge->gt:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "stream.go",
+  "line": 140,
+  "kind": "ge->gt",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:140:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.01s)",
+  "file": "stream.go",
+  "line": 140,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:141:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestSetupBoundsTheFirstByteThenIdleBoundsEachRead (0.00s)",
+  "file": "stream.go",
+  "line": 141,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:143:eq->ne:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 143,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:144:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "stream.go",
+  "line": 144,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:145:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 145,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:147:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/stream.go:162:27: undefined: n",
+  "file": "stream.go",
+  "line": 147,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:150:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestRevocationDuringTheFirstSegmentReadIs404 (0.00s)",
+  "file": "stream.go",
+  "line": 150,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:151:ne->eq:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestTimeoutsAreNamedByTheLimitThatEndedThem (0.00s)",
+  "file": "stream.go",
+  "line": 151,
+  "kind": "ne->eq",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:152:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelDuringTheFirstSegmentReadSendsNothing (0.00s)",
+  "file": "stream.go",
+  "line": 152,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:153:ne->eq:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "stream.go",
+  "line": 153,
+  "kind": "ne->eq",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:154:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "stream.go",
+  "line": 154,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:155:not-removed:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "stream.go",
+  "line": 155,
+  "kind": "not-removed",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:156:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.07s)",
+  "file": "stream.go",
+  "line": 156,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:158:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/stream.go:163:22: undefined: ctype",
+  "file": "stream.go",
+  "line": 158,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:159:not-removed:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "stream.go",
+  "line": 159,
+  "kind": "not-removed",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:160:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "stream.go",
+  "line": 160,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:162:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "stream.go",
+  "line": 162,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:163:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/stream.go:158:2: declared and not used: ctype",
+  "file": "stream.go",
+  "line": 163,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:164:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/stream.go:165:1: missing return",
+  "file": "stream.go",
+  "line": 164,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:16:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/stream.go:212:33: undefined: Chunk",
+  "file": "stream.go",
+  "line": 16,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:16:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 16,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:16:int+1:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 16,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:16:int-1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 16,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:16:int-1:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestTotalCapsEveryDeadlineAndStopsBetweenChunks (0.00s)",
+  "file": "stream.go",
+  "line": 16,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:18:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/stream.go:106:14: undefined: Idle",
+  "file": "stream.go",
+  "line": 18,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:18:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDefaultsAre20SecondsAndNoTotal (0.00s)",
+  "file": "stream.go",
+  "line": 18,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:18:int-1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDefaultsAre20SecondsAndNoTotal (0.00s)",
+  "file": "stream.go",
+  "line": 18,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:191:or->and:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCopyRunsOnce (0.00s)",
+  "file": "stream.go",
+  "line": 191,
+  "kind": "or->and",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:193:delete",
+  "status": "KILLED",
+  "by": "",
+  "file": "stream.go",
+  "line": 193,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:195:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCopyRunsOnce (0.00s)",
+  "file": "stream.go",
+  "line": 195,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:195:true->false:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCopyRunsOnce (0.00s)",
+  "file": "stream.go",
+  "line": 195,
+  "kind": "true->false",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:199:gt->ge:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestTotalCapsEveryDeadlineAndStopsBetweenChunks (0.00s)",
+  "file": "stream.go",
+  "line": 199,
+  "kind": "gt->ge",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:199:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "stream.go",
+  "line": 199,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:200:ne->eq:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "stream.go",
+  "line": 200,
+  "kind": "ne->eq",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:201:delete",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "stream.go",
+  "line": 201,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:205:gt->ge:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestSetupBoundsTheFirstByteThenIdleBoundsEachRead (0.00s)",
+  "file": "stream.go",
+  "line": 205,
+  "kind": "gt->ge",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:205:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDefaultsAre20SecondsAndNoTotal (0.00s)",
+  "file": "stream.go",
+  "line": 205,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:206:and->or:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 206,
+  "kind": "and->or",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:206:not-removed:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 206,
+  "kind": "not-removed",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:206:not-removed:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestTimeoutsAreNamedByTheLimitThatEndedThem (0.00s)",
+  "file": "stream.go",
+  "line": 206,
+  "kind": "not-removed",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:207:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestTotalCapsEveryDeadlineAndStopsBetweenChunks (0.00s)",
+  "file": "stream.go",
+  "line": 207,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:209:not-removed:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 209,
+  "kind": "not-removed",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:20:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/stream.go:271:25: undefined: stalls",
+  "file": "stream.go",
+  "line": 20,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:20:int+1:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "stream.go",
+  "line": 20,
+  "kind": "int+1",
+  "mutation": "stalls = 101"
+ },
+ {
+  "id": "stream.go:20:int-1:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "stream.go",
+  "line": 20,
+  "kind": "int-1",
+  "mutation": "stalls = 99"
+ },
+ {
+  "id": "stream.go:210:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.07s)",
+  "file": "stream.go",
+  "line": 210,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:212:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/stream.go:231:19: undefined: n",
+  "file": "stream.go",
+  "line": 212,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:214:ne->eq:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 214,
+  "kind": "ne->eq",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:215:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (5.34s)",
+  "file": "stream.go",
+  "line": 215,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:216:ne->eq:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 216,
+  "kind": "ne->eq",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:217:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestAReadThatEndsWithAHangUpIsNotWritten (0.00s)",
+  "file": "stream.go",
+  "line": 217,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:218:and->or:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.05s)",
+  "file": "stream.go",
+  "line": 218,
+  "kind": "and->or",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:218:and->or:1",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "stream.go",
+  "line": 218,
+  "kind": "and->or",
+  "mutation": "case n == 0 && !s.eof || granted == 0:"
+ },
+ {
+  "id": "stream.go:218:eq->ne:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.02s)",
+  "file": "stream.go",
+  "line": 218,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:218:eq->ne:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.02s)",
+  "file": "stream.go",
+  "line": 218,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:218:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.02s)",
+  "file": "stream.go",
+  "line": 218,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:218:int+1:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.01s)",
+  "file": "stream.go",
+  "line": 218,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:218:not-removed:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.01s)",
+  "file": "stream.go",
+  "line": 218,
+  "kind": "not-removed",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:219:delete",
+  "status": "KILLED",
+  "by": "panic: test timed out after 1m30s",
+  "file": "stream.go",
+  "line": 219,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:220:and->or:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 220,
+  "kind": "and->or",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:220:eq->ne:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 220,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:220:eq->ne:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.01s)",
+  "file": "stream.go",
+  "line": 220,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:220:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDefaultsAre20SecondsAndNoTotal (0.00s)",
+  "file": "stream.go",
+  "line": 220,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:221:delete",
+  "status": "KILLED",
+  "by": "panic: test timed out after 1m30s",
+  "file": "stream.go",
+  "line": 221,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:222:eq->ne:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 222,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:222:int+1:0",
+  "status": "KILLED",
+  "by": "panic: test timed out after 1m30s",
+  "file": "stream.go",
+  "line": 222,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:223:delete",
+  "status": "KILLED",
+  "by": "panic: test timed out after 1m30s",
+  "file": "stream.go",
+  "line": 223,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:224:not-removed:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 224,
+  "kind": "not-removed",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:225:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.02s)",
+  "file": "stream.go",
+  "line": 225,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:227:ne->eq:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 227,
+  "kind": "ne->eq",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:228:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestAWriteFailureEndsTheCopy (0.00s)",
+  "file": "stream.go",
+  "line": 228,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:233:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestABodyWithoutALengthIsCutAt64MiB (0.02s)",
+  "file": "stream.go",
+  "line": 233,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:233:eq->ne:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "stream.go",
+  "line": 233,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:234:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/stream.go:235:1: missing return",
+  "file": "stream.go",
+  "line": 234,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:241:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/stream.go:244:12: undefined: granted",
+  "file": "stream.go",
+  "line": 241,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:242:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/stream.go:244:21: undefined: err",
+  "file": "stream.go",
+  "line": 242,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:243:minus->plus:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "stream.go",
+  "line": 243,
+  "kind": "minus->plus",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:244:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/stream.go:245:1: missing return",
+  "file": "stream.go",
+  "line": 244,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:249:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/stream.go:278:9: undefined: n",
+  "file": "stream.go",
+  "line": 249,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:249:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDefaultsAre20SecondsAndNoTotal (0.00s)",
+  "file": "stream.go",
+  "line": 249,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:249:int+1:1",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "stream.go",
+  "line": 249,
+  "kind": "int+1",
+  "mutation": "n, empty := 0, 1"
+ },
+ {
+  "id": "stream.go:250:and->or:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 250,
+  "kind": "and->or",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:250:lt->le:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 250,
+  "kind": "lt->le",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:250:not-removed:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 250,
+  "kind": "not-removed",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:251:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/stream.go:255:30: undefined: kind",
+  "file": "stream.go",
+  "line": 251,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:252:not-removed:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestSetupBoundsTheFirstByteThenIdleBoundsEachRead (0.00s)",
+  "file": "stream.go",
+  "line": 252,
+  "kind": "not-removed",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:253:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestSetupBoundsTheFirstByteThenIdleBoundsEachRead (0.00s)",
+  "file": "stream.go",
+  "line": 253,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:255:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/stream.go:257:36: undefined: at",
+  "file": "stream.go",
+  "line": 255,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:256:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestTimeoutsAreNamedByTheLimitThatEndedThem (0.00s)",
+  "file": "stream.go",
+  "line": 256,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:257:ne->eq:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 257,
+  "kind": "ne->eq",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:258:delete",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "stream.go",
+  "line": 258,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:260:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/stream.go:270:8: undefined: m",
+  "file": "stream.go",
+  "line": 260,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:262:gt->ge:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "stream.go",
+  "line": 262,
+  "kind": "gt->ge",
+  "mutation": "if m >= 0 {"
+ },
+ {
+  "id": "stream.go:262:int+1:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "stream.go",
+  "line": 262,
+  "kind": "int+1",
+  "mutation": "if m > 1 {"
+ },
+ {
+  "id": "stream.go:263:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestSetupBoundsTheFirstByteThenIdleBoundsEachRead (0.00s)",
+  "file": "stream.go",
+  "line": 263,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:263:true->false:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestSetupBoundsTheFirstByteThenIdleBoundsEachRead (0.00s)",
+  "file": "stream.go",
+  "line": 263,
+  "kind": "true->false",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:266:and->or:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 266,
+  "kind": "and->or",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:266:eq->ne:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 266,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:266:eq->ne:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 266,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:267:delete",
+  "status": "KILLED",
+  "by": "panic: test timed out after 1m30s",
+  "file": "stream.go",
+  "line": 267,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:267:true->false:0",
+  "status": "KILLED",
+  "by": "panic: test timed out after 1m30s",
+  "file": "stream.go",
+  "line": 267,
+  "kind": "true->false",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:268:ne->eq:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 268,
+  "kind": "ne->eq",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:269:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (5.00s)",
+  "file": "stream.go",
+  "line": 269,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:270:eq->ne:0",
+  "status": "KILLED",
+  "by": "panic: test timed out after 1m30s",
+  "file": "stream.go",
+  "line": 270,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:270:int+1:0",
+  "status": "KILLED",
+  "by": "panic: test timed out after 1m30s",
+  "file": "stream.go",
+  "line": 270,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:271:ge->gt:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "stream.go",
+  "line": 271,
+  "kind": "ge->gt",
+  "mutation": "if empty++; empty > stalls {"
+ },
+ {
+  "id": "stream.go:272:delete",
+  "status": "KILLED",
+  "by": "panic: test timed out after 1m30s",
+  "file": "stream.go",
+  "line": 272,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:275:delete",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "stream.go",
+  "line": 275,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:275:int+1:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "stream.go",
+  "line": 275,
+  "kind": "int+1",
+  "mutation": "empty = 1"
+ },
+ {
+  "id": "stream.go:278:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/stream.go:279:1: missing return",
+  "file": "stream.go",
+  "line": 278,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:27:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.01s)",
+  "file": "stream.go",
+  "line": 27,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:27:int-1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.00s)",
+  "file": "stream.go",
+  "line": 27,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:283:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/stream.go:287:9: undefined: at",
+  "file": "stream.go",
+  "line": 283,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:284:and->or:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestSetupBoundsTheFirstByteThenIdleBoundsEachRead (0.00s)",
+  "file": "stream.go",
+  "line": 284,
+  "kind": "and->or",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:284:not-removed:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestSetupBoundsTheFirstByteThenIdleBoundsEachRead (0.00s)",
+  "file": "stream.go",
+  "line": 284,
+  "kind": "not-removed",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:284:not-removed:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestTimeoutsAreNamedByTheLimitThatEndedThem (0.00s)",
+  "file": "stream.go",
+  "line": 284,
+  "kind": "not-removed",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:285:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestTimeoutsAreNamedByTheLimitThatEndedThem (0.00s)",
+  "file": "stream.go",
+  "line": 285,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:287:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/stream.go:288:1: missing return",
+  "file": "stream.go",
+  "line": 287,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:28:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/stream.go:221:26: undefined: ErrTruncated",
+  "file": "stream.go",
+  "line": 28,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:28:int+1:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "stream.go",
+  "line": 28,
+  "kind": "int+1",
+  "mutation": "ErrTruncated = &Error{reason: \"truncated\", status: 1}   // a known length ended short"
+ },
+ {
+  "id": "stream.go:294:eq->ne:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestRevocationEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 294,
+  "kind": "eq->ne",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:295:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestRevocationEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 295,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:29:int+1:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "stream.go",
+  "line": 29,
+  "kind": "int+1",
+  "mutation": "ErrSpent     = &Error{reason: \"spent\", status: 1}       // the token's allowance ran out mid-body"
+ },
+ {
+  "id": "stream.go:300:ne->eq:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 300,
+  "kind": "ne->eq",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:301:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 301,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:303:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestTimeoutsAreNamedByTheLimitThatEndedThem (0.00s)",
+  "file": "stream.go",
+  "line": 303,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:305:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/stream.go:306:1: missing return",
+  "file": "stream.go",
+  "line": 305,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:30:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestTimeoutsAreNamedByTheLimitThatEndedThem (0.00s)",
+  "file": "stream.go",
+  "line": 30,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:30:int-1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestTimeoutsAreNamedByTheLimitThatEndedThem (0.00s)",
+  "file": "stream.go",
+  "line": 30,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:310:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/stream.go:311:25: undefined: at",
+  "file": "stream.go",
+  "line": 310,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:311:ne->eq:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 311,
+  "kind": "ne->eq",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:312:delete",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "stream.go",
+  "line": 312,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:315:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/stream.go:316:19: undefined: n",
+  "file": "stream.go",
+  "line": 315,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:316:ne->eq:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 316,
+  "kind": "ne->eq",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:316:ne->eq:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 316,
+  "kind": "ne->eq",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:316:or->and:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestAWriteFailureEndsTheCopy (0.00s)",
+  "file": "stream.go",
+  "line": 316,
+  "kind": "or->and",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:317:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestAWriteFailureEndsTheCopy (0.00s)",
+  "file": "stream.go",
+  "line": 317,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:319:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/stream.go:320:1: missing return",
+  "file": "stream.go",
+  "line": 319,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:31:int+1:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "stream.go",
+  "line": 31,
+  "kind": "int+1",
+  "mutation": "ErrIdle      = &Error{reason: \"idle\", status: 503}      // a read or write outlasted Config.Idle"
+ },
+ {
+  "id": "stream.go:31:int-1:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "stream.go",
+  "line": 31,
+  "kind": "int-1",
+  "mutation": "ErrIdle      = &Error{reason: \"idle\", status: 501}      // a read or write outlasted Config.Idle"
+ },
+ {
+  "id": "stream.go:323:ne->eq:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestAWriteFailureEndsTheCopy (0.00s)",
+  "file": "stream.go",
+  "line": 323,
+  "kind": "ne->eq",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:324:delete",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "stream.go",
+  "line": 324,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:326:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/stream.go:327:1: missing return",
+  "file": "stream.go",
+  "line": 326,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:32:int+1:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "stream.go",
+  "line": 32,
+  "kind": "int+1",
+  "mutation": "ErrTotal     = &Error{reason: \"total\", status: 503}     // the stream outlasted Config.Total"
+ },
+ {
+  "id": "stream.go:32:int-1:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "stream.go",
+  "line": 32,
+  "kind": "int-1",
+  "mutation": "ErrTotal     = &Error{reason: \"total\", status: 501}     // the stream outlasted Config.Total"
+ },
+ {
+  "id": "stream.go:339:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelEndsABlockedRead (0.00s)",
+  "file": "stream.go",
+  "line": 339,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:33:int+1:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "stream.go",
+  "line": 33,
+  "kind": "int+1",
+  "mutation": "ErrRevoked   = &Error{reason: \"revoked\", status: 1}     // the token died between chunks"
+ },
+ {
+  "id": "stream.go:341:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/stream.go:342:1: missing return",
+  "file": "stream.go",
+  "line": 341,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:34:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCancelDuringTheFirstSegmentReadSendsNothing (0.00s)",
+  "file": "stream.go",
+  "line": 34,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:352:delete",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCloseDuringCopyIsSafe (0.00s)",
+  "file": "stream.go",
+  "line": 352,
+  "kind": "delete",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:352:true->false:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestCloseDuringCopyIsSafe (0.00s)",
+  "file": "stream.go",
+  "line": 352,
+  "kind": "true->false",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:35:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestAWriteFailureEndsTheCopy (0.00s)",
+  "file": "stream.go",
+  "line": 35,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:36:int+1:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "stream.go",
+  "line": 36,
+  "kind": "int+1",
+  "mutation": "ErrState     = &Error{reason: \"state\", status: 1}       // Copy after Copy or Close"
+ },
+ {
+  "id": "stream.go:37:int+1:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "stream.go",
+  "line": 37,
+  "kind": "int+1",
+  "mutation": "ErrConfig    = &Error{reason: \"config\", status: 503}    // Prepare was called without its dependencies"
+ },
+ {
+  "id": "stream.go:37:int-1:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "stream.go",
+  "line": 37,
+  "kind": "int-1",
+  "mutation": "ErrConfig    = &Error{reason: \"config\", status: 501}    // Prepare was called without its dependencies"
+ },
+ {
+  "id": "stream.go:38:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestRevocationDuringTheFirstSegmentReadIs404 (0.00s)",
+  "file": "stream.go",
+  "line": 38,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:38:int-1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestRevocationDuringTheFirstSegmentReadIs404 (0.00s)",
+  "file": "stream.go",
+  "line": 38,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:39:int+1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.01s)",
+  "file": "stream.go",
+  "line": 39,
+  "kind": "int+1",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:39:int-1:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestDifferentialCopy (0.01s)",
+  "file": "stream.go",
+  "line": 39,
+  "kind": "int-1",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:96:and->or:0",
+  "status": "SURVIVED",
+  "by": "",
+  "file": "stream.go",
+  "line": 96,
+  "kind": "and->or",
+  "mutation": "if resp != nil || resp.Body != nil {"
+ },
+ {
+  "id": "stream.go:96:ne->eq:0",
+  "status": "KILLED",
+  "by": "--- FAIL: TestACanceledCallerGetsNothing (0.00s)",
+  "file": "stream.go",
+  "line": 96,
+  "kind": "ne->eq",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:96:ne->eq:1",
+  "status": "KILLED",
+  "by": "--- FAIL: TestACanceledCallerGetsNothing (0.00s)",
+  "file": "stream.go",
+  "line": 96,
+  "kind": "ne->eq",
+  "mutation": ""
+ },
+ {
+  "id": "stream.go:99:delete",
+  "status": "INVALID",
+  "why": "internal/media/stream/stream.go:100:2: missing return",
+  "file": "stream.go",
+  "line": 99,
+  "kind": "delete",
+  "mutation": ""
+ }
+]

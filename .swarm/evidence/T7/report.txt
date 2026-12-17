@@ -1,0 +1,131 @@
+T7 go-nix — HolyArrs TV proxy: Go Nix package, reversible implementation switch, Go Nix/runtime gates
+Date 2026-12-04. Model: claude-opus-5-5 (Opus 5.5), effort medium. Host aarch64-darwin, go1.26.1 darwin/arm64.
+Pi nixpkgs (nixpkgs-pi, nixos-26.05): go 1.26.8. Nothing committed, deployed or switched. No secret read.
+
+VERDICT: GREEN. The production default stays Python. Go is selected only by an explicit option.
+
+FILES
+  Created  packages/holyarrs-tv-proxy-go.nix               Go package (buildGoModule)
+  Created  tests/pi4-holyarrs-tv-proxy-go.nix              Nix evaluation gate: both implementations
+  Created  tests/pi4-holyarrs-tv-proxy-go-runtime.sh       local runtime gate: no-key against Go and Python
+  Edited   modules/pi4-holyarrs-tv-proxy.nix               option + ExecStart/runtime-check selection. The file is
+           now options/config, so the config body is re-indented (diff looks bigger than the change).
+  Edited   tests/pi4-holyarrs-tv-proxy-runtime.sh          no-key picks HOLYARRS_TV_IMPL (working tree only)
+  Edited   docs/pi4-holyarrs-tv-proxy.md                   "## Go implementation (switch and rollback)", tests list
+  Evidence .swarm/evidence/T7/** (scripts: staged-eval.sh, gates.sh, mutate.sh, go-suite.sh, hash-protected.sh)
+  NOT edited: packages/holyarrs-tv-proxy/**, packages/holyarrs-tv-proxy.nix, tests/holyarrs-tv-proxy/**,
+    tests/pi4-holyarrs-tv-proxy.nix, the Go source tree. File hashes: raw/t7-files.sha256.
+
+DESIGN
+  Option   services.holyarrs-tv-proxy.implementation : enum [ "python" "go" ], default "python".
+  Python   ExecStart = <python3> -s -E -B <pkg>/share/holyarrs-tv-proxy/serve.py ARGS  (unchanged)
+  Go       ExecStart = <holyarrs-tv-proxy-go>/bin/holyarrs-tv-proxy-go ARGS
+  ARGS     --upstream http://192.168.50.154:6262 --listen 0.0.0.0 --port 5410
+           --allow-host pi4.local:5410 --allow-host 192.168.50.238:5410   (one shared list in the module)
+  Key      LoadCredential=api-key:/run/agenix/holyarrs-tv-api-key only; the Go CLI reads
+           $CREDENTIALS_DIRECTORY/api-key (frozen T6a2/T6b API). No Environment/EnvironmentFile.
+  Runtime  holyarrs-tv-runtime-check exports HOLYARRS_TV_IMPL plus python: HOLYARRS_TV_SERVE+PYTHON, or
+           go: HOLYARRS_TV_BIN. no-key runs the selected one with CREDENTIALS_DIRECTORY unset; with-key and hls
+           are HTTP-only, so they work for either. Unknown implementation -> usage, exit 2.
+  Package  CGO_ENABLED=0, vendorHash sha256-9gTjOPk7+631t3IVuX8HRSDqFwhqoLskv7adxKBIL6Q= (golang.org/x/text v0.44.0),
+           subPackages cmd/holyarrs-tv-proxy-go, ldflags -s -w, src = go.mod go.sum cmd internal
+           (difftest stays out: it needs the host manifest and the Python tree).
+           checkPhase: GOROOT=$(go env GOROOT); go test -count=1 -timeout 60m ./...  (all 17 packages)
+           installCheck (Linux): `file` must say "statically linked"; --help must exit 0.
+
+STRICT TDD: RED -> GREEN
+  RED 1  raw/red-1-eval.txt   nix eval --file tests/pi4-holyarrs-tv-proxy-go.nix
+         -> error: attribute 'holyarrs-tv-proxy' missing (node.options.services...implementation), rc=1
+  RED 2  raw/red-2-runtime.txt  tests/pi4-holyarrs-tv-proxy-go-runtime.sh
+         -> go: "HOLYARRS_TV_SERVE: set it to the path of serve.py" (could not start Go);
+            unknown implementation rc 1, not 2; overall FAIL rc=1. (Python PASS no-key.)
+  Package bring-up (not a test RED): vendorHash from lib.fakeHash mismatch -> got sha256-9gTj...;
+         first Darwin build failed in checkPhase (raw/build-darwin-attempt1-goroot.txt): TestProcess* could not
+         exec "bin/go" because -trimpath empties runtime.GOROOT(). Fixed with GOROOT export in checkPhase
+         (no Go source change).
+  GREEN 2 raw/green-2-runtime.txt  go: PASS no-key; python: PASS no-key; unknown -> refused (2);
+         go without HOLYARRS_TV_BIN -> refused (1); "PASS go and python", rc=0 (114 ok lines).
+  GREEN 1 raw/gates-3/ (via staged-eval.sh + gates.sh)
+         rc=0 existing-proxy-gate   tests/pi4-holyarrs-tv-proxy.nix (unchanged existing gate)
+         rc=0 go-gate               tests/pi4-holyarrs-tv-proxy-go.nix -> true
+         rc=0 aarch64-drv           drvPaths evaluated (below)
+         rc=0 tracked-source        tests/pi4-tracked-source.sh (proxy, deploy, Couch gates; sentinel excluded)
+         Gate iterations: gates-1 go-gate failed because lib.hasInfix refuses a needle with store-path context
+         (test fix: `has` discards context); gates-2 failed on the last assertion because the package comment
+         named holyarrs-tv-proxy.nix (fixed the comment; the assertion stayed as it was).
+  Python default unchanged (raw/gates-3/python-default-compare.txt): original HEAD module vs T7 module,
+         evaluated in the same staged tree: unit text IDENTICAL, serviceConfig IDENTICAL, firewall IDENTICAL.
+         The only change for Python is one runtime-check line: export HOLYARRS_TV_IMPL=python.
+
+GO GATE ASSERTIONS (tests/pi4-holyarrs-tv-proxy-go.nix)
+  enum type, default "python", "rust" refused; Python default == explicit "python" (rollback) unit text;
+  exact ExecStart for both; every unit line except ExecStart identical; serviceConfig minus ExecStart identical;
+  LimitCORE=0 and SystemCallErrorNumber=EPERM in Go attrs and unit text; firewall end0/wlan0/global identical;
+  agenix secret identical; exactly one LoadCredential line; no Environment/EnvironmentFile/CREDENTIALS_DIRECTORY;
+  no KEY/TOKEN/SECRET/CREDENTIAL env names; no "api-key", "hak_", "/run/agenix", "CREDENTIALS_DIRECTORY",
+  "age.secrets" in the Go ExecStart or either runtime check; package pname, aarch64-linux, drvPath,
+  CGO_ENABLED "0", SRI vendorHash == goModules.outputHash, subPackages, mainProgram, doCheck + go test,
+  doInstallCheck + "statically linked", -s -w, src entries, no Python-tree reference; docs and script lines.
+  Mutations (raw/mutations/mutations.txt): 8/8 KILLED
+    M1 default "go"; M2 Go-only LimitCORE drift; M3 key file in Go argv; M4 CGO_ENABLED "1"; M5 doCheck false;
+    M6 Go port drift; M7 Go runtime check exports the Python target; M8 difftest added to the store source.
+
+aarch64-linux (raw/gates-3/aarch64-drv.txt; evaluated only, NOT built: no remote builder is configured,
+  /etc/nix/machines is absent, and the Pi node uses buildOnTarget=true)
+  goPkg      /nix/store/k4gc5cxncpy5qp6ypxx05hciyhz2diki-holyarrs-tv-proxy-go-1.drv
+  goPkg out  /nix/store/dkxcyily8i7m5ivydf8fqrp8c0hamdly-holyarrs-tv-proxy-go-1
+  goModules  /nix/store/wgvjjgx7vanzf0qphwyy5iwsxd866qic-holyarrs-tv-proxy-go-1-go-modules.drv
+  toplevel   python (default) /nix/store/mibq4xn0nj59k130j5wx1106lqwi936m-nixos-system-pi4-26.05pre-git.drv
+             go               /nix/store/av2gsqkg9x9q4alnlcgxd0racl8ws2aj-nixos-system-pi4-26.05pre-git.drv
+  Host-side proof instead: the same expression on aarch64-darwin with nixpkgs-pi built and passed its full
+  checkPhase (raw/build-darwin.txt): 17/17 packages ok, out /nix/store/sxkb16bwj82ml2rgzj1wb0v7a7wg5km6-holyarrs-tv-proxy-go-1.
+  The vendor FOD hash is platform-independent. The Linux installCheck (static `file` check) did NOT run here.
+
+FULL GO MODULE (raw/go/, PYTHON pinned 3.14.6 /nix/store/llk2h8rx...-python3-3.14.6)
+  go test -count=1 ./...: rc=0, 18/18 packages ok incl. difftest 37.4 s, views 82.6 s
+  go vet ./...: clean. gofmt -l: empty. CGO_ENABLED=0 go build ./...: ok.
+  Static linux/arm64 (-trimpath -s -w): ELF 64-bit LSB executable, ARM aarch64, statically linked, stripped;
+  build info CGO_ENABLED=0 GOOS=linux GOARCH=arm64, dep golang.org/x/text v0.44.0. Binary deleted.
+
+PROTECTED PATHS
+  raw/protected-before.txt == raw/protected-after.txt (diff empty). Baseline manifest sha256
+  8c2d1a3b6b41bcaa9524937cdfe2cac88eb06eaf8066119a0d9ea176ca7fd24b, 73 files, 0 changed.
+
+GIT INDEX
+  Flakes read tracked files only. staged-eval.sh copies .git/index, runs `git add` on ONLY:
+    packages/holyarrs-tv-proxy-go.nix, packages/holyarrs-tv-proxy-go/**, and the two untracked (pre-existing,
+    read-only) Python files packages/holyarrs-tv-proxy/{downloads,title}.py. Without the last two the
+    flake cannot evaluate the Python package at all ("lib.fileset.unions: ... downloads.py ... does not exist"):
+    that is true for the existing gate too, not only for T7.
+  Then it restores the copy on every exit. Every run (gates-1..3, mutations) logged
+  "index restored: sha256 2e4b795c81f6406721804cf6e5d0741bb487bc80337ef1a8c2a3570b801e9134, status identical",
+  equal to raw/index-before.sha256. Final `git status` vs raw/status-before.txt differs only by T7 files
+  (M modules/pi4-holyarrs-tv-proxy.nix; ?? packages/holyarrs-tv-proxy-go.nix and the two new tests;
+  docs and runtime.sh were already modified). Side effect: `git add` wrote loose blob objects into .git/objects
+  (unreferenced; a later git gc removes them).
+
+RISKS / NOT DONE
+  R1 The aarch64-linux package was not built and its checkPhase and static installCheck did not run on Linux.
+     The first real build is on the Pi (buildOnTarget). The views tests took ~85 s on the M-series Mac; expect
+     much longer on a Pi 4 (60 m test timeout set). MemoryMax does not apply to the build, but a Pi build uses
+     several hundred MB of RAM for go test.
+  R2 The macOS flakes from T6d (F1 fuzz stall, F2 TestRunLeavesNothing / HLSOrigin cancel) were not seen here;
+     if F2 recurs in the Linux checkPhase the Pi build fails (fails closed, no deploy).
+  R3 difftest (Python-vs-Go) is not in the Nix checkPhase; it ran here with pinned Python (pass).
+  R4 The Go-only behaviour differences documented by T6b (SIGTERM/SIGINT exit 0, fixed bind-failure line)
+     apply when Go is selected.
+
+REMAINING DEPLOYMENT STEPS (coordinator T9; none done here)
+  1 Commit T7 + the Go source tree (and whatever untracked Python files the deploy is meant to include)
+    on a clean, isolated tree, so unrelated dirty work is not deployed (R9).
+  2 Deploy with the Python default first if the Pi is behind: `colmena apply --on pi4`, then
+    holyarrs-tv-runtime-check no-key / with-key.
+  3 Switch: add `services.holyarrs-tv-proxy.implementation = "go";` to the pi4 node; `colmena apply --on pi4`
+    (builds on the Pi; the checkPhase must pass).
+  4 On the Pi: holyarrs-tv-runtime-check no-key, with-key, hls; the T6 live gate (resolve/range/type/CORS);
+    the journal leak grep; TV playback, rapid focus, HTTP/1.1 reconnect, MP4 range, HLS G0 picture+sound (R10).
+  5 Rollback: remove the line (or set "python") and `colmena apply --on pi4`; recheck with-key.
+
+CLEANUP
+  No owned process remains (pgrep for holyarrs-tv-proxy / go test / go-build / nix eval / T7 scripts: none).
+  raw/go/tmp removed; scratch copies in the session scratchpad only; no test sentinel left.

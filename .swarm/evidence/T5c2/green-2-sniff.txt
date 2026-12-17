@@ -1,0 +1,6 @@
+--- FAIL: TestSegmentTypeMappingFromPythonH13 (0.00s)
+    sniff_test.go:49: 2 application/octet-stream "...xftyp": "video/mp4"
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/media/stream	0.008s
+FAIL
+ok  	holyarrs-tv-proxy-go/internal/media/stream	0.009s

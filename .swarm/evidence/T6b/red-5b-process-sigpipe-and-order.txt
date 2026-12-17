@@ -1,0 +1,21 @@
+=== RUN   TestProcessSignals
+=== RUN   TestProcessSignals/terminated
+    process_test.go:146: child open files (lsof): 10
+    process_test.go:159: terminated: exit 0 after 2.812875ms
+=== RUN   TestProcessSignals/interrupt
+    process_test.go:146: child open files (lsof): 10
+    process_test.go:159: interrupt: exit 0 after 1.319833ms
+--- PASS: TestProcessSignals (4.18s)
+    --- PASS: TestProcessSignals/terminated (4.14s)
+    --- PASS: TestProcessSignals/interrupt (0.04s)
+=== RUN   TestProcessBindFailure
+    process_test.go:193: stderr "INFO shutting down\nERROR listen failed\n" stdout ""
+--- FAIL: TestProcessBindFailure (0.01s)
+=== RUN   TestProcessArgv
+--- PASS: TestProcessArgv (0.04s)
+=== RUN   TestProcessClosedStderr
+    process_test.go:230: exit -13 (negative: killed by that signal)
+--- FAIL: TestProcessClosedStderr (0.01s)
+FAIL
+FAIL	holyarrs-tv-proxy-go/cmd/holyarrs-tv-proxy-go	4.626s
+FAIL

@@ -1,0 +1,10 @@
+T3e mutation matrix: 9 mutants, {'KILLED': 8, 'SURVIVED': 1}
+M02 KILLED     downloads.go | (all|movies|shows)\z`) -> (all|movies|shows)`) | --- FAIL: TestDownloadsTargetIsExact (0.00s)
+P06 SURVIVED   downloads_parse.go | `^(D{4})- -> `^(D{3,4})- | 
+P30 KILLED     downloads_parse.go | downloadWhole(pack["total"], 0, 100000) -> downloadWhole(pack["total"], 0, 99999) | --- FAIL: TestDownloadPartialPackTotalBound (0.00s)
+P38 KILLED     downloads_parse.go | utf8.RuneCountInString(text) > downloadNoteCap -> utf8.RuneCountInString(text) >= downloadNoteCap | --- FAIL: TestDownloadNoteCapIsExactlyTwoHundredCharacters (0.00s)
+P39 KILLED     downloads_parse.go | utf8.RuneCountInString(text) > downloadNoteCap -> utf8.RuneCountInString(text[:0])+len(text) > downloadNoteCap | --- FAIL: TestDownloadNoteCapIsExactlyTwoHundredCharacters (0.00s)
+P48 KILLED     downloads_parse.go | const downloadNoteCap = 200 -> const downloadNoteCap = 199 | --- FAIL: TestDownloadNoteCapIsExactlyTwoHundredCharacters (0.00s)
+P52 KILLED     downloads_parse.go | `^D{1,4} of D{1,4} episodes -> `^D{1,4} of D{1,3} episodes | --- FAIL: TestDownloadNoteCapIsExactlyTwoHundredCharacters (0.00s)
+B08 KILLED     downloads_build.go | slices.SortStableFunc(found, -> slices.SortFunc(found, | --- FAIL: TestBuildDownloadsFinishedTiesKeepUpstreamOrder (0.02s)
+B25 KILLED     downloads_build.go | if _, ok := p.Value.(*DownloadFree); ok { -> if p.Value != nil { | --- FAIL: TestBuildDownloadsWrongTypeClientsPart (0.00s)

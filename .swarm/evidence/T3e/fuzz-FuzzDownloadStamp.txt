@@ -1,0 +1,21 @@
+fuzz: elapsed: 0s, gathering baseline coverage: 0/4 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 4/4 completed, now fuzzing with 12 workers
+fuzz: elapsed: 3s, execs: 491362 (163783/sec), new interesting: 35 (total: 39)
+fuzz: elapsed: 6s, execs: 999371 (169282/sec), new interesting: 35 (total: 39)
+fuzz: elapsed: 9s, execs: 1521808 (174189/sec), new interesting: 35 (total: 39)
+fuzz: elapsed: 12s, execs: 2057435 (178518/sec), new interesting: 36 (total: 40)
+fuzz: elapsed: 15s, execs: 2591091 (177924/sec), new interesting: 37 (total: 41)
+fuzz: elapsed: 18s, execs: 2997725 (135544/sec), new interesting: 39 (total: 43)
+fuzz: elapsed: 21s, execs: 3460986 (154408/sec), new interesting: 40 (total: 44)
+fuzz: elapsed: 24s, execs: 3968281 (169056/sec), new interesting: 40 (total: 44)
+fuzz: elapsed: 27s, execs: 4482674 (171515/sec), new interesting: 40 (total: 44)
+fuzz: elapsed: 30s, execs: 4706596 (74587/sec), new interesting: 40 (total: 44)
+fuzz: elapsed: 33s, execs: 4865184 (52832/sec), new interesting: 40 (total: 44)
+fuzz: elapsed: 36s, execs: 5014761 (49909/sec), new interesting: 40 (total: 44)
+fuzz: elapsed: 39s, execs: 5204635 (63277/sec), new interesting: 40 (total: 44)
+fuzz: elapsed: 42s, execs: 5344336 (46592/sec), new interesting: 40 (total: 44)
+fuzz: elapsed: 45s, execs: 5455330 (36992/sec), new interesting: 40 (total: 44)
+fuzz: elapsed: 45s, execs: 5456006 (4101/sec), new interesting: 40 (total: 44)
+PASS
+ok  	holyarrs-tv-proxy-go/internal/views	45.185s
+exit 0

@@ -1,0 +1,6 @@
+--- FAIL: TestAStreamPrintsNothingPrivate (0.02s)
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/media/stream	0.056s
+FAIL
+(full output 2.3 MB: a %v dump of *Stream printed the planted SENTINEL body bytes; truncated to the summary)
+    privacy_test.go:54: stream leaks "SENTINEL": &{{0x1024c8720 0x1024c8760 20000000000 20000000000 0} {{}} {0x1024b0240} 0x8e3e6db8720 0x8e3e6932090 {200 video/mp2t -1   2} false true true {0 0 <nil>} 0x1027b8680 16777195 [71 80 82 73 86 65 84 69 66 79 68 89 32 83 69 78 84 73 78 69 76] [71 80 82 73

@@ -1,0 +1,12 @@
+# holyarrs-tv-proxy-go/internal/media/stream [holyarrs-tv-proxy-go/internal/media/stream.test]
+internal/media/stream/slots_test.go:12:5: undefined: Streams
+internal/media/stream/slots_test.go:12:21: undefined: Segments
+internal/media/stream/slots_test.go:12:38: undefined: Manifests
+internal/media/stream/slots_test.go:13:24: undefined: Streams
+internal/media/stream/slots_test.go:13:33: undefined: Segments
+internal/media/stream/slots_test.go:13:43: undefined: Manifests
+internal/media/stream/slots_test.go:18:7: undefined: NewSlots
+internal/media/stream/slots_test.go:18:16: undefined: Streams
+internal/media/stream/slots_test.go:39:7: undefined: NewSlots
+internal/media/stream/slots_test.go:39:16: undefined: Segments
+internal/media/stream/slots_test.go:39:16: too many errors

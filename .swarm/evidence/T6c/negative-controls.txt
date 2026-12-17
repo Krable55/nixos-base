@@ -1,0 +1,14 @@
+M1 untagged differences admitted: rc=1 7 failing assertions; first: selftest_test.go:158: different go status: admitted
+M2 expected divergence need not occur: rc=1 1 failing assertions; first: selftest_test.go:158: expect did not occur: admitted
+M3 cited Go test not checked: rc=1 0 failing assertions; first: 
+M4 duplicate entries allowed: rc=1 1 failing assertions; first: selftest_test.go:67: duplicate: accepted
+M5 empty case list allowed: rc=0 0 failing assertions; first: 
+M6 Content-Length mismatch normalised: rc=1 2 failing assertions; first: selftest_test.go:203: length mismatch, no EOF: normalised (<nil>)
+M7 undocumented id allowed: rc=0 0 failing assertions; first: 
+M8 echo ignored: rc=1 1 failing assertions; first: selftest_test.go:158: echo: admitted
+--- rerun after strengthening the empty-case and unknown-id self-tests (2026-12-05T01:05:23Z)
+M3 cited Go test not checked: rc=1 1 failing assertions; first: selftest_test.go:67: missing test: accepted
+M5 empty case list allowed: rc=1 1 failing assertions; first: selftest_test.go:112: empty case list: admission refused: 13 finding(s)
+M7 undocumented id allowed: rc=0 0 failing assertions; first: 
+M7 undocumented id allowed (rerun): rc=0 0 failing assertions; first: 
+M7 undocumented id allowed (after adding the extra-unknown-id self-test): rc=1 1 failing assertions; first: selftest_test.go:72: extra unknown id: accepted

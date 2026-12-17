@@ -1,0 +1,1 @@
+go test -count=8 ./internal/server: ok 57.0s (after fixing the rig's Serve-start race found by a -count=8 run)

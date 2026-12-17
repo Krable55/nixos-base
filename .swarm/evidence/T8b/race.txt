@@ -1,0 +1,16 @@
+$ go test -race -count=1 -timeout 1500s ./internal/text ./internal/catalog ./internal/cache
+--- FAIL: TestLongTokenIsLinear (19.79s)
+    longtoken_test.go:154: longToken: 131072 letters 243.334µs, 1048576 letters 1.927792ms, ratio 7.9 (linear 8, quadratic 64)
+    longtoken_test.go:162: Public on 2 MiB of letters took 19.77292925s
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/text	102.471s
+ok  	holyarrs-tv-proxy-go/internal/catalog	41.646s
+ok  	holyarrs-tv-proxy-go/internal/cache	2.022s
+FAIL
+exit=1
+$ go test -race -count=3 -timeout 1500s -run 'Popular|Control' ./internal/views
+ok  	holyarrs-tv-proxy-go/internal/views	420.585s
+exit=0
+$ go test -race -count=1 -timeout 1500s ./difftest
+ok  	holyarrs-tv-proxy-go/difftest	54.967s
+exit=

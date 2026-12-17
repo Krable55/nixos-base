@@ -1,0 +1,12 @@
+# holyarrs-tv-proxy-go/internal/media/stream [holyarrs-tv-proxy-go/internal/media/stream.test]
+internal/media/stream/plan_test.go:10:7: undefined: newPlan
+internal/media/stream/plan_test.go:11:10: undefined: Plan
+internal/media/stream/plan_test.go:12:32: undefined: Known
+internal/media/stream/plan_test.go:26:7: undefined: newPlan
+internal/media/stream/plan_test.go:27:15: undefined: CloseDelimited
+internal/media/stream/plan_test.go:37:7: undefined: newPlan
+internal/media/stream/plan_test.go:38:15: undefined: Known
+internal/media/stream/plan_test.go:44:9: undefined: newPlan
+internal/media/stream/plan_test.go:51:6: undefined: Plan
+internal/media/stream/plan_test.go:51:22: undefined: Known
+internal/media/stream/plan_test.go:51:22: too many errors

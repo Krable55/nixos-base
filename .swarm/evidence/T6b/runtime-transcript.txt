@@ -1,0 +1,21 @@
+== 2026-12-05T01:05:00Z runtime transcript: real binary (CGO_ENABLED=0, darwin/arm64), test key file, upstream 127.0.0.1:9 (closed)
+started pid 46827
+-- GET /healthz (Host 127.0.0.1:PORT):
+{"status":"ok","ready":true}
+-- GET /healthz (Host tv.lan:5410):
+200
+-- GET /healthz (Host evil:1):
+403
+-- GET /tv/v1/home (upstream closed):
+503
+-- open files (lsof -p 46827): 10
+-- [::1]:PORT: 000 (000 = refused)
+-- SIGTERM -> exit 0
+-- stderr:
+INFO listening on 127.0.0.1:PORT
+WARNING upstream popular: unavailable
+WARNING upstream trending: unavailable
+INFO shutting down
+-- stdout bytes: 0
+-- key bytes in output: 0
+-- pid 46827 still alive? no

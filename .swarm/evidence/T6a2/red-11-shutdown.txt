@@ -1,0 +1,169 @@
+--- FAIL: TestShutdownWithStream (10.00s)
+    shutdown_test.go:61: Shutdown: context deadline exceeded
+--- FAIL: TestCloseAndServeOwnership (5.00s)
+    shutdown_test.go:144: Serve did not return
+--- FAIL: TestShutdownEndsPreview (5.19s)
+    shutdown_test.go:188: Shutdown waited 5.192018125s on a held preview
+panic: test timed out after 2m0s
+	running tests:
+		TestChurnThenShutdown (1m40s)
+
+goroutine 1220 [running]:
+testing.(*M).startAlarm.func1()
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/testing/testing.go:2802 +0x2c4
+created by time.goFunc
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/time/sleep.go:215 +0x38
+
+goroutine 1 [chan receive, 1 minutes]:
+testing.(*T).Run(0x1d3a13443b08, {0x102972153?, 0x1d3a136bfb18?}, 0x102d8d8a8)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/testing/testing.go:2109 +0x3bc
+testing.runTests.func1(0x1d3a13443b08)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/testing/testing.go:2585 +0x38
+testing.tRunner(0x1d3a13443b08, 0x1d3a136bfc48)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/testing/testing.go:2036 +0xc4
+testing.runTests({0x1029715f9, 0x14}, {0x10297cf83, 0x24}, 0x1d3a132e82a0, {0x102e21260, 0x3c, 0x3c}, {0x808080808071665f?, 0x10296d425?, ...})
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/testing/testing.go:2583 +0x3f0
+testing.(*M).Run(0x1d3a137c2140)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/testing/testing.go:2443 +0x578
+main.main()
+	_testmain.go:166 +0x80
+
+goroutine 122 [sync.WaitGroup.Wait, 1 minutes]:
+sync.runtime_SemacquireWaitGroup(0x102620050?, 0x50?)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/runtime/sema.go:114 +0x38
+sync.(*WaitGroup).Wait(0x1d3a138080e0)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/sync/waitgroup.go:206 +0xa8
+holyarrs-tv-proxy-go/internal/server.TestChurnThenShutdown(0x1d3a13442908)
+	/Users/kyle/Desktop/nixos-base/packages/holyarrs-tv-proxy-go/internal/server/shutdown_test.go:238 +0x410
+testing.tRunner(0x1d3a13442908, 0x102d8d8a8)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/testing/testing.go:2036 +0xc4
+created by testing.(*T).Run in goroutine 1
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/testing/testing.go:2101 +0x3a8
+
+goroutine 123 [IO wait]:
+internal/poll.runtime_pollWait(0x12bc25e00, 0x72)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/runtime/netpoll.go:351 +0xa0
+internal/poll.(*pollDesc).wait(0x1d3a135ba000?, 0x1026819bc?, 0x0)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/internal/poll/fd_poll_runtime.go:84 +0x28
+internal/poll.(*pollDesc).waitRead(...)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/internal/poll/fd_poll_runtime.go:89
+internal/poll.(*FD).Accept(0x1d3a135ba000)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/internal/poll/fd_unix.go:613 +0x214
+net.(*netFD).accept(0x1d3a135ba000)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/net/fd_unix.go:150 +0x28
+net.(*TCPListener).accept(0x1d3a1384c200)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/net/tcpsock_posix.go:159 +0x24
+net.(*TCPListener).Accept(0x1d3a1384c200)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/net/tcpsock.go:387 +0x2c
+holyarrs-tv-proxy-go/internal/server.(*limitListener).Accept(0x1d3a133e0030)
+	/Users/kyle/Desktop/nixos-base/packages/holyarrs-tv-proxy-go/internal/server/limit.go:27 +0x6c
+net/http.(*Server).Serve(0x1d3a13398000, {0x102d95f80, 0x1d3a133e0030})
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/net/http/server.go:3434 +0x244
+holyarrs-tv-proxy-go/internal/server.(*Server).Serve(0x1d3a136ea420, {0x102d962e0, 0x1d3a1384c200})
+	/Users/kyle/Desktop/nixos-base/packages/holyarrs-tv-proxy-go/internal/server/server.go:183 +0x3ac
+holyarrs-tv-proxy-go/internal/server.newRigOn.func1()
+	/Users/kyle/Desktop/nixos-base/packages/holyarrs-tv-proxy-go/internal/server/support_test.go:392 +0x28
+created by holyarrs-tv-proxy-go/internal/server.newRigOn in goroutine 122
+	/Users/kyle/Desktop/nixos-base/packages/holyarrs-tv-proxy-go/internal/server/support_test.go:392 +0x53c
+
+goroutine 146 [IO wait]:
+internal/poll.runtime_pollWait(0x12bc25800, 0x72)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/runtime/netpoll.go:351 +0xa0
+internal/poll.(*pollDesc).wait(0x1d3a13578480?, 0x1d3a136aa000?, 0x0)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/internal/poll/fd_poll_runtime.go:84 +0x28
+internal/poll.(*pollDesc).waitRead(...)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/internal/poll/fd_poll_runtime.go:89
+internal/poll.(*FD).Read(0x1d3a13578480, {0x1d3a136aa000, 0x13f8, 0x2000})
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/internal/poll/fd_unix.go:165 +0x234
+net.(*netFD).Read(0x1d3a13578480, {0x1d3a136aa000?, 0x4?, 0xc?})
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/net/fd_posix.go:68 +0x28
+net.(*conn).Read(0x1d3a137d20c0, {0x1d3a136aa000?, 0x2?, 0x1d3a13790090?})
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/net/net.go:196 +0x34
+io.(*LimitedReader).Read(0x1d3a1353e240, {0x1d3a136aa000?, 0x1d3a138ddda8?, 0x1025e6db8?})
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/io/io.go:479 +0x48
+io.discard.ReadFrom({}, {0x102d926f8, 0x1d3a1353e240})
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/io/io.go:666 +0x70
+io.copyBuffer({0x102d92bc0, 0x102e4fe60}, {0x102d926f8, 0x1d3a1353e240}, {0x0, 0x0, 0x0})
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/io/io.go:415 +0x14c
+io.Copy(...)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/io/io.go:388
+holyarrs-tv-proxy-go/internal/server.TestChurnThenShutdown.func2(0x5)
+	/Users/kyle/Desktop/nixos-base/packages/holyarrs-tv-proxy-go/internal/server/shutdown_test.go:233 +0x2dc
+created by holyarrs-tv-proxy-go/internal/server.TestChurnThenShutdown in goroutine 122
+	/Users/kyle/Desktop/nixos-base/packages/holyarrs-tv-proxy-go/internal/server/shutdown_test.go:220 +0x350
+
+goroutine 149 [IO wait]:
+internal/poll.runtime_pollWait(0x12bd2c800, 0x72)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/runtime/netpoll.go:351 +0xa0
+internal/poll.(*pollDesc).wait(0x1d3a13874600?, 0x1d3a136c6000?, 0x0)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/internal/poll/fd_poll_runtime.go:84 +0x28
+internal/poll.(*pollDesc).waitRead(...)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/internal/poll/fd_poll_runtime.go:89
+internal/poll.(*FD).Read(0x1d3a13874600, {0x1d3a136c6000, 0x354, 0x2000})
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/internal/poll/fd_unix.go:165 +0x234
+net.(*netFD).Read(0x1d3a13874600, {0x1d3a136c6000?, 0x1d3a133f5d28?, 0x102659a94?})
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/net/fd_posix.go:68 +0x28
+net.(*conn).Read(0x1d3a137d20b8, {0x1d3a136c6000?, 0x2?, 0x1d3a1363c078?})
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/net/net.go:196 +0x34
+io.(*LimitedReader).Read(0x1d3a1353e210, {0x1d3a136c6000?, 0x1d3a133f5da8?, 0x1025e6db8?})
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/io/io.go:479 +0x48
+io.discard.ReadFrom({}, {0x102d926f8, 0x1d3a1353e210})
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/io/io.go:666 +0x70
+io.copyBuffer({0x102d92bc0, 0x102e4fe60}, {0x102d926f8, 0x1d3a1353e210}, {0x0, 0x0, 0x0})
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/io/io.go:415 +0x14c
+io.Copy(...)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/io/io.go:388
+holyarrs-tv-proxy-go/internal/server.TestChurnThenShutdown.func2(0x8)
+	/Users/kyle/Desktop/nixos-base/packages/holyarrs-tv-proxy-go/internal/server/shutdown_test.go:233 +0x2dc
+created by holyarrs-tv-proxy-go/internal/server.TestChurnThenShutdown in goroutine 122
+	/Users/kyle/Desktop/nixos-base/packages/holyarrs-tv-proxy-go/internal/server/shutdown_test.go:220 +0x350
+
+goroutine 1191 [IO wait]:
+internal/poll.runtime_pollWait(0x12bd2d800, 0x72)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/runtime/netpoll.go:351 +0xa0
+internal/poll.(*pollDesc).wait(0x1d3a13874700?, 0x1d3a1349d000?, 0x0)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/internal/poll/fd_poll_runtime.go:84 +0x28
+internal/poll.(*pollDesc).waitRead(...)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/internal/poll/fd_poll_runtime.go:89
+internal/poll.(*FD).Read(0x1d3a13874700, {0x1d3a1349d000, 0x1000, 0x1000})
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/internal/poll/fd_unix.go:165 +0x234
+net.(*netFD).Read(0x1d3a13874700, {0x1d3a1349d000?, 0x1d3a13b05a68?, 0x10267f300?})
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/net/fd_posix.go:68 +0x28
+net.(*conn).Read(0x1d3a13980048, {0x1d3a1349d000?, 0x12bd2d800?, 0x2540be3ac?})
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/net/net.go:196 +0x34
+net/http.(*connReader).Read(0x1d3a1346e500, {0x1d3a1349d000, 0x1000, 0x1000})
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/net/http/server.go:812 +0x22c
+bufio.(*Reader).fill(0x1d3a13650420)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/bufio/bufio.go:113 +0xe0
+bufio.(*Reader).Peek(0x1d3a13650420, 0x4)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/bufio/bufio.go:152 +0x58
+net/http.(*conn).serve(0x1d3a13770a20, {0x102d973a8, 0x1d3a133e00c0})
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/net/http/server.go:2109 +0x648
+created by net/http.(*Server).Serve in goroutine 123
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/net/http/server.go:3464 +0x37c
+
+goroutine 1188 [IO wait]:
+internal/poll.runtime_pollWait(0x12bc25600, 0x72)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/runtime/netpoll.go:351 +0xa0
+internal/poll.(*pollDesc).wait(0x1d3a13874680?, 0x1d3a1390a000?, 0x0)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/internal/poll/fd_poll_runtime.go:84 +0x28
+internal/poll.(*pollDesc).waitRead(...)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/internal/poll/fd_poll_runtime.go:89
+internal/poll.(*FD).Read(0x1d3a13874680, {0x1d3a1390a000, 0x1000, 0x1000})
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/internal/poll/fd_unix.go:165 +0x234
+net.(*netFD).Read(0x1d3a13874680, {0x1d3a1390a000?, 0x1d3a135e5a68?, 0x10267f300?})
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/net/fd_posix.go:68 +0x28
+net.(*conn).Read(0x1d3a13980030, {0x1d3a1390a000?, 0x12bc25600?, 0x2540be3ad?})
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/net/net.go:196 +0x34
+net/http.(*connReader).Read(0x1d3a135f8240, {0x1d3a1390a000, 0x1000, 0x1000})
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/net/http/server.go:812 +0x22c
+bufio.(*Reader).fill(0x1d3a13a080c0)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/bufio/bufio.go:113 +0xe0
+bufio.(*Reader).Peek(0x1d3a13a080c0, 0x4)
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/bufio/bufio.go:152 +0x58
+net/http.(*conn).serve(0x1d3a137706c0, {0x102d973a8, 0x1d3a133e00c0})
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/net/http/server.go:2109 +0x648
+created by net/http.(*Server).Serve in goroutine 123
+	/nix/store/kh43nhaz1qcpwws2xq805lrmwpmn9i3k-go-1.26.1/share/go/src/net/http/server.go:3464 +0x37c
+FAIL	holyarrs-tv-proxy-go/internal/server	120.022s
+FAIL

@@ -1,0 +1,5 @@
+    t8_probe_test.go:21: Get returned after 202.0685ms (err=<nil>): the waiter left at the flight deadline
+    t8_probe_test.go:25: Close+Wait returned after 722.190667ms: bounded only by the parse, not by any timeout
+--- PASS: TestT8CloseWaitsForCPUBoundParse (0.92s)
+PASS
+ok  	holyarrs-tv-proxy-go/internal/catalog	0.955s

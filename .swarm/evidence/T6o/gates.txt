@@ -1,0 +1,25 @@
+== gofmt -l (transport)
+== go vet ./...
+vet exit 0
+== CGO_ENABLED=0 go build ./...
+build exit 0
+== go test -race -count=3 transport
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/media/transport	55.951s
+FAIL
+== go test ./... (whole module, count=1)
+ok  	holyarrs-tv-proxy-go/internal/cache	0.477s
+ok  	holyarrs-tv-proxy-go/internal/catalog	2.734s
+ok  	holyarrs-tv-proxy-go/internal/contract	0.018s
+ok  	holyarrs-tv-proxy-go/internal/hls	0.835s
+ok  	holyarrs-tv-proxy-go/internal/media/relay	0.194s
+ok  	holyarrs-tv-proxy-go/internal/media/source	2.019s
+ok  	holyarrs-tv-proxy-go/internal/media/stream	1.032s
+ok  	holyarrs-tv-proxy-go/internal/media/token	0.317s
+ok  	holyarrs-tv-proxy-go/internal/media/transport	6.286s
+ok  	holyarrs-tv-proxy-go/internal/ratelimit	0.020s
+ok  	holyarrs-tv-proxy-go/internal/route	0.018s
+ok  	holyarrs-tv-proxy-go/internal/ssrf	0.032s
+ok  	holyarrs-tv-proxy-go/internal/text	0.021s
+ok  	holyarrs-tv-proxy-go/internal/upstream	0.485s
+ok  	holyarrs-tv-proxy-go/internal/views	83.783s

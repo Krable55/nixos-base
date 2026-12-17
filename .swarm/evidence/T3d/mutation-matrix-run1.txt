@@ -1,0 +1,201 @@
+T3d mutation matrix (scratch copies; real tree untouched)
+mutations: 198  compiled+killed: 182  equivalent (documented): 1  survived (unexplained): 10  compile/match failures: 5
+
+M01 KILLED     title.go                 label digest 15 hex digits  <- TestDifferentialAgainstPythonTitleAndSeason,TestDifferentialAgainstPythonTitleLabels,TestTitleLabelsAreKeyedDigestsOfKindAndIdent,TestTitleSpecsAreTheFirstCallInOrder
+M02 KILLED     title.go                 label drops the kind  <- TestDifferentialAgainstPythonTitleAndSeason,TestDifferentialAgainstPythonTitleLabels,TestTitleLabelsAreKeyedDigestsOfKindAndIdent,TestTitleLabelsHideTheTitleAndFollowTheKey,TestTitleSpecsAreTheFirstCa
+M03 KILLED     title.go                 label drops the colon  <- TestDifferentialAgainstPythonTitleAndSeason,TestDifferentialAgainstPythonTitleLabels,TestTitleLabelsAreKeyedDigestsOfKindAndIdent,TestTitleSpecsAreTheFirstCallInOrder
+M04 KILLED     title.go                 label ignores its key  <- TestDifferentialAgainstPythonTitleAndSeason,TestDifferentialAgainstPythonTitleLabels,TestTitleLabelsAreKeyedDigestsOfKindAndIdent,TestTitleLabelsHideTheTitleAndFollowTheKey,TestTitleSpecsAreTheFirstCa
+M05 KILLED     title.go                 the labeler keeps the caller's key slice  <- TestTitleLabelsHideTheTitleAndFollowTheKey
+M06 KILLED     title.go                 label drops the stage  <- TestSeasonAnswerMergesEpisodesWithTheirFiles,TestSeasonFilesAreOptionalButMissingFilesMakeItPartial,TestSeasonMissingUnavailableAndTheCallsThatFollow,TestSeasonEnvelopeIsTheOldestPartOfBothCalls,TestS
+M07 KILLED     title.go                 show is refused  <- TestSeasonAnswerMergesEpisodesWithTheirFiles,TestSeasonWithoutALibraryTitleAsksNoFilesAndSendsNoAvailableCount,TestSeasonFilesAreOptionalButMissingFilesMakeItPartial,TestSeasonMissingUnavailableAndThe
+M08 KILLED     title.go                 movie is refused  <- TestTitleMovieAnswerHasTheContractShape,TestTitleAsksTheLoaderInTwoCallsInPythonsOrder,TestTitleOnlyTheMainPartIsRequired,TestTitleMissingUnavailableAndUnusableAreThreeAnswers,TestTitleEnvelopeIsTheOl
+M09 KILLED     title.go                 ident may start with 0 or be empty  <- TestSeasonBoundaryRefusesBeforeTheLoaderIsAsked,TestTitleBoundaryRefusesBeforeTheLoaderIsAsked,TestDifferentialAgainstPythonTitleAndSeason,TestDifferentialAgainstPythonTitleRoutes,TestTitleBoundaryRef
+M10 KILLED     title.go                 19-digit ident  <- TestSeasonBoundaryRefusesBeforeTheLoaderIsAsked,TestTitleBoundaryRefusesBeforeTheLoaderIsAsked,TestDifferentialAgainstPythonTitleRoutes,TestTitleBoundaryRefusesWhatTheRouteNeverPasses
+M11 KILLED     title.go                 17-digit ident cap  <- TestDifferentialAgainstPythonTitleAndSeason,TestDifferentialAgainstPythonTitleRoutes,TestTitleBoundaryAcceptsTheRouteGrammar
+M12 KILLED     title.go                 ident anchored with no end (a newline passes)  <- TestSeasonBoundaryRefusesBeforeTheLoaderIsAsked,TestTitleBoundaryRefusesBeforeTheLoaderIsAsked,TestDifferentialAgainstPythonTitleRoutes,TestTitleBoundaryRefusesWhatTheRouteNeverPasses
+M13 KILLED     title.go                 4-digit season  <- TestSeasonBoundaryRefusesBeforeTheLoaderIsAsked,TestDifferentialAgainstPythonTitleRoutes
+M14 KILLED     title.go                 season with a leading zero  <- TestSeasonBoundaryRefusesBeforeTheLoaderIsAsked,TestDifferentialAgainstPythonTitleAndSeason,TestDifferentialAgainstPythonTitleRoutes
+M15 KILLED     title.go                 season 0 refused  <- TestSeasonBoundaryRefusesBeforeTheLoaderIsAsked,TestDifferentialAgainstPythonTitleAndSeason,TestDifferentialAgainstPythonTitleRoutes
+M16 KILLED     title.go                 a nil labeler passes the boundary  <- TestTitleBoundaryRefusesBeforeTheLoaderIsAsked
+M17 COMPILE_FAIL title.go                 main region
+M18 KILLED     title.go                 extras path swaps kind and id  <- TestTitleMovieAnswerHasTheContractShape,TestTitleAsksTheLoaderInTwoCallsInPythonsOrder,TestTitleEnvelopeIsTheOldestPartAndStaleBeatsPartial,TestDifferentialAgainstPythonTitleAndSeason,TestTitleFitKeep
+M19 KILLED     title.go                 more-from path  <- TestTitleMovieAnswerHasTheContractShape
+M20 KILLED     title.go                 reviews path  <- TestTitleMovieAnswerHasTheContractShape,TestTitleAsksTheLoaderInTwoCallsInPythonsOrder,TestTitleEnvelopeIsTheOldestPartAndStaleBeatsPartial,TestDifferentialAgainstPythonTitleAndSeason,TestTitleFitKeep
+M21 KILLED     title.go                 extras and reviews share a name  <- TestTitleMovieAnswerHasTheContractShape,TestTitleAsksTheLoaderInTwoCallsInPythonsOrder,TestTitleEnvelopeIsTheOldestPartAndStaleBeatsPartial,TestDifferentialAgainstPythonTitleAndSeason,TestTitleFitKeep
+M22 SURVIVED   title.go                 final path accepts any region
+M23 KILLED     title.go                 final path has no end anchor  <- TestTitleFinalPathsAreTheOnesPythonMarksFinal
+M24 KILLED     title.go                 show page is not final  <- TestSeasonMissingUnavailableAndTheCallsThatFollow,TestDifferentialAgainstPythonTitleAndSeason,TestTitleFinalPathsAreTheOnesPythonMarksFinal
+M25 KILLED     title.go                 season 0 is not final  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleFinalPathsAreTheOnesPythonMarksFinal
+M26 KILLED     title_parse.go           whole excludes its upper bound  <- TestSeasonEpisodesAreAllowlistedAndInUpstreamOrder,TestSeasonFilesAreStateAndFileFactsNeverNamesOrPaths,TestDifferentialAgainstPythonTitleAndSeason,TestDifferentialAgainstPythonTitlePrimitives,TestTit
+M27 KILLED     title_parse.go           whole excludes its lower bound  <- TestSeasonEpisodesAreAllowlistedAndInUpstreamOrder,TestSeasonFilesAreStateAndFileFactsNeverNamesOrPaths,TestTitleShowAnswerHasSeasonsAndTheLibraryCounts
+M28 KILLED     title_parse.go           whole has no lower bound  <- TestSeasonEpisodesAreAllowlistedAndInUpstreamOrder,TestSeasonFilesAreStateAndFileFactsNeverNamesOrPaths,TestDifferentialAgainstPythonTitleAndSeason,TestDifferentialAgainstPythonTitlePrimitives,TestTit
+M29 KILLED     title_parse.go           number accepts 0  <- TestDifferentialAgainstPythonTitleAndSeason,TestDifferentialAgainstPythonTitlePrimitives,TestTitleNumberIsOneDecimalAboveZeroAtMostHigh,TestTitleReviewsAreFewFreeOfSpoilersAndCutBetweenWords
+M30 KILLED     title_parse.go           number excludes its top  <- TestDifferentialAgainstPythonTitleAndSeason,TestDifferentialAgainstPythonTitlePrimitives,TestTitleNumberIsOneDecimalAboveZeroAtMostHigh,TestTitleExtrasAreKnownSourcesOnTheirOwnScale,TestTitleReviewsAr
+M31 COMPILE_FAIL title_parse.go           an overflowing number is an error, not Infinity
+M32 KILLED     title_parse.go           number rounds half up  <- TestDifferentialAgainstPythonTitleAndSeason,TestDifferentialAgainstPythonTitlePrimitives,TestTitleScalarFieldsFollowPythonsRules,TestTitleNumberIsOneDecimalAboveZeroAtMostHigh,TestTitleExtrasAreKnownS
+M33 KILLED     title_parse.go           number keeps two decimals  <- TestDifferentialAgainstPythonTitleAndSeason,TestDifferentialAgainstPythonTitlePrimitives,TestTitleScalarFieldsFollowPythonsRules,TestTitleNumberIsOneDecimalAboveZeroAtMostHigh,TestTitleExtrasAreKnownS
+M34 KILLED     title_parse.go           day takes 11 characters  <- TestSeasonEpisodesAreAllowlistedAndInUpstreamOrder,TestDifferentialAgainstPythonTitleAndSeason,TestDifferentialAgainstPythonTitlePrimitives,TestTitleScalarFieldsFollowPythonsRules,TestTitleDayIsTheFir
+M35 SURVIVED   title_parse.go           day accepts a wide character within ten
+M36 KILLED     title_parse.go           day does not check the second dash  <- TestSeasonEpisodesAreAllowlistedAndInUpstreamOrder,TestSeasonAnswerMergesEpisodesWithTheirFiles,TestTitleMovieAnswerHasTheContractShape,TestDifferentialAgainstPythonTitleAndSeason,TestDifferentialAgai
+M37 KILLED     title_parse.go           day does not check the first dash  <- TestSeasonEpisodesAreAllowlistedAndInUpstreamOrder,TestSeasonAnswerMergesEpisodesWithTheirFiles,TestTitleMovieAnswerHasTheContractShape,TestDifferentialAgainstPythonTitleAndSeason,TestDifferentialAgai
+M38 KILLED     title_parse.go           day refuses a 9  <- TestDifferentialAgainstPythonTitleAndSeason,TestDifferentialAgainstPythonTitlePrimitives
+M39 KILLED     title_parse.go           day refuses a 0  <- TestSeasonEpisodesAreAllowlistedAndInUpstreamOrder,TestSeasonAnswerMergesEpisodesWithTheirFiles,TestTitleMovieAnswerHasTheContractShape,TestDifferentialAgainstPythonTitleAndSeason,TestDifferentialAgai
+M40 KILLED     title_parse.go           false equals every season but 1  <- TestDifferentialAgainstPythonTitleAndSeason
+M41 KILLED     title_parse.go           a bool never equals a season  <- TestSeasonEpisodesMustBeTheSeasonAsked,TestSeasonFilesAreStateAndFileFactsNeverNamesOrPaths,TestDifferentialAgainstPythonTitleAndSeason,TestTitleSameNumberIsPythonEquality
+M42 COMPILE_FAIL title_parse.go           a float season never equals
+M43 KILLED     title_parse.go           integer season off by one  <- TestSeasonEpisodesAreAllowlistedAndInUpstreamOrder,TestSeasonEpisodesMustBeTheSeasonAsked,TestSeasonFilesAreStateAndFileFactsNeverNamesOrPaths,TestSeasonAnswerMergesEpisodesWithTheirFiles,TestSeasonWi
+M44 KILLED     title_parse.go           the page's kind is not checked  <- TestTitleMissingUnavailableAndUnusableAreThreeAnswers,TestDifferentialAgainstPythonTitleAndSeason,TestTitleMainIsUnusableUnlessItIsThatTitle
+M45 KILLED     title_parse.go           the page's id is not checked  <- TestTitleMissingUnavailableAndUnusableAreThreeAnswers,TestDifferentialAgainstPythonTitleAndSeason,TestTitleMainIsUnusableUnlessItIsThatTitle
+M46 KILLED     title_parse.go           any hidden value hides  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleMainIsUnusableUnlessItIsThatTitle
+M47 KILLED     title_parse.go           a hidden title is shown  <- TestSeasonMissingUnavailableAndTheCallsThatFollow,TestTitleMissingUnavailableAndUnusableAreThreeAnswers,TestDifferentialAgainstPythonTitleAndSeason,TestTitleHiddenIsAbsentEvenWithoutAUsableName
+M48 KILLED     title_parse.go           logo size  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleMovieFixtureIsParsedToItsAllowlistedFields,TestTitleScalarFieldsFollowPythonsRules
+M49 KILLED     title_parse.go           tagline cap  <- TestDifferentialAgainstPythonTitleAndSeason
+M50 KILLED     title_parse.go           certification cap  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleScalarFieldsFollowPythonsRules
+M51 KILLED     title_parse.go           status cap  <- TestDifferentialAgainstPythonTitleAndSeason
+M52 KILLED     title_parse.go           language read as a country  <- TestTitleMovieAnswerHasTheContractShape,TestDifferentialAgainstPythonTitleAndSeason,TestTitleMovieFixtureIsParsedToItsAllowlistedFields,TestTitleScalarFieldsFollowPythonsRules
+M53 KILLED     title_parse.go           language of four letters  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleScalarFieldsFollowPythonsRules
+M54 KILLED     title_parse.go           lower-case country  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleScalarFieldsFollowPythonsRules
+M55 KILLED     title_parse.go           runtime 0 is a runtime  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleScalarFieldsFollowPythonsRules
+M56 KILLED     title_parse.go           runtime cap  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleScalarFieldsFollowPythonsRules
+M57 KILLED     title_parse.go           episode runtime cap  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleScalarFieldsFollowPythonsRules
+M58 KILLED     title_parse.go           released prefers digital  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleMovieFixtureIsParsedToItsAllowlistedFields,TestTitleScalarFieldsFollowPythonsRules
+M59 KILLED     title_parse.go           released digital before first air  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleScalarFieldsFollowPythonsRules
+M60 KILLED     title_parse.go           ended for movies  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleShowFixtureHasSeasonsAndTheEpisodeRuntime,TestTitleShowAlwaysCarriesASeasonListMovieNever,TestTitleScalarFieldsFollowPythonsRules
+M61 KILLED     title_parse.go           five backdrops  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleCapsAndOrdersHold
+M62 KILLED     title_parse.go           studio cap  <- TestDifferentialAgainstPythonTitleAndSeason
+M63 KILLED     title_parse.go           four studios  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleCapsAndOrdersHold,TestTitleScalarFieldsFollowPythonsRules
+M64 KILLED     title_parse.go           five countries  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleCapsAndOrdersHold,TestTitleScalarFieldsFollowPythonsRules
+M65 KILLED     title_parse.go           21 cast  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleCapsAndOrdersHold,TestTitleLeadIsTheFirstActorWithATMDBId
+M66 KILLED     title_parse.go           creators before directors  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleCapsAndOrdersHold
+M67 KILLED     title_parse.go           three directors  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleCapsAndOrdersHold
+M68 SURVIVED   title_parse.go           budget 0
+M69 KILLED     title_parse.go           budget cap  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleScalarFieldsFollowPythonsRules
+M70 KILLED     title_parse.go           revenue cap  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleScalarFieldsFollowPythonsRules
+M71 KILLED     title_parse.go           budget for shows  <- TestTitleMovieAnswerHasTheContractShape,TestTitleShowAnswerHasSeasonsAndTheLibraryCounts
+M72 KILLED     title_parse.go           a show has no seasons list  <- TestTitleShowAnswerHasSeasonsAndTheLibraryCounts
+M73 KILLED     title_parse.go           a score of 0.0 is a score  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleScalarFieldsFollowPythonsRules
+M74 KILLED     title_parse.go           score on a 100 scale  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleScalarFieldsFollowPythonsRules
+M75 KILLED     title_parse.go           0 votes  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleScalarFieldsFollowPythonsRules
+M76 KILLED     title_parse.go           votes cap  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleScalarFieldsFollowPythonsRules
+M77 KILLED     title_parse.go           the title is similar to itself  <- TestTitleMovieAnswerHasTheContractShape,TestDifferentialAgainstPythonTitleAndSeason,TestTitleMovieFixtureIsParsedToItsAllowlistedFields,TestTitleSimilarHasNoDuplicateFilterAndKeepsFreshness
+M78 KILLED     title_parse.go           19 similar  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleFitKeepsTheMostItemsPerRowThatFit,TestTitleCapsAndOrdersHold
+M79 SURVIVED   title_parse.go           title_id 0 is a library id
+M80 KILLED     title_parse.go           title_id cap  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleQualityAndLibraryIdAreChecked
+M81 KILLED     title_parse.go           4K is no quality  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleQualityAndLibraryIdAreChecked
+M82 KILLED     title_parse.go           any quality  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleQualityAndLibraryIdAreChecked
+M83 KILLED     title_parse.go           the lead need not have an id  <- TestTitleRowsNeedTheirOwnConditions
+M84 KILLED     title_parse.go           the last actor with an id leads  <- TestTitleMovieAnswerHasTheContractShape
+M85 KILLED     title_parse.go           13 trailers  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleCapsAndOrdersHold
+M86 KILLED     title_parse.go           a trailer needs a name or a kind  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleCapsAndOrdersHold,TestTitleTrailersAreNamesAndKindsNeverKeys
+M87 KILLED     title_parse.go           any official value is official  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleMovieFixtureIsParsedToItsAllowlistedFields,TestTitleTrailersAreNamesAndKindsNeverKeys
+M88 KILLED     title_parse.go           trailer name cap  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleTrailersAreNamesAndKindsNeverKeys
+M89 KILLED     title_parse.go           trailer type cap  <- TestTitleTrailersAreNamesAndKindsNeverKeys
+M90 KILLED     title_parse.go           cast is not capped  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleCapsAndOrdersHold,TestTitleLeadIsTheFirstActorWithATMDBId
+M91 KILLED     title_parse.go           any role is cast  <- TestTitleShowAnswerHasSeasonsAndTheLibraryCounts,TestDifferentialAgainstPythonTitleAndSeason,TestTitleMovieFixtureIsParsedToItsAllowlistedFields,TestTitleShowFixtureHasSeasonsAndTheEpisodeRuntime,Test
+M92 KILLED     title_parse.go           character cap  <- TestDifferentialAgainstPythonTitleAndSeason
+M93 KILLED     title_parse.go           portrait size  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleMovieFixtureIsParsedToItsAllowlistedFields,TestTitleCreditsKeepOnlyNamedPeopleOfTheRole
+M94 KILLED     title_parse.go           person id with a leading zero  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleCreditsKeepOnlyNamedPeopleOfTheRole
+M95 KILLED     title_parse.go           person id needs the tmdb prefix  <- TestTitleMovieAnswerHasTheContractShape
+M96 KILLED     title_parse.go           person id keeps its prefix  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleCreditsKeepOnlyNamedPeopleOfTheRole,TestTitleLeadIsTheFirstActorWithATMDBId
+M97 KILLED     title_parse.go           season 0 is no season  <- TestTitleShowAnswerHasSeasonsAndTheLibraryCounts
+M98 KILLED     title_parse.go           season number cap  <- TestDifferentialAgainstPythonTitleAndSeason
+M99 KILLED     title_parse.go           season count cap  <- TestDifferentialAgainstPythonTitleAndSeason
+M100 KILLED     title_parse.go           101 seasons  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleCapsAndOrdersHold
+M101 KILLED     title_parse.go           a season needs a number or a count  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleCapsAndOrdersHold
+M102 KILLED     title_parse.go           season year cap  <- TestDifferentialAgainstPythonTitleAndSeason
+M103 KILLED     title_parse.go           season year floor  <- TestDifferentialAgainstPythonTitleAndSeason
+M104 KILLED     title_side.go            score max is not checked  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleExtrasAreKnownSourcesOnTheirOwnScale
+M105 KILLED     title_side.go            the last score of a source wins  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleExtrasAreKnownSourcesOnTheirOwnScale
+M106 KILLED     title_side.go            a score of 0.0 is kept  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleExtrasAreKnownSourcesOnTheirOwnScale
+M107 KILLED     title_side.go            score order  <- TestTitleMovieAnswerHasTheContractShape,TestDifferentialAgainstPythonTitleAndSeason,TestTitleExtrasAreKnownSourcesOnTheirOwnScale
+M108 KILLED     title_side.go            rt_critics scale  <- TestTitleMovieAnswerHasTheContractShape,TestDifferentialAgainstPythonTitleAndSeason,TestTitleExtrasAreKnownSourcesOnTheirOwnScale
+M109 KILLED     title_side.go            creator is no role  <- TestTitleRowsNeedTheirOwnConditions,TestDifferentialAgainstPythonTitleAndSeason,TestTitleMoreFromIsAPersonARoleAndTitles
+M110 KILLED     title_side.go            any role  <- TestTitleRowsNeedTheirOwnConditions,TestDifferentialAgainstPythonTitleAndSeason,TestTitleMoreFromIsAPersonARoleAndTitles
+M111 KILLED     title_side.go            more-from person cap  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleMoreFromIsAPersonARoleAndTitles
+M112 KILLED     title_side.go            more-from needs no items list  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleMoreFromIsAPersonARoleAndTitles
+M113 KILLED     title_side.go            more-from holds the title itself  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleMoreFromIsAPersonARoleAndTitles
+M114 KILLED     title_side.go            19 more-from  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleFitKeepsTheMostItemsPerRowThatFit,TestTitleMoreFromIsAPersonARoleAndTitles
+M115 KILLED     title_side.go            0 is truthy  <- TestTitleKnownForIsTheLeadsBestKnownMoviesNothingElse
+M116 KILLED     title_side.go            an empty list is truthy  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleKnownForIsTheLeadsBestKnownMoviesNothingElse
+M117 SURVIVED   title_side.go            an empty object is truthy
+M118 KILLED     title_side.go            an empty string is truthy  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleKnownForIsTheLeadsBestKnownMoviesNothingElse
+M119 KILLED     title_side.go            movies only replaces a missing known_for  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleKnownForIsTheLeadsBestKnownMoviesNothingElse
+M120 KILLED     title_side.go            the lead's list holds the title itself  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleKnownForIsTheLeadsBestKnownMoviesNothingElse
+M121 KILLED     title_side.go            duplicate known titles  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleKnownForIsTheLeadsBestKnownMoviesNothingElse
+M122 KILLED     title_side.go            19 known titles  <- TestDifferentialAgainstPythonTitleAndSeason
+M123 KILLED     title_side.go            a hidden known title is kept  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleKnownForIsTheLeadsBestKnownMoviesNothingElse
+M124 KILLED     title_side.go            known title_id 0 is owned  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleKnownForReadsOwnershipAndPrivacyLikeTheOtherLists
+M125 COMPILE_FAIL title_side.go            an empty string title_id is owned
+M126 KILLED     title_side.go            known titles are shows  <- TestTitleMovieAnswerHasTheContractShape,TestDifferentialAgainstPythonTitleAndSeason,TestTitleKnownForIsTheLeadsBestKnownMoviesNothingElse
+M127 KILLED     title_side.go            known poster dropped  <- TestDifferentialAgainstPythonTitleAndSeason
+M128 KILLED     title_side.go            any spoiler value hides a review  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleReviewsAreFewFreeOfSpoilersAndCutBetweenWords
+M129 KILLED     title_side.go            spoilers are kept  <- TestTitleMovieAnswerHasTheContractShape,TestDifferentialAgainstPythonTitleAndSeason,TestTitleAnswersCarryNothingTheContractDoesNotName,TestTitleFreeTextNeverCarriesPrivateTextOrMarkup,TestTitleReviews
+M130 KILLED     title_side.go            reviews are not capped  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleReviewsAreFewFreeOfSpoilersAndCutBetweenWords
+M131 KILLED     title_side.go            author cap  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleReviewsAreFewFreeOfSpoilersAndCutBetweenWords
+M132 KILLED     title_side.go            review rating scale  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleReviewsAreFewFreeOfSpoilersAndCutBetweenWords
+M133 KILLED     title_side.go            null reviews is unusable  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleReviewsAreFewFreeOfSpoilersAndCutBetweenWords
+M134 KILLED     title_side.go            the library's kind is not checked  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleLibraryIsWordsAndCountsNeverPathsFilesTagsOrPeople
+M135 KILLED     title_side.go            any keep value keeps  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleLibraryIsWordsAndCountsNeverPathsFilesTagsOrPeople
+M136 SURVIVED   title_side.go            size 0
+M137 KILLED     title_side.go            rules cap  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleLibraryIsWordsAndCountsNeverPathsFilesTagsOrPeople
+M138 KILLED     title_side.go            a movie's library has show fields  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleLibraryIsWordsAndCountsNeverPathsFilesTagsOrPeople
+M139 KILLED     title_side.go            library count 0 is no count  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleLibraryIsWordsAndCountsNeverPathsFilesTagsOrPeople
+M140 KILLED     title_side.go            library count cap  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleLibraryIsWordsAndCountsNeverPathsFilesTagsOrPeople
+M141 KILLED     title_side.go            library season held cap  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleLibraryIsWordsAndCountsNeverPathsFilesTagsOrPeople
+M142 KILLED     title_side.go            101 library seasons  <- TestTitleLibraryIsWordsAndCountsNeverPathsFilesTagsOrPeople
+M143 KILLED     title_side.go            people page asked without a lead  <- TestTitleMovieAnswerHasTheContractShape
+M144 KILLED     title_side.go            library asked without an id  <- TestTitleMovieAnswerHasTheContractShape,TestTitleShowAnswerHasSeasonsAndTheLibraryCounts,TestTitleAsksTheLoaderInTwoCallsInPythonsOrder,TestTitleOnlyTheMainPartIsRequired,TestTitleEnvelopeIsTheOldestP
+M145 KILLED     title_side.go            people page size  <- TestTitleMovieAnswerHasTheContractShape
+M146 KILLED     title_side.go            people sort  <- TestTitleMovieAnswerHasTheContractShape
+M147 KILLED     title_side.go            library path  <- TestTitleMovieAnswerHasTheContractShape,TestTitleShowAnswerHasSeasonsAndTheLibraryCounts,TestTitleAsksTheLoaderInTwoCallsInPythonsOrder,TestTitleEnvelopeIsTheOldestPartAndStaleBeatsPartial,TestTitleBu
+M148 KILLED     title_build.go           a gone title is unavailable  <- TestTitleMissingUnavailableAndUnusableAreThreeAnswers,TestDifferentialAgainstPythonTitleAndSeason
+M149 KILLED     title_build.go           no page is missing  <- TestTitleMissingUnavailableAndUnusableAreThreeAnswers,TestDifferentialAgainstPythonTitleAndSeason,TestDifferentialAgainstPythonTitleRoutes
+M150 KILLED     title_build.go           a missing second part is not partial  <- TestTitleOnlyTheMainPartIsRequired,TestTitleMissingUnavailableAndUnusableAreThreeAnswers,TestDifferentialAgainstPythonTitleAndSeason,TestTitleFitKeepsStaleAndPartialSourcesAsTheyAre
+M151 KILLED     title_build.go           always partial  <- TestTitleMovieAnswerHasTheContractShape,TestTitleEnvelopeIsTheOldestPartAndStaleBeatsPartial,TestDifferentialAgainstPythonTitleAndSeason,TestTitleFitKeepsTheMostItemsPerRowThatFit,TestTitleFitKeepsSta
+M152 KILLED     title_build.go           schema version  <- TestTitleMovieAnswerHasTheContractShape,TestDifferentialAgainstPythonTitleAndSeason
+M153 KILLED     title_build.go           id without kind  <- TestTitleMovieAnswerHasTheContractShape,TestTitleShowAnswerHasSeasonsAndTheLibraryCounts,TestDifferentialAgainstPythonTitleAndSeason
+M154 KILLED     title_build.go           library only when the library answered  <- TestTitleOnlyTheMainPartIsRequired,TestDifferentialAgainstPythonTitleAndSeason,TestTitleAnswersCarryNothingTheContractDoesNotName
+M155 KILLED     title_build.go           quality dropped  <- TestTitleMovieAnswerHasTheContractShape,TestTitleOnlyTheMainPartIsRequired,TestDifferentialAgainstPythonTitleAndSeason
+M156 KILLED     title_build.go           the library's answer is dropped  <- TestTitleMovieAnswerHasTheContractShape,TestTitleShowAnswerHasSeasonsAndTheLibraryCounts,TestDifferentialAgainstPythonTitleAndSeason
+M157 SURVIVED   title_build.go           known read from any spec
+M158 SURVIVED   title_build.go           Fit starts one item too high
+M159 KILLED     title_build.go           a trimmed answer says live  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleFitKeepsTheMostItemsPerRowThatFit,TestTitleFitKeepsStaleAndPartialSourcesAsTheyAre
+M160 KILLED     title_build.go           a trimmed answer keeps every title  <- TestDifferentialAgainstPythonTitleAndSeason,TestTitleFitKeepsTheMostItemsPerRowThatFit
+M161 KILLED     season.go                the season's number is not checked  <- TestSeasonEpisodesMustBeTheSeasonAsked,TestSeasonMissingUnavailableAndTheCallsThatFollow,TestDifferentialAgainstPythonTitleAndSeason
+M162 KILLED     season.go                null episodes is unusable  <- TestSeasonEpisodesMustBeTheSeasonAsked,TestDifferentialAgainstPythonTitleAndSeason
+M163 KILLED     season.go                episode 0 is none  <- TestSeasonEpisodesAreAllowlistedAndInUpstreamOrder,TestDifferentialAgainstPythonTitleAndSeason
+M164 KILLED     season.go                episode number cap  <- TestSeasonEpisodesAreAllowlistedAndInUpstreamOrder,TestDifferentialAgainstPythonTitleAndSeason
+M165 KILLED     season.go                duplicate episodes  <- TestSeasonEpisodesAreAllowlistedAndInUpstreamOrder,TestDifferentialAgainstPythonTitleAndSeason
+M166 KILLED     season.go                201 episodes  <- TestSeasonEpisodesAreAllowlistedAndInUpstreamOrder,TestDifferentialAgainstPythonTitleAndSeason
+M167 KILLED     season.go                episode name cap  <- TestSeasonEpisodesAreAllowlistedAndInUpstreamOrder,TestDifferentialAgainstPythonTitleAndSeason
+M168 KILLED     season.go                still size  <- TestSeasonEpisodesAreAllowlistedAndInUpstreamOrder,TestDifferentialAgainstPythonTitleAndSeason
+M169 SURVIVED   season.go                episode runtime 0
+M170 KILLED     season.go                a null tmdb_season falls back  <- TestSeasonFilesAreStateAndFileFactsNeverNamesOrPaths,TestDifferentialAgainstPythonTitleAndSeason
+M171 KILLED     season.go                a null tmdb_episode falls back  <- TestSeasonFilesAreStateAndFileFactsNeverNamesOrPaths,TestDifferentialAgainstPythonTitleAndSeason
+M172 COMPILE_FAIL season.go                the file's season is not checked
+M173 KILLED     season.go                an episode without slots is read  <- TestSeasonFilesAreStateAndFileFactsNeverNamesOrPaths
+M174 KILLED     season.go                the last held slot wins  <- TestSeasonFilesAreStateAndFileFactsNeverNamesOrPaths,TestDifferentialAgainstPythonTitleAndSeason
+M175 KILLED     season.go                the last file of an episode wins  <- TestSeasonFilesAreStateAndFileFactsNeverNamesOrPaths,TestDifferentialAgainstPythonTitleAndSeason
+M176 SURVIVED   season.go                file size 0
+M177 KILLED     season.go                file size cap  <- TestSeasonFilesAreStateAndFileFactsNeverNamesOrPaths,TestDifferentialAgainstPythonTitleAndSeason
+M178 KILLED     season.go                resolution floor  <- TestSeasonFilesAreStateAndFileFactsNeverNamesOrPaths,TestDifferentialAgainstPythonTitleAndSeason
+M179 KILLED     season.go                resolution cap  <- TestSeasonFilesAreStateAndFileFactsNeverNamesOrPaths,TestDifferentialAgainstPythonTitleAndSeason
+M180 KILLED     season.go                origin cap  <- TestSeasonFilesAreStateAndFileFactsNeverNamesOrPaths,TestDifferentialAgainstPythonTitleAndSeason
+M181 KILLED     season.go                better_wanted state  <- TestSeasonFilesAreStateAndFileFactsNeverNamesOrPaths,TestSeasonAnswerMergesEpisodesWithTheirFiles,TestSeasonKeepsStaleSourceWhenTrimmedAndAvailableIsOfTheWholeSeason,TestDifferentialAgainstPythonTitle
+M182 KILLED     season.go                not_out_yet state  <- TestSeasonFilesAreStateAndFileFactsNeverNamesOrPaths,TestDifferentialAgainstPythonTitleAndSeason
+M183 KILLED     season.go                failed state  <- TestSeasonFilesAreStateAndFileFactsNeverNamesOrPaths,TestDifferentialAgainstPythonTitleAndSeason
+M184 KILLED     season.go                stalled state  <- TestSeasonFilesAreStateAndFileFactsNeverNamesOrPaths,TestDifferentialAgainstPythonTitleAndSeason
+M185 KILLED     season.go                available counts every state  <- TestSeasonAnswerMergesEpisodesWithTheirFiles,TestSeasonKeepsStaleSourceWhenTrimmedAndAvailableIsOfTheWholeSeason,TestDifferentialAgainstPythonTitleAndSeason
+M186 KILLED     season.go                files asked without a library title  <- TestSeasonAnswerMergesEpisodesWithTheirFiles,TestSeasonWithoutALibraryTitleAsksNoFilesAndSendsNoAvailableCount,TestSeasonFilesAreOptionalButMissingFilesMakeItPartial,TestSeasonMissingUnavailableAndThe
+M187 KILLED     season.go                a season without files is live  <- TestSeasonFilesAreOptionalButMissingFilesMakeItPartial,TestDifferentialAgainstPythonTitleAndSeason
+M188 KILLED     season.go                a season with files is partial  <- TestSeasonAnswerMergesEpisodesWithTheirFiles,TestSeasonFilesAreOptionalButMissingFilesMakeItPartial,TestSeasonTrimsTrailingEpisodesByThreeQuarters,TestDifferentialAgainstPythonTitleAndSeason
+M189 KILLED     season.go                available without files  <- TestSeasonAnswerMergesEpisodesWithTheirFiles
+M190 EQUIVALENT season.go                count is the parsed length  [equivalent: the list is not cut before the first encoding, so the counts agree]
+M191 KILLED     season.go                the trim halves  <- TestSeasonTrimsTrailingEpisodesByThreeQuarters,TestDifferentialAgainstPythonTitleAndSeason
+M192 KILLED     season.go                the trim drops one  <- TestSeasonTrimsTrailingEpisodesByThreeQuarters,TestDifferentialAgainstPythonTitleAndSeason
+M193 KILLED     season.go                a body at the limit is trimmed  <- TestSeasonTrimsTrailingEpisodesByThreeQuarters,TestDifferentialAgainstPythonTitleAndSeason
+M194 KILLED     season.go                a trimmed season says live  <- TestSeasonTrimsTrailingEpisodesByThreeQuarters,TestDifferentialAgainstPythonTitleAndSeason
+M195 KILLED     season.go                the last episode is dropped  <- TestDifferentialAgainstPythonTitleAndSeason
+M196 KILLED     season.go                an impossible limit is missing  <- TestSeasonTrimsTrailingEpisodesByThreeQuarters
+M197 KILLED     season.go                a gone season is unavailable  <- TestSeasonMissingUnavailableAndTheCallsThatFollow,TestDifferentialAgainstPythonTitleAndSeason
+M198 KILLED     season.go                wrong season asked  <- TestSeasonAnswerMergesEpisodesWithTheirFiles,TestSeasonWithoutALibraryTitleAsksNoFilesAndSendsNoAvailableCount,TestSeasonFilesAreOptionalButMissingFilesMakeItPartial,TestSeasonMissingUnavailableAndThe

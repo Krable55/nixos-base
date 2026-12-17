@@ -1,0 +1,79 @@
+T4 final report (go-cache-upstream), after the correction cycle
+
+Model: Sonnet 5.5 (claude-sonnet-5-5)
+
+FILES (all under packages/holyarrs-tv-proxy-go/internal/, 23 files, all new)
+- cache/: cache.go, policies.go, policies_test.go, support_test.go, tiers_test.go, deadline_test.go,
+  model_test.go, stress_test.go, testdata/python_corpus.json, testdata/mutate.py
+- upstream/: upstream.go, support_test.go, client_test.go, confine_test.go, limits_test.go, types_test.go,
+  wire_test.go, fuzz_test.go, verdict_test.go
+- ratelimit/: bucket.go, limits.go, bucket_test.go, limits_test.go
+- Evidence (.swarm/evidence/T4/): this report, gates.txt, mutation-matrix.txt, mutation-run.log,
+  source-sha256-at-final-matrix.txt, red-repair-{1,2a,2b,3,4,4b,5}-*.txt, red-repair-driver.py
+
+A1 - THE LATE TESTS AND THEIR GUARDS (RED/GREEN by removing only the guard in the real cache.go,
+     then writing it back; cache.go was byte-identical to its backup after every cycle)
+- Original 4 tests added after production code:
+  1. TestOldFlightFailingDoesNotRemoveTheNewFlight -> error-path identity guard
+     No prior RED (the older settle-path test still PASSES with the guard removed). Fresh RED/GREEN: red-repair-1.
+  2. TestReplacementAtTheExactDeadlineAndTheReplacedCallIsIgnored -> `!current` guard and `now >= deadline`
+     Prior behavioral RED exists: TestHungCallTimesOutServesStaleAndIsReplaced fails when either guard is removed
+     (cited in red-repair-2a / 2b next to the late test's own RED). The late test hung to a timeout when the
+     guard was removed; it now fails on "the expired call was joined instead of replaced".
+  3. TestLoaderSeesCancellationAtTheDeadline -> context cancelled at the call's deadline
+     The older test TestFlightContextIsCancelledAtTheDeadline failed only on a precondition ("timed out waiting
+     for timers"), so it was not a real RED. Both tests now wait on the waiter, not the timer, and assert
+     "the loader's context was not cancelled at the deadline". red-repair-3.
+  4. TestAFinishedCallWinsOverASimultaneousDeadline (the mutation-survivor test) -> finished call beats deadline
+     No prior RED. Fresh RED/GREEN: red-repair-4 (recheck branch) and red-repair-4b (post-select branch).
+- Found during the rerun, with its own RED/GREEN (red-repair-5):
+  A waiter could be stranded when time passed between reading the clock and registering its timer (a flake
+  that only a clock that does not tick can show). PRODUCTION CHANGE: one recheck of the clock after the timer is
+  registered (cache.go, await, 8 lines). Test TestWaiterIsNotStrandedByTimePassingBeforeItsTimerIsRegistered:
+  RED "waiter stranded..." -> GREEN. This is the only production code change in the cycle.
+- Tests tightened so a guard's removal fails on its intended assertion, not a poll timeout or hang:
+  TestFlightContextIsCancelledAtTheDeadline, TestLoaderSeesCancellationAtTheDeadline,
+  TestReplacementAtTheExactDeadline..., TestGoneFromAReplacedFlightStillEvicts, TestSoleWaiterCancelsTheCall,
+  TestTimedOutWaiterKeepsTheCallAlive, TestAnErrorReturnsEarlyButOtherCallsStillPublish.
+- New test: TestAFinishedCallWinsOverASimultaneousCancellation (the post-select guard's only coverage).
+
+CORRECTED TDD STATUS
+- RED-first with recorded evidence: ratelimit bucket (4 failures), upstream client (45), cache slice A (20),
+  cache slice B (4 failures, then the run hit the 100 s timeout), policies and verdict (compile-error RED).
+- NOT RED-first, recorded honestly:
+  * cache slice B: cache-B-red.txt stops at 4 failures; most slice-B tests (cancellation, Close, panics,
+    lingering waiters, timeout hook) have no individual RED from before the implementation. Their guards now
+    have behavioral failure evidence only through the mutation matrix (each guard removal fails a named assertion).
+  * corpus runner, model fuzz and stress test were written after the implementation (verification).
+  * the A1 guards above have fresh removal-RED/GREEN, not original pre-implementation RED.
+
+A2 - MUTATION (final code and tests; mutation-matrix.txt, mutation-run.log)
+- 41 mutants = the 39 originals + 2 added for the new recheck (see the matrix for the full list).
+  Per package (from the matrix): cache 25, ratelimit 5, upstream 11.
+- 41 compiled, 41 killed, 0 survived, 0 misapplied, 0 weak. Every kill names a test and an assertion message.
+  mutate.py now classifies a kill as weak if it rests on a poll timeout, hang, leak or build failure.
+- The originally reported survivor ("a finished call wins over a simultaneous deadline") is covered by
+  TestAFinishedCallWinsOverASimultaneousDeadline (recheck branch) and ...Cancellation (post-select branch).
+- Two kills are by a crash, which is the intended failure for containment mutants: "panic containment
+  removed" and "timeout hook panic not contained". The upstream transport-panic mutant is killed the same way.
+- source-sha256-at-final-matrix.txt matches the tree when the gates ran.
+
+A3 - GATES (gates.txt)
+- gofmt -l (3 packages): no files.   go vet ./...: rc 0, no output.   CGO_ENABLED=0 go build ./...: rc 0.
+- Focused: cache ok (51 top-level PASS, 0 FAIL), upstream ok (48, 0), ratelimit ok (13, 0). Total 112
+  top-level, 0 failures (fuzz seeds count as top-level).
+- Race: go test -race -count=10 on the 3 packages: all ok. Cache was also run -race -count=30 after the fix: ok.
+- Full: go test -count=1 ./... : 9 packages ok (cache, contract, hls, ratelimit, route, ssrf, text, upstream, views).
+- Leak check: cupNoLeak stack scan after Close+Wait (cache) and per-test (upstream); no dependency.
+
+BEHAVIOR / INTERFACES / RISKS - unchanged from the earlier report except:
+- await now rechecks the clock after registering its timer (a call that finished still wins).
+- Corpus expectations are still derived by reading the protected tests, never run against Python.
+- A loader that ignores its context still outlives its flight; Wait blocks on it.
+- The matrix reports the first failing test per mutant; other tests may also fail.
+
+SCOPE
+- Edits this cycle: internal/cache/{cache.go,deadline_test.go,testdata/mutate.py} and .swarm/evidence/T4/**.
+- go.mod and go.sum: no diff vs HEAD. views, protected Python, Nix, docs, other tests: not edited.
+- git status of modified/untracked paths equals the session-start list plus .swarm/evidence/.
+- No commit, no deploy. No subagents; background runs have exited.

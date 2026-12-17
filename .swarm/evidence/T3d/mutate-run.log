@@ -1,0 +1,19 @@
+T3d mutation matrix (scratch copies; real tree untouched)
+mutations: 198  compiled+killed: 182  equivalent (documented): 1  survived (unexplained): 10  compile/match failures: 5
+
+M17 COMPILE_FAIL title.go                 main region
+M22 SURVIVED   title.go                 final path accepts any region
+M31 COMPILE_FAIL title_parse.go           an overflowing number is an error, not Infinity
+M35 SURVIVED   title_parse.go           day accepts a wide character within ten
+M42 COMPILE_FAIL title_parse.go           a float season never equals
+M68 SURVIVED   title_parse.go           budget 0
+M79 SURVIVED   title_parse.go           title_id 0 is a library id
+M117 SURVIVED   title_side.go            an empty object is truthy
+M125 COMPILE_FAIL title_side.go            an empty string title_id is owned
+M136 SURVIVED   title_side.go            size 0
+M157 SURVIVED   title_build.go           known read from any spec
+M158 SURVIVED   title_build.go           Fit starts one item too high
+M169 SURVIVED   season.go                episode runtime 0
+M172 COMPILE_FAIL season.go                the file's season is not checked
+M176 SURVIVED   season.go                file size 0
+M190 EQUIVALENT season.go                count is the parsed length  [equivalent: the list is not cut before the first encoding, so the counts agree]

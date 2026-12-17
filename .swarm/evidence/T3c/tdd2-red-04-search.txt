@@ -1,0 +1,14 @@
+# holyarrs-tv-proxy-go/internal/views [holyarrs-tv-proxy-go/internal/views.test]
+internal/views/search_test.go:299:20: undefined: SearchResponse
+internal/views/search_test.go:321:21: undefined: Search
+internal/views/search_test.go:382:19: undefined: Search
+internal/views/search_test.go:396:18: undefined: Search
+internal/views/search_test.go:401:17: undefined: Search
+internal/views/search_test.go:409:21: undefined: Search
+internal/views/search_test.go:422:18: undefined: Search
+internal/views/search_test.go:428:20: undefined: Search
+internal/views/search_test.go:435:20: undefined: Search
+internal/views/search_test.go:440:20: undefined: Search
+internal/views/search_test.go:440:20: too many errors
+FAIL	holyarrs-tv-proxy-go/internal/views [build failed]
+FAIL

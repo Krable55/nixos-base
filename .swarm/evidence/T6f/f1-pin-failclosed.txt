@@ -1,0 +1,14 @@
+$ env -u PYTHON go test -count=1 -run TestDifferential ./difftest
+--- FAIL: TestDifferential (0.07s)
+    --- FAIL: TestDifferential/20261204 (0.01s)
+        harness_test.go:350: PYTHON must name the pinned oracle interpreter (Python 3.14.6)
+FAIL
+FAIL	holyarrs-tv-proxy-go/difftest	0.083s
+FAIL
+$ PYTHON=/usr/bin/python3 go test -count=1 -run TestDifferential ./difftest
+--- FAIL: TestDifferential (0.16s)
+    --- FAIL: TestDifferential/20261204 (0.12s)
+        harness_test.go:350: oracle interpreter is Python "3.9.6", want "3.14.6"
+FAIL
+FAIL	holyarrs-tv-proxy-go/difftest	0.174s
+FAIL

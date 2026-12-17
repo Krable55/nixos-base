@@ -1,0 +1,20 @@
+package text
+
+import (
+	"strings"
+	"testing"
+	"time"
+)
+
+func TestT8bScaling(t *testing.T) {
+	for _, n := range []int{10000, 20000, 40000, 80000, 160000, 320000, 640000, 1280000, 2 << 20} {
+		s := strings.Repeat("a", n)
+		nw := minDuration(3, func() { longToken(s) })
+		pub := minDuration(3, func() { Public(s, 400) })
+		old := "-"
+		if n <= 40000 {
+			old = minDuration(1, func() { oldLongToken(s) }).Round(time.Millisecond).String()
+		}
+		t.Logf("letters=%8d new longToken=%10v  Public=%10v  old longToken=%s", n, nw, pub, old)
+	}
+}

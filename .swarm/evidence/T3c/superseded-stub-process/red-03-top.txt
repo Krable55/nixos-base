@@ -1,0 +1,15 @@
+--- FAIL: TestSearchTopRanksExactNamesThenInterleaves (0.00s)
+    search_test.go:292: exact first, one per group, then interleave: [], want [movie:2 show:2 movie:1 show:1 movie:3 show:3]
+    search_test.go:292: without an exact name the groups alternate: [], want [movie:1 show:1 movie:2 show:2 movie:3]
+    search_test.go:292: an exact hit does not cost its group a turn: [], want [movie:2 movie:1 show:1 movie:3 show:2]
+    search_test.go:292: exact matching ignores case and surrounding space: [], want [movie:2 movie:1 show:1]
+    search_test.go:292: lowercase, not casefold: [], want [movie:1 show:1 movie:2]
+    search_test.go:292: the term's own space is ignored: [], want [movie:2 movie:1 show:1]
+    search_test.go:292: a show may be the only exact hit: [], want [show:2 movie:1 show:1 movie:2]
+    search_test.go:292: both exact: [], want [movie:2 show:1 movie:1 show:2]
+    search_test.go:292: six at most: [], want [movie:1 show:1 movie:2 show:2 movie:3 show:3]
+    search_test.go:292: an empty group: [], want [movie:1 movie:2 movie:3]
+    search_test.go:292: three letter lower-case i with dot: [], want [movie:1 show:1]
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/views	0.008s
+FAIL

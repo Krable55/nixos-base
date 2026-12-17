@@ -1,0 +1,53 @@
+--- FAIL: TestHLSOriginRefusesUnusableBaseURLsWithoutEchoingThem (0.00s)
+    origin_test.go:196: "": got &{0x10153cfa0}, <nil>; want ErrDestination
+    origin_test.go:196: "SENTINEL": got &{0x10153cfa0}, <nil>; want ErrDestination
+    origin_test.go:196: "ftp://SENTINEL.test/": got &{0x10153cfa0}, <nil>; want ErrDestination
+    origin_test.go:196: "http//SENTINEL.test": got &{0x10153cfa0}, <nil>; want ErrDestination
+    origin_test.go:196: "http:/SENTINEL.test": got &{0x10153cfa0}, <nil>; want ErrDestination
+    origin_test.go:196: "http://": got &{0x10153cfa0}, <nil>; want ErrDestination
+    origin_test.go:196: "http:///SENTINEL": got &{0x10153cfa0}, <nil>; want ErrDestination
+    origin_test.go:196: "http://user:SENTINEL@origin.test/": got &{0x10153cfa0}, <nil>; want ErrDestination
+    origin_test.go:196: "http://SENTINEL@origin.test/": got &{0x10153cfa0}, <nil>; want ErrDestination
+    origin_test.go:196: "http://origin.test/SENTINEL?q": got &{0x10153cfa0}, <nil>; want ErrDestination
+    origin_test.go:196: "http://origin.test/?": got &{0x10153cfa0}, <nil>; want ErrDestination
+    origin_test.go:196: "http://origin.test/#SENTINEL": got &{0x10153cfa0}, <nil>; want ErrDestination
+    origin_test.go:196: "http://origin.test:0/": got &{0x10153cfa0}, <nil>; want ErrDestination
+    origin_test.go:196: "http://origin.test:65536/": got &{0x10153cfa0}, <nil>; want ErrDestination
+    origin_test.go:196: "http://origin.test:99999999999999999999/": got &{0x10153cfa0}, <nil>; want ErrDestination
+    origin_test.go:196: "http://origin.test:SENTINEL/": got &{0x10153cfa0}, <nil>; want ErrDestination
+    origin_test.go:196: "http://origin.test:/": got &{0x10153cfa0}, <nil>; want ErrDestination
+    origin_test.go:196: "http://origin.test:+80/": got &{0x10153cfa0}, <nil>; want ErrDestination
+    origin_test.go:196: "http://SENTINEL origin.test/": got &{0x10153cfa0}, <nil>; want ErrDestination
+    origin_test.go:196: "http://origin.test/a b": got &{0x10153cfa0}, <nil>; want ErrDestination
+    origin_test.go:196: "http://origin.test/\x7f": got &{0x10153cfa0}, <nil>; want ErrDestination
+    origin_test.go:196: "http://origin.test/\x00": got &{0x10153cfa0}, <nil>; want ErrDestination
+    origin_test.go:196: "http://origin.test/é": got &{0x10153cfa0}, <nil>; want ErrDestination
+    origin_test.go:196: "http://origin.test\\SENTINEL": got &{0x10153cfa0}, <nil>; want ErrDestination
+    origin_test.go:196: "http://origin.test/a\\b": got &{0x10153cfa0}, <nil>; want ErrDestination
+    origin_test.go:196: "http://origin.test/../SENTINEL": got &{0x10153cfa0}, <nil>; want ErrDestination
+    origin_test.go:196: "http://origin.test/a/../b": got &{0x10153cfa0}, <nil>; want ErrDestination
+    origin_test.go:196: "http://origin.test/a/./b": got &{0x10153cfa0}, <nil>; want ErrDestination
+    origin_test.go:196: "http://origin.test/.": got &{0x10153cfa0}, <nil>; want ErrDestination
+    origin_test.go:196: "http://origin.test//SENTINEL": got &{0x10153cfa0}, <nil>; want ErrDestination
+    origin_test.go:196: "http://origin.test/a//b": got &{0x10153cfa0}, <nil>; want ErrDestination
+    origin_test.go:196: "http://origin.test/%2e%2e/SENTINEL": got &{0x10153cfa0}, <nil>; want ErrDestination
+    origin_test.go:196: "http://origin.test/a%2Fb": got &{0x10153cfa0}, <nil>; want ErrDestination
+    origin_test.go:196: "http://[fe80::1%25en0]/": got &{0x10153cfa0}, <nil>; want ErrDestination
+    origin_test.go:196: "http://[SENTINEL]/": got &{0x10153cfa0}, <nil>; want ErrDestination
+    origin_test.go:196: "http://[::1/": got &{0x10153cfa0}, <nil>; want ErrDestination
+    origin_test.go:196: "http://::1/": got &{0x10153cfa0}, <nil>; want ErrDestination
+    origin_test.go:196: "http://[127.0.0.1]/": got &{0x10153cfa0}, <nil>; want ErrDestination
+    origin_test.go:196: "http://orig_in.test%00/": got &{0x10153cfa0}, <nil>; want ErrDestination
+    origin_test.go:196: "http://origin.test:80:80/": got &{0x10153cfa0}, <nil>; want ErrDestination
+    origin_test.go:196: "http://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/": got &{0x10153cfa0}, <nil>; want ErrDestination
+    origin_test.go:196: "http://origin..test/": got &{0x10153cfa0}, <nil>; want ErrDestination
+    origin_test.go:196: "http://.origin.test/": got &{0x10153cfa0}, <nil>; want ErrDestination
+    origin_test.go:196: "http://-origin.test/": got &{0x10153cfa0}, <nil>; want ErrDestination
+    origin_test.go:196: "http://origin.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": got &{0x10153cfa0}, <nil>; want ErrDestination
+--- FAIL: TestHLSOriginNeedsAKeyReaderAndADialer (0.00s)
+    origin_test.go:214: neither: got &{0x10153cfa0}, <nil>; want config refusal
+    origin_test.go:214: no key: got &{0x10153cfa0}, <nil>; want config refusal
+    origin_test.go:214: no dial: got &{0x10153cfa0}, <nil>; want config refusal
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/media/transport	0.009s
+FAIL

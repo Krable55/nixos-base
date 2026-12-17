@@ -1,0 +1,2 @@
+mutants 133 {'survived': 1, 'killed': 131, 'nocompile': 1}
+SURVIVED answer.go:21 return cache.Forever -> return 5 * second

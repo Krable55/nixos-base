@@ -1,0 +1,27 @@
+== gofmt -l (empty = clean)
+== go vet
+vet-ok
+== CGO_ENABLED=0 go build ./...
+build-ok
+== go test -race -count=3 ./internal/catalog
+ok  	holyarrs-tv-proxy-go/internal/catalog	76.790s
+== go test -count=1 -v ./internal/catalog
+pass 64 fail 0
+    differential_test.go:198: seed 7701 (python 3.11.9): 500 scenarios, 4884 requests equal, statuses map[200:4309 400:371 404:10 429:26 503:168]
+== go test -count=1 ./... (whole module)
+ok  	holyarrs-tv-proxy-go/internal/cache	0.351s
+ok  	holyarrs-tv-proxy-go/internal/catalog	2.319s
+ok  	holyarrs-tv-proxy-go/internal/contract	0.010s
+ok  	holyarrs-tv-proxy-go/internal/hls	0.452s
+ok  	holyarrs-tv-proxy-go/internal/media/relay	0.104s
+ok  	holyarrs-tv-proxy-go/internal/media/source	1.633s
+ok  	holyarrs-tv-proxy-go/internal/media/stream	0.497s
+ok  	holyarrs-tv-proxy-go/internal/media/token	0.182s
+ok  	holyarrs-tv-proxy-go/internal/media/transport	6.023s
+ok  	holyarrs-tv-proxy-go/internal/ratelimit	0.011s
+ok  	holyarrs-tv-proxy-go/internal/route	0.014s
+ok  	holyarrs-tv-proxy-go/internal/ssrf	0.024s
+ok  	holyarrs-tv-proxy-go/internal/text	0.012s
+ok  	holyarrs-tv-proxy-go/internal/upstream	0.456s
+ok  	holyarrs-tv-proxy-go/internal/views	82.850s
+== fuzz FuzzLoader 45s (earlier run in fuzz-run.txt)

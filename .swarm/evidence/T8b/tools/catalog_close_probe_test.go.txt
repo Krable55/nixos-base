@@ -1,0 +1,26 @@
+package catalog
+
+import (
+	"context"
+	"strings"
+	"testing"
+	"time"
+
+	"holyarrs-tv-proxy-go/internal/cache"
+	"holyarrs-tv-proxy-go/internal/text"
+)
+
+// A loader that is CPU-bound in the privacy filter ignores its context: the waiter times out
+// at the flight deadline, but Close+Wait (what Server.Shutdown runs) blocks until it ends.
+func TestT8CloseWaitsForCPUBoundParse(t *testing.T) {
+	c := cache.New[any](cache.Config{Policy: cache.Policy{Fresh: time.Second, Stale: time.Second, Timeout: 200 * time.Millisecond}})
+	long := strings.Repeat("a", 2<<20)
+	load := func(ctx context.Context) (any, error) { return text.Public(long, 400), nil }
+	t0 := time.Now()
+	_, err := c.Get(context.Background(), []cache.Item[any]{{Key: "k", Load: load}}, cache.Forever)
+	t.Logf("Get returned after %v (err=%v): the waiter left at the flight deadline", time.Since(t0), err)
+	t1 := time.Now()
+	c.Close()
+	c.Wait()
+	t.Logf("Close+Wait returned after %v: bounded only by the parse, not by any timeout", time.Since(t1))
+}

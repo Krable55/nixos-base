@@ -1,0 +1,10 @@
+=== RUN   TestTitleAnswersCarryNothingTheContractDoesNotName
+--- PASS: TestTitleAnswersCarryNothingTheContractDoesNotName (0.00s)
+=== RUN   TestTitleFreeTextNeverCarriesPrivateTextOrMarkup
+--- PASS: TestTitleFreeTextNeverCarriesPrivateTextOrMarkup (0.62s)
+=== RUN   TestTitleErrorsNeverEchoWhatWasAsked
+--- PASS: TestTitleErrorsNeverEchoWhatWasAsked (0.00s)
+=== RUN   TestTitleHasNoFieldThatCouldHoldAYouTubeKeyOrAFormattableSecret
+--- PASS: TestTitleHasNoFieldThatCouldHoldAYouTubeKeyOrAFormattableSecret (0.00s)
+PASS
+ok  	holyarrs-tv-proxy-go/internal/views	0.632s

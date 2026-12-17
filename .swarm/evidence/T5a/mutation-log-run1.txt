@@ -1,0 +1,129 @@
+A1 KILLED --- FAIL: TestAllowanceTakeGrantsAtMostWhatIsLeft (0.00s)
+A2 KILLED --- FAIL: TestAllowanceTakeGrantsAtMostWhatIsLeft (0.00s)
+A3 KILLED --- FAIL: TestAllowanceTakeGrantsAtMostWhatIsLeft (0.00s)
+A4 KILLED --- FAIL: TestAllowanceTakeGrantsAtMostWhatIsLeft (0.00s)
+A5 SURVIVED 
+A6 KILLED --- FAIL: TestAllowanceIgnoresNegativeAndNeverExceedsTheCap (0.00s)
+A7 KILLED --- FAIL: TestAllowanceStartsAt256MiB (0.00s)
+A8 KILLED --- FAIL: TestAllowanceStartsAt256MiB (0.00s)
+A9 KILLED WARNING: DATA RACE
+A10 SURVIVED 
+A11 KILLED WARNING: DATA RACE
+A12 SURVIVED 
+C1 KILLED --- FAIL: TestLifecycleUnderContentionKeepsEveryInvariant (0.06s)
+C2 KILLED --- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.38s)
+C3 KILLED --- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.47s)
+C4 KILLED --- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.55s)
+C5 KILLED --- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.54s)
+C6 KILLED --- FAIL: TestLifecycleUnderContentionKeepsEveryInvariant (0.12s)
+C7 KILLED --- FAIL: TestLifecycleUnderContentionKeepsEveryInvariant (0.05s)
+N1 KILLED --- FAIL: TestNewRequiresBothClocks (0.00s)
+N2 INVALID
+N3 BAD_PATTERN 2
+K1 KILLED --- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.77s)
+K2 KILLED --- FAIL: TestMatchesProtectedPythonTokensStateMachine (1.55s)
+K3 KILLED --- FAIL: TestMatchesProtectedPythonTokensStateMachine (1.62s)
+K4 KILLED --- FAIL: TestMatchesProtectedPythonTokensStateMachine (2.42s)
+K5 KILLED --- FAIL: TestMatchesProtectedPythonTokensStateMachine (1.21s)
+K6 KILLED --- FAIL: TestMatchesProtectedPythonTokensStateMachine (2.17s)
+G1 KILLED --- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.77s)
+G2 KILLED --- FAIL: TestLifecycleUnderContentionKeepsEveryInvariant (0.17s)
+G3 KILLED --- FAIL: TestLifecycleUnderContentionKeepsEveryInvariant (0.19s)
+G4 KILLED --- FAIL: TestGetComparesInConstantTime (0.00s)
+G5 KILLED --- FAIL: TestAnEmptyTableNeverAnswersEvenWithANegativeClock (0.00s)
+G6 KILLED --- FAIL: TestLifecycleUnderContentionKeepsEveryInvariant (0.03s)
+G7 KILLED --- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.96s)
+G8 KILLED --- FAIL: TestGetHonoursTheExactDeadline (0.00s)
+F1 KILLED --- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.58s)
+F2 KILLED --- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.89s)
+F3 KILLED --- FAIL: TestFloorSecondsRoundsTowardNegativeInfinity (0.00s)
+F4 KILLED --- FAIL: TestFloorSecondsRoundsTowardNegativeInfinity (0.00s)
+R1 KILLED --- FAIL: TestAnEmptyTableNeverAnswersEvenWithANegativeClock (0.00s)
+R2 KILLED --- FAIL: TestARevokedTitleGetsANewTokenNotItsOld (0.00s)
+R3 KILLED --- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.52s)
+R4 KILLED --- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.95s)
+R5 KILLED --- FAIL: TestReuseBoundaryIsExactToTheNanosecond (0.00s)
+R6 KILLED --- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.89s)
+H1 KILLED --- FAIL: TestNoHoldSucceedsAfterCloseReturns (0.06s)
+H2 KILLED --- FAIL: TestNoHoldSucceedsAfterCloseReturns (0.09s)
+H3 KILLED --- FAIL: TestLifecycleUnderContentionKeepsEveryInvariant (0.05s)
+H4 KILLED --- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.38s)
+H5 INVALID
+H6 KILLED --- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.38s)
+H7 KILLED --- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.39s)
+H8 KILLED --- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.67s)
+H9 KILLED --- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.81s)
+H10 KILLED --- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.56s)
+H11 KILLED --- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.92s)
+H12 KILLED --- FAIL: TestMatchesProtectedPythonTokensStateMachine (1.35s)
+H13 KILLED --- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.56s)
+H14 KILLED --- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.44s)
+H15 KILLED --- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.52s)
+H16 KILLED --- FAIL: TestLifecycleUnderContentionKeepsEveryInvariant (0.02s)
+H17 SURVIVED 
+H18 KILLED --- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.38s)
+H19 KILLED --- FAIL: TestEntropyFailureFailsClosedAndLeavesTheTableUnchanged (0.00s)
+H20 KILLED panic: test timed out after 2m0s
+H21 KILLED panic: test timed out after 2m0s
+H22 KILLED panic: test timed out after 2m0s
+H23 KILLED panic: close of nil channel
+H24 KILLED --- FAIL: TestLifecycleUnderContentionKeepsEveryInvariant (0.05s)
+H25 KILLED --- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.39s)
+H26 KILLED --- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.38s)
+H27 KILLED --- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.38s)
+H28 SURVIVED 
+H29 KILLED --- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.38s)
+H30 KILLED --- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.39s)
+H31 KILLED panic: runtime error: invalid memory address or nil pointer dereference
+H32 KILLED --- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.39s)
+H33 KILLED --- FAIL: TestShortReadWithoutErrorIsCompleted (0.00s)
+V1 KILLED panic: close of closed channel
+V2 KILLED panic: close of nil channel
+V3 KILLED panic: test timed out after 2m0s
+V4 KILLED --- FAIL: TestTheTableDropsRevokedMaterial (0.00s)
+V5 KILLED panic: close of closed channel
+V6 KILLED --- FAIL: TestLifecycleUnderContentionKeepsEveryInvariant (0.04s)
+V7 KILLED --- FAIL: TestARevokeRaceWithReuseNeverResurrects (0.00s)
+V8 KILLED --- FAIL: TestAnEmptyTableNeverAnswersEvenWithANegativeClock (0.00s)
+V9 KILLED --- FAIL: TestRevokeStopsNewUseOfExactlyThatToken (0.00s)
+V10 KILLED --- FAIL: TestRevokingAnExpiredTokenReportsFalseButStillSignalsIt (0.00s)
+V11 KILLED --- FAIL: TestARevokeRaceWithReuseNeverResurrects (0.00s)
+V12 INVALID
+V13 KILLED --- FAIL: TestRevokeAll (0.00s)
+V14 KILLED --- FAIL: TestLifecycleUnderContentionKeepsEveryInvariant (0.03s)
+V15 KILLED --- FAIL: TestNoHoldSucceedsAfterCloseReturns (0.01s)
+V16 KILLED WARNING: DATA RACE
+V17 KILLED WARNING: DATA RACE
+V18 KILLED WARNING: DATA RACE
+V19 KILLED WARNING: DATA RACE
+V20 KILLED WARNING: DATA RACE
+V21 KILLED WARNING: DATA RACE
+E1 KILLED --- FAIL: TestLifecycleUnderContentionKeepsEveryInvariant (0.03s)
+E2 KILLED --- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.41s)
+E3 KILLED --- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.39s)
+E4 KILLED --- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.39s)
+E5 KILLED --- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.37s)
+E6 KILLED --- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.38s)
+E7 KILLED panic: runtime error: invalid memory address or nil pointer dereference
+E8 KILLED --- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.39s)
+E9 KILLED panic: test timed out after 2m0s
+E10 KILLED --- FAIL: TestNothingPrintsAnEntrysPrivateMaterial (0.00s)
+E11 SURVIVED 
+E12 SURVIVED 
+E13 KILLED --- FAIL: TestNoEncoderOrLoggerRevealsAnEntry (0.00s)
+E14 KILLED --- FAIL: TestNoEncoderOrLoggerRevealsAnEntry (0.00s)
+E15 SURVIVED 
+E16 KILLED --- FAIL: TestNothingPrintsAnEntrysPrivateMaterial (0.00s)
+E17 SURVIVED 
+E18 SURVIVED 
+E19 SURVIVED 
+E20 SURVIVED 
+E21 SURVIVED 
+E22 SURVIVED 
+E23 INVALID
+E24 KILLED --- FAIL: TestErrorMessagesAreFixedAndDistinct (0.00s)
+E25 KILLED --- FAIL: TestErrorMessagesAreFixedAndDistinct (0.00s)
+E26 SURVIVED 
+E27 INVALID
+SUMMARY {"KILLED": 106, "SURVIVED": 15, "INVALID": 5, "BAD_PATTERN": 1} total 127
+python3 -I -B .swarm/evidence/T5a/mutate.py  "$SCR"  242.38s user 80.24s system 34% cpu 15:42.46 total

@@ -1,0 +1,8 @@
+# holyarrs-tv-proxy-go/internal/views [holyarrs-tv-proxy-go/internal/views.test]
+internal/views/downloads_fit_test.go:63:25: undefined: buildDownloads
+internal/views/downloads_fit_test.go:67:19: undefined: buildDownloads
+internal/views/downloads_fit_test.go:71:25: undefined: buildDownloads
+internal/views/downloads_fit_test.go:86:25: undefined: buildDownloads
+internal/views/downloads_fit_test.go:95:16: undefined: buildDownloads
+internal/views/downloads_fit_test.go:99:17: undefined: buildDownloads
+FAIL	holyarrs-tv-proxy-go/internal/views [build failed]

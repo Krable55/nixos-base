@@ -1,0 +1,92 @@
+T5c1 go-media-source - report
+Model: Sonnet 5.5 (claude-sonnet-5-5), Claude Code CLI
+Date: 2026-12-04
+
+SCOPE
+Edited only packages/holyarrs-tv-proxy-go/internal/media/source/** and .swarm/evidence/T5c1/**.
+go.mod/go.sum, other Go packages, protected Python/tests, Nix, docs untouched. No commit, no deploy.
+Protected files (media.py, hls.py, test_media.py, test_preview.py, test_hls.py, go.mod, go.sum) re-hashed after
+all runs: identical (protected-sha-before.txt vs protected-sha-after.txt). The other dirty files in `git status`
+predate this task. Python oracle ran with `python3 -I -B`.
+
+FILES (production)  stamp.go (RFC 3339 expiry), preview.go (ParsePreview, caps, Python-JSON quirks, narrow),
+  state.go (OfferHLS, immutable State, WithPlaylist, Route, SegmentKeys), request.go (private upstream request),
+  bridge.go (token.Source bridge, V1Source, ParseV1), redact.go (fixed-marker formatting), errors.go (Refused, ErrNotFound)
+FILES (tests)  stamp/preview/state/bridge/privacy/survivors/fuzz/differential/purity/helpers _test.go,
+  testdata/{master,master-dubbed,video,audio}.m3u8 (copies of the protected fixtures), testdata/corpus.json.gz (3.7 MB, from oracle.py)
+FILES (evidence)  red-*/green-* outputs, oracle.py, oracle-stats.json, mutate.py, mutation-results-run{1-initial,2,3,3b}.json,
+  mutation-log-*.txt, differential-run1.txt, fuzz-run.txt, gates.txt, protected-sha-*.txt, report.txt
+
+RED / GREEN (test written and run before production code in every slice)
+  1 stamp      red-1-stamp.txt (undefined: parseStamp)            -> green-1-stamp.txt
+  2 preview    red-2-preview.txt (undefined: ParsePreview, MaxURL) -> green-2-preview.txt
+  3 state      red-3-state.txt (undefined: State, OfferHLS, ...)   -> green-3-state.txt
+  4 bridge     red-4-bridge.txt (undefined: Preview.Source, V1Source) -> green-4-bridge.txt
+  5 ParseV1    red-5-parsev1.txt (undefined: ParseV1)              -> differential-run1.txt
+  RED here is a compile failure on undefined symbols: no stub was written first. A GREEN run reported mistakes in my own
+  test constants, never in production code, and I fixed the tests: two bad timestamp expectations, a float literal
+  that Go's json writes as an int, a big-int landscape ratio, a reference that resolved to token/token, and a
+  segment count that tripped the duration cap first. Mutation survivors then led to removing redundant production
+  code and adding tests (see MUTATION).
+
+DIFFERENTIAL (oracle.py drives unchanged media.sources/stream/offer_hls and the real HlsRelay.route)
+  sources: 6079 bodies: 3251 accepted + 2827 refused matched, including v1 media.stream (503 before 404).
+  hls: 3341 master/media sequences: 2239 offers, 1095 refusals, 7 oversize masters; route results over those
+  sequences: 10368 error (404/502), 2060 nomatch, 2647 reply, 1808 segment. Includes stale lookups (segment before
+  its playlist is read), silent variants, init segments, traversal and mixed-origin references, failed loads.
+  Intended stricter-than-Python divergences (each asserted in the test, not skipped): JSON nesting > 32 (MaxDepth),
+  host > 253 bytes (internal/ssrf), playlists/preview bodies > 64 KiB (Python has no cap here), second read of one track.
+PRIVACY  fmt (%v %+v %#v %s %q %x %X %d, width/precision, Sprint/Sprintln), json, slog JSON/text on Preview, State, Request,
+  Action and containers; every error from hostile inputs; every local playlist in the corpus scanned for the stream token,
+  "seg/", "api/v1", "http", "googlevideo", "../".
+FUZZ  FuzzParsePreview, FuzzStateFlow, FuzzRouteName: 25 s each before the refactor, 20 s each after: no failures
+  (~0.9M / 1.0M / 6.7M execs; fuzz-run.txt is the post-refactor run). Invariants: fixed reasons only, upstream paths confined
+  to the stream and alphabet, local playlist lines allow-listed, keys in plan, no state mutation, determinism.
+
+MUTATION (scratch copy of the module; the real tree is never touched)
+  Run 1 (initial): 503 mutants: 331 killed, 86 survived, 86 compile-invalid (listed in mutation-results-run1-initial.json).
+    Survivors showed weak boundary tests (written against the constants), unreachable error branches, dead code and
+    redundant checks. Fixes: literal-number boundary tests, zero-value/Request-field/direct String tests, render master once at
+    offer time, drop trackNames, one read-back comparison in parseStamp, str()/scan() simplified.
+  Run 3 (final): 445 mutants: 347 killed, 83 compile-invalid, 14 survived, 1 stale hand pattern (re-run as 3b: killed).
+    Every valid mutant compiles and the 14 survivors are the equivalents documented below.
+  EQUIVALENT mutants (no observable behaviour change):
+    H-master-end, H-stamp-end        `$` vs `\z`: Go's `$` without (?m) only matches at end of text.
+    H-master-rx                      allowing a 5th digit in the segment name: Route bounds-checks against <= 1000 segments.
+    H-route-body-copy                `[]byte(s + "")` equals `[]byte(s)`.
+    H-str-raw0                       JSON null decodes to "" and every caller refuses "".
+    H-unterminated                   unterminated string still fails json.Unmarshal.
+    preview.go:113 delete            "-Infinity" arm: the '-' is dropped and the next iteration rewrites "Infinity" to null: same output.
+    preview.go:125 delete            str(): the failed Unmarshal leaves s == "".
+    preview.go:158 delete            Unmarshal error: value stays a nil map, then "type" is missing -> 503.
+    state.go:28,29 [3]               extra unused array slot.
+    state.go:56 return 1,false       index ignored when ok is false.
+    state.go:82 delete               unreachable: hls.Master cannot fail for a choice Select returned.
+    state.go:173 iota+2              Kind numbering (zero-not-a-kind is tested; other offsets are cosmetic).
+
+API HANDOFF FOR T5c3 (package source)
+  ParsePreview(body) (Preview, error)       *token.Error{503} for any unusable body; Preview opaque, redacted
+    Preview: MP4URL() Expires() Audio() Narrow() Master() (path, ok)
+    Preview.Source(*State) token.Source       HLS stays a nil interface for a nil *State
+    Preview.V1Source() / ParseV1(body)        v1 contract: 503 then 404 (Python media.stream)
+  OfferHLS(masterPath, body) (*State, error)  *Refused{Reason} (fixed text); nil *State is a title without HLS
+    State: Width() Height() Audio() SeparateAudio() Master() SegmentKeys(track)
+    State.WithPlaylist(track, body) (*State, error)   new immutable State; the old one is unchanged; a track loads once
+    State.Route(name) (Action, error)         ErrNotFound -> 404; Action.Kind = Master | Playlist | LoadPlaylist | Segment
+    Action{Kind, Track, Body, Fetch Request}  Request: Path() Track() Init() Index() Key(); redacted
+  Flow for a playlist name: Route -> LoadPlaylist -> fetch Fetch.Path() -> WithPlaylist -> swap the State -> Route again
+  (Python route(): load failure/refusal is 502). Segment: Fetch.Path() is the upstream request, Track picks the type sent.
+  T5c3 owns the per-track lock/semaphores and the swap of the State (State is immutable; token.Entry.HLS is set once by Hold).
+  Python's Choice.audio is always True and so is State.Audio() for any offered state (the codecs demand AAC).
+
+GATES (gates.txt)  gofmt clean; go vet ok; go test ok (focused); go test -race ok (28.6 s);
+  CGO_ENABLED=0 go build ok; direct package imports are pure (purity test; the only net dependency is net/netip via ssrf);
+  hls, ssrf, media/token tests still pass.
+
+GAPS / RISKS
+  - Differential covers semantics, not byte identity of Python log lines (Python logs, Go returns fixed reasons).
+  - JSON nesting between 33 and ~990 is refused by Go and accepted by Python (documented, asserted).
+  - parse differences in internal/ssrf or internal/hls would show up here but are not fixed here (out of scope);
+    none found beyond the 253-byte host cap.
+  - Segment content-type selection and response validation belong to T5c2; not ported.
+  - Descendant processes: none left running (mutation/fuzz runs completed).

@@ -1,0 +1,8 @@
+fuzz: elapsed: 33s, execs: 870895 (0/sec), new interesting: 308 (total: 315)
+fuzz: elapsed: 36s, execs: 870895 (0/sec), new interesting: 308 (total: 315)
+fuzz: elapsed: 39s, execs: 870895 (0/sec), new interesting: 308 (total: 315)
+fuzz: elapsed: 42s, execs: 870895 (0/sec), new interesting: 308 (total: 315)
+fuzz: elapsed: 45s, execs: 1447306 (192226/sec), new interesting: 309 (total: 316)
+fuzz: elapsed: 46s, execs: 1447306 (0/sec), new interesting: 309 (total: 316)
+PASS
+ok  	holyarrs-tv-proxy-go/internal/catalog	46.030s

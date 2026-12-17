@@ -1,0 +1,29 @@
+$ tests/pi4-tracked-source.sh
+== pi4-holyarrs-tv-proxy
+warning: Git tree '/Users/kyle/Desktop/nixos-base' has uncommitted changes
+evaluation warning: 'system' has been renamed to/replaced by 'stdenv.hostPlatform.system'
+evaluation warning: 'system' has been renamed to/replaced by 'stdenv.hostPlatform.system'
+evaluation warning: 'system' has been renamed to/replaced by 'stdenv.hostPlatform.system'
+evaluation warning: 'system' has been renamed to/replaced by 'stdenv.hostPlatform.system'
+evaluation warning: 'system' has been renamed to/replaced by 'stdenv.hostPlatform.system'
+evaluation warning: 'system' has been renamed to/replaced by 'stdenv.hostPlatform.system'
+evaluation warning: 'system' has been renamed to/replaced by 'stdenv.hostPlatform.system'
+evaluation warning: 'system' has been renamed to/replaced by 'stdenv.hostPlatform.system'
+evaluation warning: 'system' has been renamed to/replaced by 'stdenv.hostPlatform.system'
+true
+
+== pi4-holyarrs-tv-proxy-deploy
+warning: Git tree '/Users/kyle/Desktop/nixos-base' has uncommitted changes
+evaluation warning: 'system' has been renamed to/replaced by 'stdenv.hostPlatform.system'
+evaluation warning: 'system' has been renamed to/replaced by 'stdenv.hostPlatform.system'
+true
+
+== pi4-couch-tv
+warning: Git tree '/Users/kyle/Desktop/nixos-base' has uncommitted changes
+evaluation warning: 'system' has been renamed to/replaced by 'stdenv.hostPlatform.system'
+evaluation warning: 'system' has been renamed to/replaced by 'stdenv.hostPlatform.system'
+evaluation warning: 'system' has been renamed to/replaced by 'stdenv.hostPlatform.system'
+{"image":true,"runtime":true}
+
+PASS untracked sentinel excluded
+rc=0

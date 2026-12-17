@@ -1,0 +1,5 @@
+$ gofmt -l internal/views
+$ go vet ./internal/views
+vet-ok
+$ go test ./internal/views -count=1
+ok  	holyarrs-tv-proxy-go/internal/views	15.752s

@@ -1,0 +1,27 @@
+--- FAIL: TestMP4Relays (0.00s)
+    mp4_test.go:38: relay: upstream
+--- FAIL: TestMP4AdmissionOrder (0.00s)
+    mp4_test.go:87: unknown token: relay: upstream, want 404
+    mp4_test.go:87: empty token: relay: upstream, want 404
+    mp4_test.go:87: bad token beats bad range: relay: upstream, want 404
+    mp4_test.go:87: reversed range: relay: upstream, want 416
+    mp4_test.go:87: two ranges: relay: upstream, want 416
+    mp4_test.go:87: multi range: relay: upstream, want 416
+    mp4_test.go:87: suffix range: relay: upstream, want 416
+    mp4_test.go:97: relay: upstream relay: upstream
+--- FAIL: TestMP4HLSOnlyTokenHasNoMP4 (0.00s)
+    mp4_test.go:127: got relay: upstream
+--- FAIL: TestMP4UpstreamFailures (0.00s)
+    mp4_test.go:166: dial: relay: upstream
+    mp4_test.go:166: redirects: relay: upstream
+    mp4_test.go:166: html: relay: upstream
+    mp4_test.go:166: status 403: relay: upstream
+    mp4_test.go:166: gzip: relay: upstream
+    mp4_test.go:166: answer with error: relay: upstream
+--- FAIL: TestMP4CallerLeavesDuringOpen (0.00s)
+    mp4_test.go:193: got relay: upstream
+--- FAIL: TestMP4RevokedDuringOpen (0.00s)
+    mp4_test.go:214: got relay: upstream
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/media/relay	0.013s
+FAIL

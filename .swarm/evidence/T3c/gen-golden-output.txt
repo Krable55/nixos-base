@@ -1,0 +1,2 @@
+cases: 1436 terms: 8029 pub: 8000 top: 1500
+rejected: 406 errors: 0 trimmed: 143

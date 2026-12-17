@@ -1,0 +1,14 @@
+# holyarrs-tv-proxy-go/internal/views [holyarrs-tv-proxy-go/internal/views.test]
+internal/views/title_spec_test.go:11:17: undefined: TitleLabeler
+internal/views/title_spec_test.go:11:39: undefined: NewTitleLabeler
+internal/views/title_spec_test.go:29:10: undefined: NewTitleLabeler
+internal/views/title_spec_test.go:45:11: undefined: NewTitleLabeler
+internal/views/title_spec_test.go:60:19: undefined: ErrBadKind
+internal/views/title_spec_test.go:61:22: undefined: ErrBadKind
+internal/views/title_spec_test.go:62:17: undefined: ErrBadID
+internal/views/title_spec_test.go:63:36: undefined: ErrBadID
+internal/views/title_spec_test.go:64:23: undefined: ErrBadID
+internal/views/title_spec_test.go:66:19: undefined: TitlePage
+internal/views/title_spec_test.go:66:19: too many errors
+FAIL	holyarrs-tv-proxy-go/internal/views [build failed]
+FAIL

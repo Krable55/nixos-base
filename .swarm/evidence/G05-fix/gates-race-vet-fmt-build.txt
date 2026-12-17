@@ -1,0 +1,15 @@
+## race catalog
+ok  	holyarrs-tv-proxy-go/internal/catalog	29.321s
+exit 0
+## race G05 x3
+ok  	holyarrs-tv-proxy-go/internal/catalog	2.663s
+ok  	holyarrs-tv-proxy-go/internal/views	1.196s
+## vet
+vet exit 0
+## gofmt -l
+(end gofmt)
+## build native pure
+exit 0
+## build linux/arm64 pure
+exit 0
+go version go1.26.1 darwin/arm64

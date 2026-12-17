@@ -1,0 +1,79 @@
+T6g — FuzzBnewPopularPlain crasher eda1660dae78302c (from T6d B1)
+Date 2026-12-04. go1.26.1 darwin/arm64. PYTHON=/nix/store/llk2h8rxqzv7zh53bi413ffibjrxskxw-python3-3.14.6/bin/python3
+No commit, no deploy.
+
+VERDICT: RESOLVED by keeping Python parity and correcting the fuzz invariant (user decision, see DECISION).
+popular.go is UNCHANGED: Go already matches the Python oracle byte for byte.
+
+FINDING (premise of the task was wrong)
+  T6d assumed a Go ordering bug. The unchanged Python oracle (newpop.NewPopular.plain + proxy.plain_text, run with -I -B)
+  ALSO returns "0  0" for plain("0&#X81 0", 9).
+  Mechanism, identical in both implementations:
+    1. html.unescape("&#X81") -> U+0081 (Python's HTML5 invalid-charref table keeps 0x81, 0x8d, 0x8f, 0x90, 0x9d as C1
+       controls; every other 0x80-0x9f maps to a printable character, and 0x01-0x08, 0x0b, 0x0e-0x1f, 0x7f vanish).
+    2. " ".join(text.split()) folds whitespace; U+0081 is not whitespace, so it survives the fold.
+    3. plain_text turns each Cc character into " " AFTER the fold -> runs of 2+ spaces.
+  Probe: 29 inputs x 4 limits = 116 rows (C0, C1, &#13; &#0; &#x85; &Tab; nested &amp;#x81;, entity-spelled tags, raw controls).
+    Python: raw/python-oracle.json (made by raw/oracle.py). Go vs Python: 0 differences (raw/go-vs-python-current.txt).
+  Sibling paths in views: popularFold is the only whitespace-folding text path (grep FieldsFunc/Fields/Join). Every other
+    view uses text.Public/PlainText with no fold, and no other fuzz target asserts "no double space". Nothing else is affected.
+
+DECISION
+  I presented three options (keep parity and fix the test / fix Go and diverge from Python / report only).
+  The user chose "Keep parity, fix test". That overrides the brief's "not the fuzz invariant", which had assumed a Go defect.
+
+CHANGES (exactly 2 files; raw/gotree-diff-vs-T6d.txt)
+  internal/views/browse_fuzz_test.go:309  invariant narrowed from
+      strings.Contains(out, "  ")
+    to
+      strings.Contains(out, "  ") && !popularControlSpaced(s)
+    popularControlSpaced(s) = popularFold(s) still contains a Cc rune, the only way Python can produce two adjacent spaces.
+  internal/views/popular_controls_test.go (new)
+    TestPopularPlainControlReferencesMatchPython: 33 rows pinned from the Python oracle (all limit-9 rows, plus the limit-3
+      rows that hold 81), including {"0&#X81 0", 9, "0  0"}.
+    TestPopularPlainT6dCorpusEntryIsKept: asserts the corpus file's exact bytes and its Python answer.
+    TestPopularControlSpaced: the helper itself (true for C1 references and nested ones; false for "a  b", raw \x81,
+      &#x85;, &#13;).
+
+CORPUS ENTRY (bytes not lost)
+  testdata/fuzz/FuzzBnewPopularPlain/eda1660dae78302c is KEPT IN PLACE, unchanged
+    (sha256 eda1660dae78302ca66f2322177455d441ce7e83a579b5a7880b110bff16abc3, same as the T6d crashers/ copy).
+  Change of status: it was a failing crasher; it is now a passing seed in the regular seed corpus that replays on every
+    `go test`, and a deterministic test (TestPopularPlainT6dCorpusEntryIsKept) checks its bytes.
+  Extra copy: .swarm/evidence/T6g/corpus/eda1660dae78302c.
+
+TDD
+  RED   raw/red-replay.txt: go test -run 'FuzzBnewPopularPlain/eda1660dae78302c' -> FAIL popularPlain("0&#X81 0", 9) = "0  0".
+  Characterization tests passed before the invariant change (raw/regression-green-before-invariant.txt), as expected for
+        tests that pin existing parity behaviour; their RED is shown by the mutations below.
+  GREEN raw/green-focused.txt: all seeds, the corpus entry and the 3 new tests PASS.
+
+VERIFICATION (all PASS)
+  Fuzz FuzzBnewPopularPlain 60 s: PASS (raw/fuzz-FuzzBnewPopularPlain-60s.txt).
+  All 13 view fuzz targets 20 s each, one at a time: 13/13 exit 0 (raw/fuzz-summary.txt, raw/fuzz-*-20s.txt).
+    No new crasher written; the testdata/fuzz tree is identical before and after (raw/fuzz-corpus-{before,after}.sha256).
+  View differentials (raw/view-differentials.txt):
+    PopularPlainText 18686 strings, 18577 identical, 109 fail-closed (unchanged class); NewPopular 955 cases / 1933 ops.
+  Race -count=3 on the focused tests + both popular differentials: PASS 423 s, no DATA RACE (raw/race-focused.txt).
+    The full views package under race was not run: T6d S1 measured it at more than 25 min.
+  Full module, PYTHON pinned, -count=1 ./...: exit 0, every package ok (raw/full-module.txt).
+  gofmt -l empty; go vet ./... clean; CGO_ENABLED=0 go build ./... ok; static linux/arm64 build: ELF aarch64, statically linked,
+    stripped (raw/vet-gofmt-build.txt; binary built in scratch and deleted).
+  Mutation checks, in a scratch copy of the module (raw/mutations.txt), 6/6 KILLED:
+    M1 strip controls before folding (the Go-only "fix")   -> TestPopularPlainControlReferencesMatchPython
+    M2 revert the invariant                               -> FuzzBnewPopularPlain (corpus entry)
+    M3 popularControlSpaced always true                   -> TestPopularControlSpaced
+    M4 0x81 reference vanishes                            -> TestDifferentialAgainstPythonPopularPlainText (+ new test)
+    M5 C1 treated as whitespace in fold                   -> TestPopularPlainControlReferencesMatchPython
+    M6 entity depth 3 -> 2                                -> TestDifferentialAgainstPythonPopularPlainText
+  Old proxy / protected files: 67 files (packages/holyarrs-tv-proxy, tests/holyarrs-tv-proxy, nix, runtime.sh, docs)
+    are identical before/after (raw/old-proxy-sha256*.txt) and match T6d protected-sha-after (67 shared files, 0 differ).
+    packages/holyarrs-tv-proxy/__pycache__ (cpython-311, dated Dec 3) predates this task; every Python run here used -I -B.
+
+PROCESSES
+  Every process I started has exited (fuzz loop, race run, probes). pgrep finds no views.test or fuzz worker.
+  Scratch mutation copy and binary deleted. Temporary probe test files in views were removed after use.
+
+OPEN / FOR THE OWNER
+  If the product should never show runs of spaces, the fix belongs in BOTH implementations (Python newpop.plain: run
+  plain_text before the fold) and then in golden regeneration. That is out of T6g scope.

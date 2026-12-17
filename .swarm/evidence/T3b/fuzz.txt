@@ -1,0 +1,18 @@
+$ go test -fuzz=FuzzBnewViewsNeverPanic -fuzztime=25s ./internal/views
+fuzz: elapsed: 12s, execs: 435970 (0/sec), new interesting: 13 (total: 32)
+fuzz: elapsed: 15s, execs: 435970 (0/sec), new interesting: 13 (total: 32)
+fuzz: elapsed: 18s, execs: 435970 (0/sec), new interesting: 13 (total: 32)
+fuzz: elapsed: 21s, execs: 751441 (105188/sec), new interesting: 14 (total: 33)
+fuzz: elapsed: 24s, execs: 751441 (0/sec), new interesting: 14 (total: 33)
+fuzz: elapsed: 26s, execs: 751441 (0/sec), new interesting: 14 (total: 33)
+PASS
+ok  	holyarrs-tv-proxy-go/internal/views	26.033s
+$ go test -fuzz=FuzzBnewPopularPlain -fuzztime=25s ./internal/views
+fuzz: elapsed: 12s, execs: 264983 (5626/sec), new interesting: 206 (total: 218)
+fuzz: elapsed: 15s, execs: 329696 (21571/sec), new interesting: 208 (total: 220)
+fuzz: elapsed: 18s, execs: 417709 (29341/sec), new interesting: 215 (total: 227)
+fuzz: elapsed: 21s, execs: 448272 (10187/sec), new interesting: 220 (total: 232)
+fuzz: elapsed: 24s, execs: 488003 (13244/sec), new interesting: 222 (total: 234)
+fuzz: elapsed: 26s, execs: 488003 (0/sec), new interesting: 222 (total: 234)
+PASS
+ok  	holyarrs-tv-proxy-go/internal/views	26.021s

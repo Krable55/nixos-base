@@ -1,0 +1,11 @@
+$ (A/B: OLD quadratic longToken, same tree) go test -count=1 ./internal/server ./difftest
+--- FAIL: TestGuardOrder (0.01s)
+    guard_test.go:71: reading head: EOF (got "")
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/server	12.596s
+--- FAIL: TestDifferential (0.00s)
+    harness_test.go:486: protected file tests/holyarrs-tv-proxy/test_health.py: open /private/tmp/claude-501/s/075476612470/tests/holyarrs-tv-proxy/test_health.py: no such file or directory
+FAIL
+FAIL	holyarrs-tv-proxy-go/difftest	0.841s
+FAIL
+exit=1

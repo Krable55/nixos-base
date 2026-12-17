@@ -1,0 +1,10 @@
+$ go test ./internal/views -run ^$ -fuzz ^FuzzSearchBuilders$ -fuzztime 400000x
+fuzz: elapsed: 0s, gathering baseline coverage: 0/356 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 356/356 completed, now fuzzing with 12 workers
+fuzz: elapsed: 3s, execs: 157539 (52505/sec), new interesting: 25 (total: 381)
+fuzz: elapsed: 6s, execs: 330037 (57478/sec), new interesting: 32 (total: 388)
+fuzz: elapsed: 9s, execs: 374720 (14884/sec), new interesting: 33 (total: 389)
+fuzz: elapsed: 10s, execs: 400000 (30053/sec), new interesting: 33 (total: 389)
+PASS
+ok  	holyarrs-tv-proxy-go/internal/views	10.034s
+done-marker

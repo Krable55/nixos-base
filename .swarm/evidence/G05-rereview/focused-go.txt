@@ -1,0 +1,16 @@
+ok  	holyarrs-tv-proxy-go/internal/views	0.014s
+--- PASS: TestDownloadsGoMappedThroughCatalog (0.00s)
+--- PASS: TestDownloadsGoStaleWindow (0.00s)
+--- PASS: TestDownloadsGoFailuresNotCached (0.01s)
+--- PASS: TestDownloadsGoWritesOffNoTitleCalls (0.00s)
+--- PASS: TestDownloadsGoColdStartConcurrency (0.20s)
+--- PASS: TestDownloadsGoKeepsRequestDeadline (0.00s)
+--- PASS: TestDownloadsGoUntrustedShowTMDB (0.00s)
+--- PASS: TestDownloadsGoRefusedKeyDropsMapping (0.00s)
+--- PASS: TestDownloadsGoStaleBoundary (0.00s)
+--- PASS: TestPartitionTablePinned (0.00s)
+--- PASS: TestPartitionsBuiltFromTable (0.00s)
+PASS
+ok  	holyarrs-tv-proxy-go/internal/catalog	0.240s
+vet-ok
+gofmt-done

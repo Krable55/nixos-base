@@ -1,0 +1,12 @@
+# holyarrs-tv-proxy-go/internal/media/source [holyarrs-tv-proxy-go/internal/media/source.test]
+internal/media/source/state_test.go:26:42: undefined: State
+internal/media/source/state_test.go:28:12: undefined: OfferHLS
+internal/media/source/state_test.go:35:34: undefined: State
+internal/media/source/state_test.go:42:9: undefined: Refused
+internal/media/source/state_test.go:55:29: undefined: LoadPlaylist
+internal/media/source/state_test.go:59:29: undefined: LoadPlaylist
+internal/media/source/state_test.go:77:47: undefined: ErrNotFound
+internal/media/source/state_test.go:102:29: undefined: Master
+internal/media/source/state_test.go:138:13: undefined: OfferHLS
+internal/media/source/state_test.go:148:15: undefined: OfferHLS
+internal/media/source/state_test.go:148:15: too many errors

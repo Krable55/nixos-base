@@ -1,0 +1,22 @@
+A5 SURVIVED 
+A10 KILLED WARNING: DATA RACE
+A12 KILLED --- FAIL: TestAllowanceRefundOfMinusOneChangesNothing (0.00s)
+H17 SURVIVED 
+H28 KILLED --- FAIL: TestTokensUseTheURLSafeAlphabetNotStandardBase64 (0.00s)
+E11 KILLED --- FAIL: TestEveryRedactionPathOfEntryAndSourceIsCalledDirectly (0.00s)
+E12 KILLED --- FAIL: TestEveryRedactionPathOfEntryAndSourceIsCalledDirectly (0.00s)
+E15 KILLED --- FAIL: TestEveryRedactionPathOfEntryAndSourceIsCalledDirectly (0.00s)
+E17 KILLED --- FAIL: TestEveryRedactionPathOfEntryAndSourceIsCalledDirectly (0.00s)
+E18 KILLED --- FAIL: TestEveryRedactionPathOfEntryAndSourceIsCalledDirectly (0.00s)
+E19 KILLED --- FAIL: TestEveryRedactionPathOfEntryAndSourceIsCalledDirectly (0.00s)
+E20 KILLED --- FAIL: TestEveryRedactionPathOfEntryAndSourceIsCalledDirectly (0.00s)
+E21 KILLED --- FAIL: TestEveryRedactionPathOfEntryAndSourceIsCalledDirectly (0.00s)
+E22 SURVIVED 
+E23 INVALID
+E26 KILLED --- FAIL: TestSentinelErrorsAreDistinct (0.00s)
+N2b INVALID
+N3b KILLED --- FAIL: TestDifferentTokensAreIndependentOfTheirMaterial (0.00s)
+H5b KILLED --- FAIL: TestMatchesProtectedPythonTokensStateMachine (0.38s)
+V12b KILLED --- FAIL: TestRevokeStopsNewUseOfExactlyThatToken (0.00s)
+E27b INVALID
+SUMMARY {"SURVIVED": 3, "KILLED": 15, "INVALID": 3} total 21

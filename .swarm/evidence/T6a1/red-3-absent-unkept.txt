@@ -1,0 +1,13 @@
+--- FAIL: TestAbsentEvictsOlderCopy (0.00s)
+    absent_test.go:43: /tv/v2/browse?type=movies&cat=action: status 200, want 404 (body "{\"schema_version\":2,\"generated_at\":\"2026-01-15T12:00:00Z\",\"source\":\"stale\",\"type\":\"movies\",\"name\":\"Action\",\"titles\":{\"movie:7\":{\"title\":\"First\",\"kind\":\"movie\",\"summary\":\"one\"}},\"rows\":[{\"id\":\"browse-1\",\"type\":\"browse\",\"layout\":\"wide\",\"heading\":\"Action\",\"items\":[{\"id\":\"movie:7\"}]}],\"more\":false}")
+--- FAIL: TestAbsentNotCached (0.00s)
+    absent_test.go:62: /tv/v2/browse?type=movies&cat=action: status 503, want 404 (body "")
+--- FAIL: TestUnkeptKeepsOlderCopyAndStampsWall (0.00s)
+    absent_test.go:75: /tv/v2/new?type=all: status 500, want 200 (body "")
+--- FAIL: TestSectionBuildingPropagates (0.00s)
+    absent_test.go:102: /tv/v2/browse/section?type=movies&section=moods: status 500, want 200 (body "")
+--- FAIL: TestSectionAbsent (0.00s)
+    absent_test.go:124: /tv/v2/browse/section?type=movies&section=moods: status 500, want 404 (body "")
+FAIL
+FAIL	holyarrs-tv-proxy-go/internal/catalog	0.015s
+FAIL
