@@ -147,7 +147,8 @@ class RefusedTargetTest(SearchCase):
            "/tv/v2/search?type=all&q=%ZZ%ZZ", "/tv/v2/search?type=all&q=%C3%28", "/tv/v2/search?type=all&q=a+b",
            "/tv/v2/search?type=all&q=a%00", "/tv/v2/search?type=all&q=%0A%0A",
            "/tv/v2/search??type=all&q=ab", "/tv/v2/search/?type=all&q=ab", "/tv/v2/search?type=all&q=ab#frag",
-           "/tv/v2/search?type=people&q=ab", "/tv/v2/search?type=all&q=%F0%9F%98%80" * 1 + "%F0%9F%98%80" * 32,
+           "/tv/v2/search?type=person&q=ab", "/tv/v2/search?type=people&q=", "/tv/v2/search?type=people&x=1",
+           "/tv/v2/search?type=all&q=%F0%9F%98%80" * 1 + "%F0%9F%98%80" * 32,
            "/tv/v2/search?type=all&q=%E2%80%8B%E2%80%8B", "/tv/v2/search?type=all&q=%ED%A0%80%ED%A0%80")
 
     def test_each_is_a_400_with_no_upstream_call(self):

@@ -17,10 +17,19 @@ class TargetTest(unittest.TestCase):
                      "/tv/v2/search?type=all&q=a", "/tv/v2/search?type=all&q=%41", "/tv/v2/search?type=all&q=ab&x=1",
                      "/tv/v2/search?type=all&q=ab&q=cd", "/tv/v2/search?type=all&q=ab%ZZ", "/tv/v2/search?type=all&q=a+b",
                      "/tv/v2/search?type=all&q=a b", "/tv/v2/search?type=all&q=ab#x", "/tv/v2/search?type=all&q=a?b",
-                     "/tv/v2/search??type=all&q=ab", "/tv/v2/search/?type=all&q=ab", "/tv/v2/search?type=people&q=ab",
+                     "/tv/v2/search??type=all&q=ab", "/tv/v2/search/?type=all&q=ab", "/tv/v2/search?type=person&q=ab",
                      "/tv/v2/search?type=ALL&q=ab", "/tv/v2/search?type=all&q=%0A", "/tv/v2/search?type=all&q=ab%",
                      "/tv/v2/search?type=all&q=" + "a" * 577, "/tv/v2/search?type=all&q=aé", "/tv/v2/search?type=all&q=a/b",
                      "/tv/v2/search?type=all&q=a\n", "/tv/v2/search?type=all&q=ab\n"):
+            with self.subTest(path=path):
+                self.assertIsNone(search.target(path))
+
+    def test_people_targets(self):
+        self.assertEqual(search.target("/tv/v2/search?type=people&q=dune"), ("search", ("people", "dune")))
+        self.assertEqual(search.target("/tv/v2/search?type=people"), ("search", ("people", None)))
+        for path in ("/tv/v2/search?type=people&q=", "/tv/v2/search?type=people&q=a", "/tv/v2/search?type=people&",
+                     "/tv/v2/search?type=people&x=1", "/tv/v2/search?type=people&q=ab&x=1", "/tv/v2/search?type=People",
+                     "/tv/v2/search?type=people\n", "/tv/v2/search/?type=people", "/tv/v2/search?type=peopl%65"):
             with self.subTest(path=path):
                 self.assertIsNone(search.target(path))
 

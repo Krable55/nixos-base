@@ -16,9 +16,12 @@ import unicodedata
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
 
+import downloads
 import explore
 import media
+import newpop
 import search
+import title as titles
 
 # HolyArrs keys: "hak_" + base64url of 32 random bytes without padding.
 KEY_PATTERN = re.compile(r"hak_[A-Za-z0-9_-]{43}")
@@ -54,6 +57,9 @@ ERRORS = {
 # The search contract's own wording for a limit that is not the preview's.
 SEARCH_ERRORS = {**ERRORS, 429: ("rate_limited", "Too many searches. Try again shortly.", True)}
 
+# The title contract's own wording for its limit.
+TITLE_ERRORS = {**ERRORS, 429: ("rate_limited", "Too many titles. Try again shortly.", True)}
+
 # The preview contract's own codes.
 PREVIEW_ERRORS = {
     404: ("not_found", "No preview is available.", False),
@@ -78,7 +84,12 @@ CACHE_ENTRIES = 512
 SEARCH_FRESH_SECONDS = 300
 SEARCH_STALE_SECONDS = 60 * 60
 SEARCH_ENTRIES = 256
+TITLE_ENTRIES = 128  # up to 6 parts a title page
 BROWSE_ENTRIES = 64  # about 20 MB at most: a browse answer parses to 100-300 KB
+# Downloads: the view changes by the second; posters and free space rarely.
+DOWNLOADS_FRESH_SECONDS = 5
+DOWNLOADS_STALE_SECONDS = 120
+DOWNLOADS_SLOW_FRESH_SECONDS = 300
 LOG = logging.getLogger("holyarrs-tv-proxy")
 
 # (row id, heading, upstream path). /api/v1/home is not read: its cards have no TMDB id,
@@ -425,7 +436,7 @@ def known(load):
 
 def routed(path):
     """(view, arguments) if path is exactly a request target that may carry a query, else None."""
-    return explore.target(path) or search.target(path)
+    return explore.target(path) or search.target(path) or downloads.target(path)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -448,14 +459,20 @@ class Handler(BaseHTTPRequestHandler):
         # Paths that never take a query: any query on them names nothing.
         bare = preview or target.startswith(("/tv/v1/media/", "/tv/v1/hls/"))
         # A search answer is never kept: the TV's HTTP cache would hold the query.
-        self.no_store = bare or target in search.PATHS
+        # Downloads are live and say what the household fetches: never kept either.
+        self.no_store = bare or target in search.PATHS or target == downloads.PATH
         self.cors = (self.allowed_host() and self.headers.get_all("Origin", []) == ["null"]
-                     and (preview or target in ("/healthz", "/tv/v1/home") + explore.PATHS + search.PATHS))
+                     and (preview or target.startswith(titles.PREFIX)
+                          or target in ("/healthz", "/tv/v1/home", downloads.PATH) + explore.PATHS + search.PATHS))
         if self.forbidden():
             return self.reply_error(403)
         # Any query on a preview, media or HLS path, even a bare "?", names nothing: answered before the other refusals.
         if bare and "?" in self.requestline.split()[1]:
             return self.reply_preview_error(404) if preview else self.reply_error(404)
+        # Under /tv/v2/new/ only the two exact paths exist: a trailing slash or another path is not found,
+        # whatever query it carries. (The exact paths with a bad or missing query are 400, in refusal().)
+        if target.startswith("/tv/v2/new/") and target not in newpop.PATHS and "?" in self.requestline.split()[1]:
+            return self.reply_error(404)
         refusal = self.refusal()
         if refusal:
             return self.reply_error(refusal)
@@ -463,7 +480,12 @@ class Handler(BaseHTTPRequestHandler):
         path = self.requestline.split()[1]
         found = routed(path)
         if found:
+            if found[0] == "downloads":
+                return self.downloads(*found[1])
             return self.search(*found[1]) if found[0] == "search" else self.explore(*found)
+        found = titles.target(path)
+        if found:
+            return self.title(*found)
         if path == "/healthz":
             return self.reply_json(200, {"status": "ok", "ready": read_key(self.server.environ) is not None})
         if path == "/tv/v1/home":
@@ -497,10 +519,20 @@ class Handler(BaseHTTPRequestHandler):
         self.reply_error(404)
 
     def explore(self, view, arguments):
+        owner = self.server.newpop if view in newpop.VIEWS else self.server.explore
         try:
-            answer = getattr(self.server.explore, view)(*arguments)
+            answer = getattr(owner, view)(*arguments)
         except explore.Missing:
             return self.reply_error(404)
+        if answer is None:
+            return self.reply_error(503)
+        # A page that is still being built, or has rows but no hero yet, must not be kept by anyone.
+        if view in newpop.VIEWS and not newpop.NewPopular.kept(answer):
+            self.no_store = True
+        self.reply(200, "application/json; charset=utf-8", explore.encode(answer))
+
+    def downloads(self, kind):
+        answer = self.server.downloads.answer(kind)
         if answer is None:
             return self.reply_error(503)
         self.reply(200, "application/json; charset=utf-8", explore.encode(answer))
@@ -510,6 +542,15 @@ class Handler(BaseHTTPRequestHandler):
             answer = self.server.search.answer(kind, raw)
         except search.Rejected as error:
             return self.reply_error(error.status, SEARCH_ERRORS)
+        self.reply(200, "application/json; charset=utf-8", explore.encode(answer))
+
+    def title(self, view, arguments):
+        try:
+            answer = getattr(self.server.titles, view)(*arguments)
+        except explore.Missing:
+            return self.reply_error(404)
+        except search.Rejected as error:
+            return self.reply_error(error.status, TITLE_ERRORS)
         self.reply(200, "application/json; charset=utf-8", explore.encode(answer))
 
     def preview(self, version, kind, number):
@@ -576,8 +617,10 @@ class Handler(BaseHTTPRequestHandler):
     def refusal(self):
         """Status to refuse an allowed caller's request with, or None."""
         # Only the exact v2 targets may carry a query.
-        query = "?" in self.requestline and not routed(self.requestline.split()[1])
-        if query or "Transfer-Encoding" in self.headers:
+        raw = self.requestline.split()[1]
+        query = "?" in raw and not routed(raw)
+        # new.v2 answers a missing query with 400, not 404.
+        if query or raw in newpop.PATHS or "Transfer-Encoding" in self.headers:
             return 400
         if self.headers.get_all("Content-Length", []) not in ([], ["0"]):
             return 400
@@ -636,9 +679,22 @@ def make_server(address, upstream, *, environ=os.environ, now=time.time, clock=t
     server.browses = Catalog(upstream, environ, now, clock, timeout, FRESH_SECONDS, STALE_SECONDS, BROWSE_ENTRIES)
     server.explore = explore.Explore(server.catalog.parts, plain_text, artwork, timeout, known(server.browses.load),
                                      server.browses.parts)
+    server.newpop = newpop.NewPopular(server.explore, now, server.browses.load)
     server.searches = Catalog(upstream, environ, now, clock, timeout, SEARCH_FRESH_SECONDS, SEARCH_STALE_SECONDS,
                               SEARCH_ENTRIES)
-    server.search = search.Search(server.searches, server.explore, clock, UpstreamError)
+    server.shelves = Catalog(upstream, environ, now, clock, search.SHELF_TIMEOUT, SEARCH_FRESH_SECONDS,
+                             SEARCH_STALE_SECONDS, 1)
+    server.search = search.Search(server.searches, server.shelves, server.explore, clock, UpstreamError)
+    # Title pages too: opening many titles cannot evict home's parts.
+    server.pages = Catalog(upstream, environ, now, clock, timeout, FRESH_SECONDS, STALE_SECONDS, TITLE_ENTRIES)
+    server.titles = titles.Titles(server.pages, server.explore, server.newpop, clock, UpstreamError)
+    # Downloads have caches of their own, so a TV left on that page cannot evict home's parts.
+    server.downloads_live = Catalog(upstream, environ, now, clock, timeout, DOWNLOADS_FRESH_SECONDS,
+                                    DOWNLOADS_STALE_SECONDS, 1)
+    server.downloads_slow = Catalog(upstream, environ, now, clock, timeout, DOWNLOADS_SLOW_FRESH_SECONDS,
+                                    STALE_SECONDS, 2)
+    server.downloads = downloads.Downloads(server.downloads_live.parts, server.downloads_slow.parts,
+                                           server.newpop.plain, artwork, timeout)
     server.tokens = media.Tokens(now, clock)
     server.relay = media.Relay(server.tokens, resolve, connect)
 

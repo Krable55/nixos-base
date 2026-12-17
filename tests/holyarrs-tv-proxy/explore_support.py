@@ -3,6 +3,8 @@ import copy
 import json
 import os
 
+import downloads_support
+import title_support
 from support import FakeUpstream, ProxyCase
 
 HEAD = "/api/v1/explore/head?type=shows&region=US"
@@ -34,9 +36,25 @@ def probe_routes(fake):
                         ("/api/v1/explore/browse/section?type=all&section=genres", "section")):
         with open(os.path.join(os.path.dirname(__file__), "browse", name + ".json")) as handle:
             fake.routes[route] = {"json": json.load(handle)}
+    # The new.v2 probe: page 0 and the page after it, for type=all.
+    for number in (0, 1):
+        with open(os.path.join(os.path.dirname(__file__), "new", "page%d.json" % number)) as handle:
+            fake.routes["/api/v1/explore/new?type=all&page=%d" % number] = {"json": json.load(handle)}
+    # The title.v2 probe: one movie, one show and its first season.
+    for path, value in title_support.routes().items():
+        value = json.loads(json.dumps(value).replace('"tmdb_id": "501"', '"tmdb_id": "603"')
+                           .replace('"tmdb_id": "601"', '"tmdb_id": "1399"'))
+        path = path.replace("movie/501", "movie/603").replace("show/601", "show/1399")
+        fake.routes[path] = {"json": value}
     # The search probe's two-letter term.
     fake.routes["/api/v1/titles/lookup?term=ab"] = {"json": {"movies": []}}
     fake.routes["/api/v1/shows/lookup?term=ab"] = {"json": {"shows": []}}
+    fake.routes["/api/v1/people/search?q=ab"] = {"json": {"people": []}}
+    # The downloads.v2 probe: every group, with the private values a manager's view carries.
+    rows = downloads_support.scenario("mixed")
+    fake.routes[downloads_support.VIEW] = {"json": downloads_support.view(rows)}
+    fake.routes[downloads_support.TITLES] = {"json": downloads_support.titles(rows)}
+    fake.routes[downloads_support.CLIENTS] = {"json": downloads_support.clients()}
 
 
 def tail_path(number, kind="shows"):

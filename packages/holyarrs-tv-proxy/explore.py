@@ -11,8 +11,11 @@ ROUTES = (("home", re.compile(r"/tv/v2/home\?type=(all|movies|shows)")),
           ("browse", re.compile(r"/tv/v2/browse\?type=(all|movies|shows)&"
                                 r"(?:cat=([a-z0-9-]{1,40})|genre=([1-9][0-9]{0,5}))")),
           ("section", re.compile(r"/tv/v2/browse/section\?type=(all|movies|shows)&"
-                                 r"section=(genres|moods|stories|worlds|eras|world|collections)")))
-PATHS = ("/tv/v2/home", "/tv/v2/home/rows", "/tv/v2/browse", "/tv/v2/browse/section")
+                                 r"section=(genres|moods|stories|worlds|eras|world|collections)")),
+          ("new", re.compile(r"/tv/v2/new\?type=(all|movies|shows)")),
+          ("newpage", re.compile(r"/tv/v2/new/rows\?type=(all|movies|shows)&page=([1-5])")))
+PATHS = ("/tv/v2/home", "/tv/v2/home/rows", "/tv/v2/browse", "/tv/v2/browse/section", "/tv/v2/new",
+         "/tv/v2/new/rows")
 # Bytes at which trailing rows are dropped: below the contract's hard 256 and 128 KiB.
 HOME_BYTES = 240 * 1024
 PAGE_BYTES = 120 * 1024

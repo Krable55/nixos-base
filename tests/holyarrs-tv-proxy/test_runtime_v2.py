@@ -33,14 +33,21 @@ class ProbeTest(ExploreCase):
         code, out = self.run_script("no-key")
         self.assertEqual(code, 0, out)
         for line in ("ok   home v2 (503)", "ok   home v2 rows (503)", "ok   v2 extra query refused (400)",
-                     "ok   search status (503)", "ok   search term too short (400)", "PASS no-key"):
+                     "ok   search status (503)", "ok   search term too short (400)", "ok   search people (503)",
+                     "ok   title movie (503)", "ok   title season (503)", "ok   title query refused (400)",
+                     "ok   downloads (503)", "ok   downloads extra query refused (400)",
+                     "ok   downloads without query (404)", "PASS no-key"):
             self.assertIn(line, out)
 
     def test_a_working_proxy_passes(self):
         code, out = self.with_key()
         self.assertEqual(code, 0, out)
         for line in ("ok   home v2 (200)", "ok   home v2 rows (200)", "ok   search status (200)",
-                     "ok   search order refused (400)", "PASS with-key"):
+                     "ok   search order refused (400)", "ok   search people (200)",
+                     "ok   search people extra query refused (400)", "ok   title movie (200)",
+                     "ok   title show (200)", "ok   title season (200)", "ok   title bad id refused (404)",
+                     "ok   downloads (200)", "ok   downloads shows (200)", "ok   downloads bad type refused (400)",
+                     "ok   downloads only GET (405)", "PASS with-key"):
             self.assertIn(line, out)
 
     def test_upstream_data_in_a_v2_body_fails(self):
@@ -48,6 +55,21 @@ class ProbeTest(ExploreCase):
         code, out = self.with_key()
         self.assertEqual(code, 1, out)
         self.assertIn("FAIL home v2: upstream data in the body", out)
+
+    def test_a_private_downloads_field_fails(self):
+        import downloads
+        real = downloads.Downloads.row
+
+        def leaky(self, raw):
+            entry = real(self, raw)
+            if entry:
+                entry["item"]["path"] = "x"
+            return entry
+        downloads.Downloads.row = leaky
+        self.addCleanup(setattr, downloads.Downloads, "row", real)
+        code, out = self.with_key()
+        self.assertEqual(code, 1, out)
+        self.assertIn("FAIL downloads: upstream data in the body", out)
 
 
 if __name__ == "__main__":
