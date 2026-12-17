@@ -1,0 +1,13 @@
+{
+ "titles": [
+  {
+   "artwork": [
+    "/api/v1/artwork/unrelated.jpg"
+   ],
+   "id": 1,
+   "kind": "movie",
+   "name": "Unrelated",
+   "slots": []
+  }
+ ]
+}

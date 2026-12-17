@@ -1,0 +1,434 @@
+{
+ "divergences": [
+  {
+   "id": "P1",
+   "class": "parser",
+   "input": "malformed request line (tab), bad % escape in the path, invalid header name, headers over MaxHeaderBytes, HTTP/0.9, version >= 2",
+   "python": "JSON 400 bad_request, or routed (a tab or bad header is parsed leniently and served; a bad path escape is 404); HTTP/0.9 and version >= 2: a bare JSON body without a head (0.9: internal error)",
+   "go": "net/http plain text 400/431/505 with Connection: close, handler never runs",
+   "rationale": "refused either way, nothing echoed, no upstream call (G13)",
+   "go_test": "internal/server:TestParserBoundary/P1 tab in request line",
+   "scope": "case",
+   "corpus": "hit",
+   "allow": {
+    "proto": {
+     "python": "HTTP/1\\.0|",
+     "go": "HTTP/1\\.1"
+    },
+    "status": {
+     "python": "200|400|404|0",
+     "go": "400|431|505"
+    },
+    "headers": {
+     "python": "|Content\\-Length:\\ =body\\\nContent\\-Type:\\ application/json;\\ charset=utf\\-8\\\nX\\-Content\\-Type\\-Options:\\ nosniff",
+     "go": "Connection:\\ close\\\nContent\\-Type:\\ text/plain;\\ charset=utf\\-8"
+    },
+    "framing": {
+     "python": "length|raw",
+     "go": "close"
+    },
+    "body_kind": {
+     "python": "json",
+     "go": "text"
+    },
+    "body": {
+     "python": "\\{.*\\}",
+     "go": "400 Bad Request(: [A-Za-z ]+)?|431 Request Header Fields Too Large|505 HTTP Version Not Supported(: [A-Za-z ]+)?"
+    },
+    "compact_len": {
+     "python": "[0-9]+",
+     "go": "[0-9]+"
+    },
+    "logs": {
+     "python": "|ERROR internal error: AttributeError",
+     "go": "(?:)"
+    }
+   },
+   "require": [
+    "go-refused",
+    "no-upstream"
+   ]
+  },
+  {
+   "id": "P2",
+   "class": "parser",
+   "input": "HTTP/1.1 without Host, or with two Host headers",
+   "python": "403 JSON forbidden",
+   "go": "net/http plain 400",
+   "rationale": "refused either way",
+   "go_test": "internal/server:TestParserBoundary/P2 no Host on 1.1",
+   "scope": "case",
+   "corpus": "hit",
+   "allow": {
+    "status": {
+     "python": "403",
+     "go": "400"
+    },
+    "headers": {
+     "python": "Content\\-Length:\\ =body\\\nContent\\-Type:\\ application/json;\\ charset=utf\\-8\\\nX\\-Content\\-Type\\-Options:\\ nosniff",
+     "go": "Connection:\\ close\\\nContent\\-Type:\\ text/plain;\\ charset=utf\\-8"
+    },
+    "framing": {
+     "python": "length",
+     "go": "close"
+    },
+    "body_kind": {
+     "python": "json",
+     "go": "text"
+    },
+    "body": {
+     "python": ".*\"forbidden\".*",
+     "go": "400 Bad Request(: [A-Za-z ]+)?"
+    },
+    "compact_len": {
+     "python": "[0-9]+",
+     "go": "[0-9]+"
+    }
+   },
+   "require": [
+    "go-refused",
+    "py-refused",
+    "no-upstream"
+   ]
+  },
+  {
+   "id": "P3",
+   "class": "parser",
+   "input": "Transfer-Encoding other than one chunked on HTTP/1.1; an Expect other than 100-continue",
+   "python": "TE: 400 JSON (refusal); Expect: ignored and routed",
+   "go": "net/http plain 501 (TE) or 417 (Expect)",
+   "rationale": "refused by Go before the handler, nothing echoed",
+   "go_test": "internal/server:TestParserBoundary/P3 TE gzip",
+   "scope": "case",
+   "corpus": "hit",
+   "allow": {
+    "status": {
+     "python": "400|200",
+     "go": "501|417"
+    },
+    "headers": {
+     "python": "Content\\-Length:\\ =body\\\nContent\\-Type:\\ application/json;\\ charset=utf\\-8\\\nX\\-Content\\-Type\\-Options:\\ nosniff",
+     "go": "Connection:\\ close\\\nContent\\-Type:\\ text/plain;\\ charset=utf\\-8|Connection:\\ close\\\nContent\\-Length:\\ =body"
+    },
+    "framing": {
+     "python": "length",
+     "go": "close|length"
+    },
+    "body_kind": {
+     "python": "json",
+     "go": "text|empty"
+    },
+    "body": {
+     "python": "\\{.*\\}",
+     "go": "Unsupported transfer encoding|"
+    },
+    "compact_len": {
+     "python": "[0-9]+",
+     "go": "[0-9]+"
+    }
+   },
+   "require": [
+    "go-refused",
+    "no-upstream"
+   ]
+  },
+  {
+   "id": "P4",
+   "class": "parser",
+   "input": "absolute-form request target",
+   "python": "403 or 404 depending on the Host header",
+   "go": "403 always (fail closed; net/http hides the Host header)",
+   "rationale": "never routable; only the refusal status differs",
+   "go_test": "internal/server:TestGuardOrder/absolute form",
+   "scope": "case",
+   "corpus": "hit",
+   "allow": {
+    "status": {
+     "python": "404",
+     "go": "403"
+    },
+    "body": {
+     "python": ".*\"not_found\".*",
+     "go": ".*\"forbidden\".*"
+    },
+    "compact_len": {
+     "python": "[0-9]+",
+     "go": "[0-9]+"
+    }
+   },
+   "require": [
+    "go-refused",
+    "py-refused",
+    "no-upstream"
+   ]
+  },
+  {
+   "id": "P5",
+   "class": "parser",
+   "input": "two identical Content-Length: 0 headers",
+   "python": "400 refusal",
+   "go": "merged by net/http and served",
+   "rationale": "no body either way; net/http frames by the one length, so no smuggling",
+   "go_test": "internal/server:TestParserBoundary/P5",
+   "scope": "case",
+   "corpus": "hit",
+   "allow": {
+    "status": {
+     "python": "400",
+     "go": "200"
+    },
+    "body": {
+     "python": ".*\"bad_request\".*",
+     "go": ".*\"status\":\"ok\".*"
+    },
+    "compact_len": {
+     "python": "[0-9]+",
+     "go": "[0-9]+"
+    }
+   },
+   "require": [
+    "no-upstream"
+   ]
+  },
+  {
+   "id": "P6",
+   "class": "parser",
+   "input": "Transfer-Encoding on HTTP/1.0",
+   "python": "400 refusal",
+   "go": "header dropped by net/http, request served",
+   "rationale": "net/http ignores TE on 1.0 and frames by Content-Length",
+   "go_test": "internal/server:TestParserBoundary/P6",
+   "scope": "case",
+   "corpus": "hit",
+   "allow": {
+    "status": {
+     "python": "400",
+     "go": "200"
+    },
+    "body": {
+     "python": ".*\"bad_request\".*",
+     "go": ".*\"status\":\"ok\".*"
+    },
+    "compact_len": {
+     "python": "[0-9]+",
+     "go": "[0-9]+"
+    }
+   },
+   "require": [
+    "no-upstream"
+   ]
+  },
+  {
+   "id": "P7",
+   "class": "parser",
+   "input": "trailing whitespace in a Host or Origin value",
+   "python": "403",
+   "go": "trimmed by net/http; may pass the guard (CORS too)",
+   "rationale": "a browser cannot produce it; the DNS-rebinding defence holds",
+   "go_test": "internal/server:TestParserBoundary/P7",
+   "scope": "case",
+   "corpus": "hit",
+   "allow": {
+    "status": {
+     "python": "403",
+     "go": "200"
+    },
+    "headers": {
+     "python": ".*",
+     "go": ".*"
+    },
+    "body": {
+     "python": ".*\"forbidden\".*",
+     "go": ".*\"status\":\"ok\".*"
+    },
+    "compact_len": {
+     "python": "[0-9]+",
+     "go": "[0-9]+"
+    }
+   },
+   "require": [
+    "no-upstream"
+   ]
+  },
+  {
+   "id": "P8",
+   "class": "runtime",
+   "input": "every answer",
+   "python": "HTTP/1.0 status line, one request per connection",
+   "go": "HTTP/1.1 status line, keep-alive",
+   "rationale": "D1 frozen decision",
+   "go_test": "internal/server:TestKeepAlivePipelining",
+   "scope": "global",
+   "corpus": "hit",
+   "allow": {
+    "proto": {
+     "python": "HTTP/1\\.0",
+     "go": "HTTP/1\\.1"
+    }
+   }
+  },
+  {
+   "id": "P9",
+   "class": "parser",
+   "input": "obs-fold continuation in Host after a first value",
+   "python": "403 JSON (the folded value is not an allowed host)",
+   "go": "net/http plain 400 (malformed Host); an empty first line folds to the continuation and is served by both",
+   "rationale": "refused either way; a browser cannot send folded headers",
+   "go_test": "internal/server:TestParserBoundary/P9 folded host junk",
+   "scope": "case",
+   "corpus": "hit",
+   "allow": {
+    "status": {
+     "python": "403",
+     "go": "400"
+    },
+    "headers": {
+     "python": "Content\\-Length:\\ =body\\\nContent\\-Type:\\ application/json;\\ charset=utf\\-8\\\nX\\-Content\\-Type\\-Options:\\ nosniff",
+     "go": "Connection:\\ close\\\nContent\\-Type:\\ text/plain;\\ charset=utf\\-8"
+    },
+    "framing": {
+     "python": "length",
+     "go": "close"
+    },
+    "body_kind": {
+     "python": "json",
+     "go": "text"
+    },
+    "body": {
+     "python": ".*\"forbidden\".*",
+     "go": "400 Bad Request(: [A-Za-z ]+)?"
+    },
+    "compact_len": {
+     "python": "[0-9]+",
+     "go": "[0-9]+"
+    }
+   },
+   "require": [
+    "go-refused",
+    "py-refused",
+    "no-upstream"
+   ]
+  },
+  {
+   "id": "P10",
+   "class": "parser",
+   "input": "obs-fold in another header, HTTP/1.2, bad % escape in the query",
+   "python": "handled by its own parser",
+   "go": "accepted by net/http and answered by the handler (JSON)",
+   "rationale": "answered by the same guards; nothing echoed",
+   "go_test": "internal/server:TestParserBoundary/served(\"HTTP/1.2\"",
+   "scope": "case",
+   "corpus": "unit",
+   "allow": {},
+   "unit_reason": "the corpus rows (obs-fold in X-A, HTTP/1.2, bad escape in the query) are answered identically by both proxies (Python 3.14 parses them the same way), so this entry admits nothing"
+  },
+  {
+   "id": "P11",
+   "class": "runtime",
+   "input": "a refused request that carries a body (TE chunked, Content-Length other than 0)",
+   "python": "400 on a connection that closes anyway (HTTP/1.0), no Connection header",
+   "go": "400 with Connection: close, so no body byte is parsed as a next request",
+   "rationale": "the same refusal; only the header differs",
+   "go_test": "internal/server:TestFramingRefusalCloses",
+   "scope": "case",
+   "corpus": "hit",
+   "allow": {
+    "headers": {
+     "python": "Content\\-Length:\\ =body\\\nContent\\-Type:\\ application/json;\\ charset=utf\\-8\\\nX\\-Content\\-Type\\-Options:\\ nosniff",
+     "go": "Connection:\\ close\\\nContent\\-Length:\\ =body\\\nContent\\-Type:\\ application/json;\\ charset=utf\\-8\\\nX\\-Content\\-Type\\-Options:\\ nosniff"
+    }
+   },
+   "require": [
+    "same-status",
+    "go-refused",
+    "no-upstream"
+   ]
+  },
+  {
+   "id": "P12",
+   "class": "runtime",
+   "input": "close-delimited media answer (upstream chunked or without a length)",
+   "python": "HTTP/1.0 answer without Content-Length, then close; no Connection header",
+   "go": "the same, plus Connection: close from net/http",
+   "rationale": "both close after the body; only the header differs",
+   "go_test": "internal/server:TestMP4CloseDelimited",
+   "scope": "case",
+   "corpus": "hit",
+   "allow": {
+    "headers": {
+     "python": "Cache-Control: no-store\nContent-Type: [a-z0-9/]+\nX-Content-Type-Options: nosniff",
+     "go": "Cache-Control: no-store\nConnection: close\nContent-Type: [a-z0-9/]+\nX-Content-Type-Options: nosniff"
+    }
+   },
+   "require": [
+    "same-status"
+   ]
+  },
+  {
+   "id": "C1",
+   "class": "relay",
+   "input": "MP4 or segment token revoked while the upstream open is in progress",
+   "python": "404 after the setup timeout",
+   "go": "404 sooner",
+   "rationale": "same status; only timing differs (T5c3)",
+   "go_test": "internal/media/relay:TestMP4RevokedDuringOpen",
+   "scope": "case",
+   "corpus": "unit",
+   "unit_reason": "needs a revocation racing an open in flight; timing only, the status is the same, so the whole-handler corpus cannot observe it deterministically",
+   "allow": {}
+  },
+  {
+   "id": "L1",
+   "class": "log",
+   "input": "a media stream that ends early (upstream cut, TV left)",
+   "python": "logs the exception type name, or nothing when http.client returns the short read quietly",
+   "go": "logs the relay's fixed reason word",
+   "rationale": "both are fixed words that carry nothing from the request or upstream",
+   "go_test": "internal/server:TestMP4Abort",
+   "scope": "case",
+   "corpus": "hit",
+   "allow": {
+    "logs": {
+     "python": "(INFO media stream ended: [A-Za-z]+\n)?INFO media: 200",
+     "go": "INFO media stream ended: [a-z_]+\nINFO media: 200"
+    }
+   },
+   "require": [
+    "same-status"
+   ]
+  },
+  {
+   "id": "L2",
+   "class": "log",
+   "input": "a v2 resolve whose deadline expires during the master read",
+   "python": "falls back to MP4 only",
+   "go": "may answer 503 Preview with upstream preview: timeout",
+   "rationale": "rare edge of the 3.5 s deadline",
+   "go_test": "internal/server:TestPreviewV2Deadline",
+   "scope": "case",
+   "corpus": "unit",
+   "unit_reason": "deadline timing: the oracle cannot fake Python's time.monotonic deadlines (plan §7 limitation)",
+   "allow": {}
+  },
+  {
+   "id": "L3",
+   "class": "log",
+   "input": "a media playlist that the relay's parser refuses (fetched fine)",
+   "python": "logs upstream hls playlist: <reason>",
+   "go": "not logged (the relay does not expose the reason)",
+   "rationale": "status and body are the same (502); one log line less",
+   "go_test": "internal/server:TestHLSPlaylistFailure",
+   "scope": "case",
+   "corpus": "hit",
+   "allow": {
+    "logs": {
+     "python": "WARNING upstream hls playlist: [a-z_]+",
+     "go": "(?:)"
+    }
+   },
+   "require": [
+    "same-status"
+   ]
+  }
+ ]
+}

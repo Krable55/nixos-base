@@ -1,0 +1,18 @@
+{
+ "reviews": [
+  {
+   "author": "Example Reviewer",
+   "date": "2026-05-02",
+   "rating": 9,
+   "text": "A <b>fine</b> example."
+  },
+  {
+   "author": "Spoiler",
+   "spoiler": true,
+   "text": "SENTINELSPOILER"
+  }
+ ],
+ "score": 7.1,
+ "source": "tmdb",
+ "votes": 9200
+}

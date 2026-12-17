@@ -1,0 +1,968 @@
+{
+ "about": "Derived from the protected Python tests; at_ns is absolute from the cache's start; outcomes ok:V|fallback|revoke|gone|error; expect value V is fresh, V* is stale; keys absent from expect must be absent.",
+ "scenarios": [
+  {
+   "name": "fresh_for_120_seconds",
+   "source": "tests/holyarrs-tv-proxy/test_cache.py::test_fresh_for_120_seconds",
+   "entries": 512,
+   "steps": [
+    {
+     "at_ns": 0,
+     "get": [
+      [
+       "a",
+       "ok:1"
+      ]
+     ],
+     "expect": {
+      "a": "1"
+     },
+     "loads": 1
+    },
+    {
+     "at_ns": 119000000000,
+     "get": [
+      [
+       "a",
+       "fallback"
+      ]
+     ],
+     "expect": {
+      "a": "1"
+     },
+     "loads": 0
+    },
+    {
+     "at_ns": 120000000000,
+     "get": [
+      [
+       "a",
+       "ok:2"
+      ]
+     ],
+     "expect": {
+      "a": "2"
+     },
+     "loads": 1
+    }
+   ]
+  },
+  {
+   "name": "stale_for_24_hours_then_gone",
+   "source": "test_cache.py::test_stale_for_24_hours_then_gone",
+   "entries": 512,
+   "steps": [
+    {
+     "at_ns": 0,
+     "get": [
+      [
+       "a",
+       "ok:1"
+      ]
+     ],
+     "expect": {
+      "a": "1"
+     }
+    },
+    {
+     "at_ns": 120000000000,
+     "get": [
+      [
+       "a",
+       "fallback"
+      ]
+     ],
+     "expect": {
+      "a": "1*"
+     }
+    },
+    {
+     "at_ns": 86400000000000,
+     "get": [
+      [
+       "a",
+       "fallback"
+      ]
+     ],
+     "expect": {
+      "a": "1*"
+     }
+    },
+    {
+     "at_ns": 86401000000000,
+     "get": [
+      [
+       "a",
+       "fallback"
+      ]
+     ],
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "name": "stale_boundary_is_strictly_greater",
+   "source": "Catalog.stale: clock - held[0] > stale_after",
+   "entries": 512,
+   "steps": [
+    {
+     "at_ns": 0,
+     "get": [
+      [
+       "a",
+       "ok:1"
+      ]
+     ],
+     "expect": {
+      "a": "1"
+     }
+    },
+    {
+     "at_ns": 86400000000000,
+     "get": [
+      [
+       "a",
+       "fallback"
+      ]
+     ],
+     "expect": {
+      "a": "1*"
+     }
+    },
+    {
+     "at_ns": 86400000000001,
+     "get": [
+      [
+       "a",
+       "fallback"
+      ]
+     ],
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "name": "partial_when_only_some_calls_work",
+   "source": "test_cache.py::test_partial_when_only_some_calls_work",
+   "entries": 512,
+   "steps": [
+    {
+     "at_ns": 0,
+     "get": [
+      [
+       "trending",
+       "ok:T"
+      ],
+      [
+       "popular",
+       "fallback"
+      ]
+     ],
+     "expect": {
+      "trending": "T"
+     }
+    },
+    {
+     "at_ns": 1000000000,
+     "get": [
+      [
+       "trending",
+       "ok:T2"
+      ],
+      [
+       "popular",
+       "ok:P"
+      ]
+     ],
+     "expect": {
+      "trending": "T",
+      "popular": "P"
+     },
+     "loads": 1
+    }
+   ]
+  },
+  {
+   "name": "each_row_keeps_its_own_last_good_answer",
+   "source": "test_cache.py::test_each_row_keeps_its_own_last_good_answer",
+   "entries": 512,
+   "steps": [
+    {
+     "at_ns": 0,
+     "get": [
+      [
+       "trending",
+       "ok:T"
+      ],
+      [
+       "popular",
+       "ok:P"
+      ]
+     ],
+     "expect": {
+      "trending": "T",
+      "popular": "P"
+     }
+    },
+    {
+     "at_ns": 200000000000,
+     "get": [
+      [
+       "trending",
+       "ok:T2"
+      ],
+      [
+       "popular",
+       "fallback"
+      ]
+     ],
+     "expect": {
+      "trending": "T2",
+      "popular": "P*"
+     }
+    }
+   ]
+  },
+  {
+   "name": "stale_wins_over_partial",
+   "source": "test_cache.py::test_stale_wins_over_partial",
+   "entries": 512,
+   "steps": [
+    {
+     "at_ns": 0,
+     "get": [
+      [
+       "trending",
+       "ok:T"
+      ],
+      [
+       "popular",
+       "fallback"
+      ]
+     ],
+     "expect": {
+      "trending": "T"
+     }
+    },
+    {
+     "at_ns": 200000000000,
+     "get": [
+      [
+       "trending",
+       "fallback"
+      ],
+      [
+       "popular",
+       "fallback"
+      ]
+     ],
+     "expect": {
+      "trending": "T*"
+     }
+    }
+   ]
+  },
+  {
+   "name": "refused_key_401_drops_cached_rows",
+   "source": "test_cache.py::test_refused_key_drops_cached_rows",
+   "entries": 512,
+   "steps": [
+    {
+     "at_ns": 0,
+     "get": [
+      [
+       "trending",
+       "ok:T"
+      ],
+      [
+       "popular",
+       "ok:P"
+      ]
+     ],
+     "expect": {
+      "trending": "T",
+      "popular": "P"
+     }
+    },
+    {
+     "at_ns": 200000000000,
+     "get": [
+      [
+       "trending",
+       "revoke"
+      ],
+      [
+       "popular",
+       "revoke"
+      ]
+     ],
+     "expect": {},
+     "kept": []
+    },
+    {
+     "at_ns": 201000000000,
+     "get": [
+      [
+       "trending",
+       "fallback"
+      ],
+      [
+       "popular",
+       "fallback"
+      ]
+     ],
+     "expect": {},
+     "kept": []
+    },
+    {
+     "at_ns": 202000000000,
+     "get": [
+      [
+       "trending",
+       "ok:T2"
+      ]
+     ],
+     "expect": {
+      "trending": "T2"
+     },
+     "kept": [
+      "trending"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "refused_key_403_drops_cached_rows",
+   "source": "test_cache.py::test_refused_key_drops_cached_rows",
+   "entries": 512,
+   "steps": [
+    {
+     "at_ns": 0,
+     "get": [
+      [
+       "trending",
+       "ok:T"
+      ],
+      [
+       "popular",
+       "ok:P"
+      ]
+     ],
+     "expect": {
+      "trending": "T",
+      "popular": "P"
+     }
+    },
+    {
+     "at_ns": 200000000000,
+     "get": [
+      [
+       "trending",
+       "revoke"
+      ],
+      [
+       "popular",
+       "revoke"
+      ]
+     ],
+     "expect": {},
+     "kept": []
+    },
+    {
+     "at_ns": 201000000000,
+     "get": [
+      [
+       "trending",
+       "fallback"
+      ],
+      [
+       "popular",
+       "fallback"
+      ]
+     ],
+     "expect": {},
+     "kept": []
+    },
+    {
+     "at_ns": 202000000000,
+     "get": [
+      [
+       "trending",
+       "ok:T2"
+      ]
+     ],
+     "expect": {
+      "trending": "T2"
+     },
+     "kept": [
+      "trending"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "revoke_only_evicts_its_own_key",
+   "source": "Catalog.settle: self.cache.pop(row)",
+   "entries": 512,
+   "steps": [
+    {
+     "at_ns": 0,
+     "get": [
+      [
+       "a",
+       "ok:A"
+      ],
+      [
+       "b",
+       "ok:B"
+      ]
+     ],
+     "expect": {
+      "a": "A",
+      "b": "B"
+     }
+    },
+    {
+     "at_ns": 200000000000,
+     "get": [
+      [
+       "a",
+       "revoke"
+      ],
+      [
+       "b",
+       "fallback"
+      ]
+     ],
+     "expect": {
+      "b": "B*"
+     },
+     "kept": [
+      "b"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "an_unexpected_error_is_not_remembered",
+   "source": "test_cache_flight.py::test_an_unexpected_error_reaches_every_waiter_and_is_not_remembered",
+   "entries": 512,
+   "steps": [
+    {
+     "at_ns": 0,
+     "get": [
+      [
+       "a",
+       "error"
+      ]
+     ],
+     "expect": {},
+     "error": true,
+     "kept": []
+    },
+    {
+     "at_ns": 0,
+     "get": [
+      [
+       "a",
+       "ok:ok"
+      ]
+     ],
+     "expect": {
+      "a": "ok"
+     },
+     "loads": 1
+    }
+   ]
+  },
+  {
+   "name": "an_unexpected_error_keeps_the_older_entry",
+   "source": "Catalog.fly: only explore.Missing pops",
+   "entries": 512,
+   "steps": [
+    {
+     "at_ns": 0,
+     "get": [
+      [
+       "a",
+       "ok:A"
+      ]
+     ],
+     "expect": {
+      "a": "A"
+     }
+    },
+    {
+     "at_ns": 200000000000,
+     "get": [
+      [
+       "a",
+       "error"
+      ]
+     ],
+     "expect": {},
+     "error": true,
+     "kept": [
+      "a"
+     ]
+    },
+    {
+     "at_ns": 201000000000,
+     "get": [
+      [
+       "a",
+       "fallback"
+      ]
+     ],
+     "expect": {
+      "a": "A*"
+     }
+    }
+   ]
+  },
+  {
+   "name": "missing_pops_the_older_copy",
+   "source": "Catalog.fly: isinstance(error, explore.Missing)",
+   "entries": 512,
+   "steps": [
+    {
+     "at_ns": 0,
+     "get": [
+      [
+       "a",
+       "ok:A"
+      ]
+     ],
+     "expect": {
+      "a": "A"
+     }
+    },
+    {
+     "at_ns": 200000000000,
+     "get": [
+      [
+       "a",
+       "gone"
+      ]
+     ],
+     "expect": {},
+     "error": true,
+     "kept": []
+    },
+    {
+     "at_ns": 201000000000,
+     "get": [
+      [
+       "a",
+       "fallback"
+      ]
+     ],
+     "expect": {}
+    }
+   ]
+  },
+  {
+   "name": "a_shared_failure_serves_the_stale_value",
+   "source": "test_cache_flight.py::test_a_shared_failure_serves_every_waiter_the_stale_value",
+   "entries": 512,
+   "steps": [
+    {
+     "at_ns": 0,
+     "get": [
+      [
+       "a",
+       "ok:old"
+      ]
+     ],
+     "expect": {
+      "a": "old"
+     }
+    },
+    {
+     "at_ns": 200000000000,
+     "get": [
+      [
+       "a",
+       "fallback"
+      ]
+     ],
+     "expect": {
+      "a": "old*"
+     },
+     "loads": 1
+    }
+   ]
+  },
+  {
+   "name": "lru_cap_keeps_the_used_key_and_drops_the_oldest",
+   "source": "test_cache_flight.py::CapTest (512 scaled to 3)",
+   "entries": 3,
+   "steps": [
+    {
+     "at_ns": 0,
+     "get": [
+      [
+       "kept",
+       "ok:kept"
+      ]
+     ],
+     "expect": {
+      "kept": "kept"
+     }
+    },
+    {
+     "at_ns": 0,
+     "get": [
+      [
+       "k0",
+       "ok:v"
+      ]
+     ],
+     "expect": {
+      "k0": "v"
+     },
+     "loads": 1
+    },
+    {
+     "at_ns": 0,
+     "get": [
+      [
+       "k1",
+       "ok:v"
+      ]
+     ],
+     "expect": {
+      "k1": "v"
+     },
+     "loads": 1
+    },
+    {
+     "at_ns": 0,
+     "get": [
+      [
+       "kept",
+       "ok:kept"
+      ]
+     ],
+     "expect": {
+      "kept": "kept"
+     },
+     "loads": 0
+    },
+    {
+     "at_ns": 0,
+     "get": [
+      [
+       "k2",
+       "ok:v"
+      ]
+     ],
+     "expect": {
+      "k2": "v"
+     },
+     "loads": 1
+    },
+    {
+     "at_ns": 0,
+     "get": [
+      [
+       "k3",
+       "ok:v"
+      ]
+     ],
+     "expect": {
+      "k3": "v"
+     },
+     "loads": 1
+    },
+    {
+     "at_ns": 0,
+     "get": [
+      [
+       "kept",
+       "ok:kept"
+      ]
+     ],
+     "expect": {
+      "kept": "kept"
+     },
+     "loads": 0
+    },
+    {
+     "at_ns": 0,
+     "get": [
+      [
+       "k4",
+       "ok:v"
+      ]
+     ],
+     "expect": {
+      "k4": "v"
+     },
+     "loads": 1
+    },
+    {
+     "at_ns": 0,
+     "get": [
+      [
+       "k5",
+       "ok:v"
+      ]
+     ],
+     "expect": {
+      "k5": "v"
+     },
+     "loads": 1
+    },
+    {
+     "at_ns": 0,
+     "get": [
+      [
+       "kept",
+       "ok:kept"
+      ]
+     ],
+     "expect": {
+      "kept": "kept"
+     },
+     "loads": 0
+    },
+    {
+     "at_ns": 0,
+     "get": [
+      [
+       "k6",
+       "ok:v"
+      ]
+     ],
+     "expect": {
+      "k6": "v"
+     },
+     "loads": 1
+    },
+    {
+     "at_ns": 0,
+     "get": [
+      [
+       "k7",
+       "ok:v"
+      ]
+     ],
+     "expect": {
+      "k7": "v"
+     },
+     "loads": 1
+    },
+    {
+     "at_ns": 0,
+     "get": [
+      [
+       "kept",
+       "ok:kept"
+      ]
+     ],
+     "expect": {
+      "kept": "kept"
+     },
+     "loads": 0
+    },
+    {
+     "at_ns": 0,
+     "get": [
+      [
+       "k8",
+       "ok:v"
+      ]
+     ],
+     "expect": {
+      "k8": "v"
+     },
+     "loads": 1
+    },
+    {
+     "at_ns": 0,
+     "get": [
+      [
+       "k9",
+       "ok:v"
+      ]
+     ],
+     "expect": {
+      "k9": "v"
+     },
+     "loads": 1
+    },
+    {
+     "at_ns": 0,
+     "get": [
+      [
+       "kept",
+       "ok:kept"
+      ]
+     ],
+     "expect": {
+      "kept": "kept"
+     },
+     "loads": 0
+    },
+    {
+     "at_ns": 0,
+     "get": [
+      [
+       "k10",
+       "ok:v"
+      ]
+     ],
+     "expect": {
+      "k10": "v"
+     },
+     "loads": 1
+    },
+    {
+     "at_ns": 0,
+     "get": [
+      [
+       "k11",
+       "ok:v"
+      ]
+     ],
+     "expect": {
+      "k11": "v"
+     },
+     "loads": 1
+    },
+    {
+     "at_ns": 0,
+     "get": [
+      [
+       "kept",
+       "ok:kept"
+      ]
+     ],
+     "expect": {
+      "kept": "kept"
+     },
+     "loads": 0
+    },
+    {
+     "at_ns": 200000000000,
+     "get": [
+      [
+       "kept",
+       "fallback"
+      ],
+      [
+       "k0",
+       "fallback"
+      ],
+      [
+       "k11",
+       "fallback"
+      ]
+     ],
+     "expect": {
+      "kept": "kept*",
+      "k11": "v*"
+     }
+    }
+   ]
+  },
+  {
+   "name": "cap_of_one",
+   "source": "Catalog(entries=1): shelves and downloads_live",
+   "entries": 1,
+   "steps": [
+    {
+     "at_ns": 0,
+     "get": [
+      [
+       "a",
+       "ok:A"
+      ]
+     ],
+     "expect": {
+      "a": "A"
+     },
+     "kept": [
+      "a"
+     ]
+    },
+    {
+     "at_ns": 0,
+     "get": [
+      [
+       "b",
+       "ok:B"
+      ]
+     ],
+     "expect": {
+      "b": "B"
+     },
+     "kept": [
+      "b"
+     ]
+    },
+    {
+     "at_ns": 200000000000,
+     "get": [
+      [
+       "a",
+       "fallback"
+      ]
+     ],
+     "expect": {},
+     "kept": [
+      "b"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "cap_holds_with_many_keys_at_once",
+   "source": "test_cache_flight.py::test_the_cap_holds_with_many_keys_at_once (700 scaled to 8 of 5)",
+   "entries": 5,
+   "steps": [
+    {
+     "at_ns": 0,
+     "get": [
+      [
+       "k0",
+       "ok:v"
+      ],
+      [
+       "k1",
+       "ok:v"
+      ],
+      [
+       "k2",
+       "ok:v"
+      ],
+      [
+       "k3",
+       "ok:v"
+      ],
+      [
+       "k4",
+       "ok:v"
+      ],
+      [
+       "k5",
+       "ok:v"
+      ],
+      [
+       "k6",
+       "ok:v"
+      ],
+      [
+       "k7",
+       "ok:v"
+      ]
+     ],
+     "expect": null,
+     "len": 5
+    }
+   ],
+   "order_free": true
+  }
+ ]
+}

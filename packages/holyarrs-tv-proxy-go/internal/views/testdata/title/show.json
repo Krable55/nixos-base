@@ -1,0 +1,56 @@
+{
+ "ask": null,
+ "backdrop": "https://image.tmdb.org/t/p/w1280/b601.jpg",
+ "dates": {
+  "first_air": "2026-11-24",
+  "last_air": "2026-11-24"
+ },
+ "episode_runtime": 55,
+ "genres": [
+  "Drama"
+ ],
+ "in_library": true,
+ "kind": "show",
+ "name": "Example Series",
+ "origin_country": [
+  "US"
+ ],
+ "original_language": "en",
+ "overview": "Example overview.",
+ "people": [
+  {
+   "character": "Show Lead",
+   "id": "4",
+   "name": "Example Person 4",
+   "profile": "https://image.tmdb.org/t/p/w185/f4.jpg",
+   "role": "actor"
+  },
+  {
+   "id": "5",
+   "name": "Example Person 5",
+   "profile": "https://image.tmdb.org/t/p/w185/f5.jpg",
+   "role": "creator"
+  }
+ ],
+ "poster": "https://image.tmdb.org/t/p/w342/p601.jpg",
+ "quality": "HD",
+ "seasons": [
+  {
+   "episode_count": 1,
+   "number": 0
+  },
+  {
+   "episode_count": 3,
+   "number": 1,
+   "year": 2026
+  }
+ ],
+ "similar": [],
+ "similar_note": "SENTINEL",
+ "status": "Ended",
+ "tagline": "Another line.",
+ "title_id": 72,
+ "tmdb_id": "601",
+ "videos": [],
+ "year": 2026
+}

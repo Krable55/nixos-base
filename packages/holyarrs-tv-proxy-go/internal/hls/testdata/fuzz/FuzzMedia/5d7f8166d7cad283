@@ -1,0 +1,4 @@
+go test fuzz v1
+[]byte("#EXTM3U\n#EXT-X-TARGETDURATION:1\n#EXTINF:0,\n0\n#EXT-X-ENDLIST")
+string("/api/v1/trailer/stream/TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT/ /")
+string("a")

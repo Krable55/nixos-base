@@ -1,0 +1,4040 @@
+{
+ "public": [
+  {
+   "addr": "0.0.0.0",
+   "python": false
+  },
+  {
+   "addr": "0.0.0.1",
+   "python": false
+  },
+  {
+   "addr": "0.127.255.255",
+   "python": false
+  },
+  {
+   "addr": "0.255.255.254",
+   "python": false
+  },
+  {
+   "addr": "0.255.255.255",
+   "python": false
+  },
+  {
+   "addr": "1.0.0.0",
+   "python": true
+  },
+  {
+   "addr": "9.255.255.255",
+   "python": true
+  },
+  {
+   "addr": "10.0.0.0",
+   "python": false
+  },
+  {
+   "addr": "10.0.0.1",
+   "python": false
+  },
+  {
+   "addr": "10.127.255.255",
+   "python": false
+  },
+  {
+   "addr": "10.255.255.254",
+   "python": false
+  },
+  {
+   "addr": "10.255.255.255",
+   "python": false
+  },
+  {
+   "addr": "11.0.0.0",
+   "python": true
+  },
+  {
+   "addr": "100.63.255.255",
+   "python": true
+  },
+  {
+   "addr": "100.64.0.0",
+   "python": false
+  },
+  {
+   "addr": "100.64.0.1",
+   "python": false
+  },
+  {
+   "addr": "100.95.255.255",
+   "python": false
+  },
+  {
+   "addr": "100.127.255.254",
+   "python": false
+  },
+  {
+   "addr": "100.127.255.255",
+   "python": false
+  },
+  {
+   "addr": "100.128.0.0",
+   "python": true
+  },
+  {
+   "addr": "126.255.255.255",
+   "python": true
+  },
+  {
+   "addr": "127.0.0.0",
+   "python": false
+  },
+  {
+   "addr": "127.0.0.1",
+   "python": false
+  },
+  {
+   "addr": "127.127.255.255",
+   "python": false
+  },
+  {
+   "addr": "127.255.255.254",
+   "python": false
+  },
+  {
+   "addr": "127.255.255.255",
+   "python": false
+  },
+  {
+   "addr": "128.0.0.0",
+   "python": true
+  },
+  {
+   "addr": "169.253.255.255",
+   "python": true
+  },
+  {
+   "addr": "169.254.0.0",
+   "python": false
+  },
+  {
+   "addr": "169.254.0.1",
+   "python": false
+  },
+  {
+   "addr": "169.254.127.255",
+   "python": false
+  },
+  {
+   "addr": "169.254.255.254",
+   "python": false
+  },
+  {
+   "addr": "169.254.255.255",
+   "python": false
+  },
+  {
+   "addr": "169.255.0.0",
+   "python": true
+  },
+  {
+   "addr": "172.15.255.255",
+   "python": true
+  },
+  {
+   "addr": "172.16.0.0",
+   "python": false
+  },
+  {
+   "addr": "172.16.0.1",
+   "python": false
+  },
+  {
+   "addr": "172.23.255.255",
+   "python": false
+  },
+  {
+   "addr": "172.31.255.254",
+   "python": false
+  },
+  {
+   "addr": "172.31.255.255",
+   "python": false
+  },
+  {
+   "addr": "172.32.0.0",
+   "python": true
+  },
+  {
+   "addr": "191.255.255.255",
+   "python": true
+  },
+  {
+   "addr": "192.0.0.0",
+   "python": false
+  },
+  {
+   "addr": "192.0.0.1",
+   "python": false
+  },
+  {
+   "addr": "192.0.0.127",
+   "python": false
+  },
+  {
+   "addr": "192.0.0.254",
+   "python": false
+  },
+  {
+   "addr": "192.0.0.255",
+   "python": false
+  },
+  {
+   "addr": "192.0.1.0",
+   "python": true
+  },
+  {
+   "addr": "192.0.1.255",
+   "python": true
+  },
+  {
+   "addr": "192.0.2.0",
+   "python": false
+  },
+  {
+   "addr": "192.0.2.1",
+   "python": false
+  },
+  {
+   "addr": "192.0.2.127",
+   "python": false
+  },
+  {
+   "addr": "192.0.2.254",
+   "python": false
+  },
+  {
+   "addr": "192.0.2.255",
+   "python": false
+  },
+  {
+   "addr": "192.0.3.0",
+   "python": true
+  },
+  {
+   "addr": "192.88.98.255",
+   "python": true
+  },
+  {
+   "addr": "192.88.99.0",
+   "python": true
+  },
+  {
+   "addr": "192.88.99.1",
+   "python": true
+  },
+  {
+   "addr": "192.88.99.127",
+   "python": true
+  },
+  {
+   "addr": "192.88.99.254",
+   "python": true
+  },
+  {
+   "addr": "192.88.99.255",
+   "python": true
+  },
+  {
+   "addr": "192.88.100.0",
+   "python": true
+  },
+  {
+   "addr": "192.167.255.255",
+   "python": true
+  },
+  {
+   "addr": "192.168.0.0",
+   "python": false
+  },
+  {
+   "addr": "192.168.0.1",
+   "python": false
+  },
+  {
+   "addr": "192.168.127.255",
+   "python": false
+  },
+  {
+   "addr": "192.168.255.254",
+   "python": false
+  },
+  {
+   "addr": "192.168.255.255",
+   "python": false
+  },
+  {
+   "addr": "192.169.0.0",
+   "python": true
+  },
+  {
+   "addr": "198.17.255.255",
+   "python": true
+  },
+  {
+   "addr": "198.18.0.0",
+   "python": false
+  },
+  {
+   "addr": "198.18.0.1",
+   "python": false
+  },
+  {
+   "addr": "198.18.255.255",
+   "python": false
+  },
+  {
+   "addr": "198.19.255.254",
+   "python": false
+  },
+  {
+   "addr": "198.19.255.255",
+   "python": false
+  },
+  {
+   "addr": "198.20.0.0",
+   "python": true
+  },
+  {
+   "addr": "198.51.99.255",
+   "python": true
+  },
+  {
+   "addr": "198.51.100.0",
+   "python": false
+  },
+  {
+   "addr": "198.51.100.1",
+   "python": false
+  },
+  {
+   "addr": "198.51.100.127",
+   "python": false
+  },
+  {
+   "addr": "198.51.100.254",
+   "python": false
+  },
+  {
+   "addr": "198.51.100.255",
+   "python": false
+  },
+  {
+   "addr": "198.51.101.0",
+   "python": true
+  },
+  {
+   "addr": "203.0.112.255",
+   "python": true
+  },
+  {
+   "addr": "203.0.113.0",
+   "python": false
+  },
+  {
+   "addr": "203.0.113.1",
+   "python": false
+  },
+  {
+   "addr": "203.0.113.127",
+   "python": false
+  },
+  {
+   "addr": "203.0.113.254",
+   "python": false
+  },
+  {
+   "addr": "203.0.113.255",
+   "python": false
+  },
+  {
+   "addr": "203.0.114.0",
+   "python": true
+  },
+  {
+   "addr": "223.255.255.255",
+   "python": true
+  },
+  {
+   "addr": "224.0.0.0",
+   "python": false
+  },
+  {
+   "addr": "224.0.0.1",
+   "python": false
+  },
+  {
+   "addr": "231.255.255.255",
+   "python": false
+  },
+  {
+   "addr": "239.255.255.254",
+   "python": false
+  },
+  {
+   "addr": "239.255.255.255",
+   "python": false
+  },
+  {
+   "addr": "240.0.0.0",
+   "python": false
+  },
+  {
+   "addr": "240.0.0.1",
+   "python": false
+  },
+  {
+   "addr": "247.255.255.255",
+   "python": false
+  },
+  {
+   "addr": "255.255.255.254",
+   "python": false
+  },
+  {
+   "addr": "255.255.255.255",
+   "python": false
+  },
+  {
+   "addr": "192.31.195.255",
+   "python": true
+  },
+  {
+   "addr": "192.31.196.0",
+   "python": true
+  },
+  {
+   "addr": "192.31.196.1",
+   "python": true
+  },
+  {
+   "addr": "192.31.196.127",
+   "python": true
+  },
+  {
+   "addr": "192.31.196.254",
+   "python": true
+  },
+  {
+   "addr": "192.31.196.255",
+   "python": true
+  },
+  {
+   "addr": "192.31.197.0",
+   "python": true
+  },
+  {
+   "addr": "192.52.192.255",
+   "python": true
+  },
+  {
+   "addr": "192.52.193.0",
+   "python": true
+  },
+  {
+   "addr": "192.52.193.1",
+   "python": true
+  },
+  {
+   "addr": "192.52.193.127",
+   "python": true
+  },
+  {
+   "addr": "192.52.193.254",
+   "python": true
+  },
+  {
+   "addr": "192.52.193.255",
+   "python": true
+  },
+  {
+   "addr": "192.52.194.0",
+   "python": true
+  },
+  {
+   "addr": "192.175.47.255",
+   "python": true
+  },
+  {
+   "addr": "192.175.48.0",
+   "python": true
+  },
+  {
+   "addr": "192.175.48.1",
+   "python": true
+  },
+  {
+   "addr": "192.175.48.127",
+   "python": true
+  },
+  {
+   "addr": "192.175.48.254",
+   "python": true
+  },
+  {
+   "addr": "192.175.48.255",
+   "python": true
+  },
+  {
+   "addr": "192.175.49.0",
+   "python": true
+  },
+  {
+   "addr": "0.0.0.2",
+   "python": false
+  },
+  {
+   "addr": "::fffe:ffff:ffff",
+   "python": false
+  },
+  {
+   "addr": "::ffff:0.0.0.0",
+   "python": false
+  },
+  {
+   "addr": "::ffff:0.0.0.1",
+   "python": false
+  },
+  {
+   "addr": "::ffff:127.255.255.255",
+   "python": false
+  },
+  {
+   "addr": "::ffff:255.255.255.254",
+   "python": false
+  },
+  {
+   "addr": "::ffff:255.255.255.255",
+   "python": false
+  },
+  {
+   "addr": "::1:0:0:0",
+   "python": false
+  },
+  {
+   "addr": "64:ff9a:ffff:ffff:ffff:ffff:ffff:ffff",
+   "python": false
+  },
+  {
+   "addr": "64:ff9b::",
+   "python": false
+  },
+  {
+   "addr": "64:ff9b::1",
+   "python": false
+  },
+  {
+   "addr": "64:ff9b::7fff:ffff",
+   "python": false
+  },
+  {
+   "addr": "64:ff9b::ffff:fffe",
+   "python": false
+  },
+  {
+   "addr": "64:ff9b::ffff:ffff",
+   "python": false
+  },
+  {
+   "addr": "64:ff9b::1:0:0",
+   "python": false
+  },
+  {
+   "addr": "64:ff9b:0:ffff:ffff:ffff:ffff:ffff",
+   "python": false
+  },
+  {
+   "addr": "64:ff9b:1::",
+   "python": false
+  },
+  {
+   "addr": "64:ff9b:1::1",
+   "python": false
+  },
+  {
+   "addr": "64:ff9b:1:7fff:ffff:ffff:ffff:ffff",
+   "python": false
+  },
+  {
+   "addr": "64:ff9b:1:ffff:ffff:ffff:ffff:fffe",
+   "python": false
+  },
+  {
+   "addr": "64:ff9b:1:ffff:ffff:ffff:ffff:ffff",
+   "python": false
+  },
+  {
+   "addr": "64:ff9b:2::",
+   "python": false
+  },
+  {
+   "addr": "ff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+   "python": false
+  },
+  {
+   "addr": "100::",
+   "python": false
+  },
+  {
+   "addr": "100::1",
+   "python": false
+  },
+  {
+   "addr": "100::7fff:ffff:ffff:ffff",
+   "python": false
+  },
+  {
+   "addr": "100::ffff:ffff:ffff:fffe",
+   "python": false
+  },
+  {
+   "addr": "100::ffff:ffff:ffff:ffff",
+   "python": false
+  },
+  {
+   "addr": "100:0:0:1::",
+   "python": false
+  },
+  {
+   "addr": "2000:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+   "python": true
+  },
+  {
+   "addr": "2001::",
+   "python": false
+  },
+  {
+   "addr": "2001::1",
+   "python": false
+  },
+  {
+   "addr": "2001:ff:ffff:ffff:ffff:ffff:ffff:ffff",
+   "python": false
+  },
+  {
+   "addr": "2001:1ff:ffff:ffff:ffff:ffff:ffff:fffe",
+   "python": false
+  },
+  {
+   "addr": "2001:1ff:ffff:ffff:ffff:ffff:ffff:ffff",
+   "python": false
+  },
+  {
+   "addr": "2001:200::",
+   "python": true
+  },
+  {
+   "addr": "2001:0:7fff:ffff:ffff:ffff:ffff:ffff",
+   "python": false
+  },
+  {
+   "addr": "2001:0:ffff:ffff:ffff:ffff:ffff:fffe",
+   "python": false
+  },
+  {
+   "addr": "2001:0:ffff:ffff:ffff:ffff:ffff:ffff",
+   "python": false
+  },
+  {
+   "addr": "2001:1::",
+   "python": false
+  },
+  {
+   "addr": "2001:db7:ffff:ffff:ffff:ffff:ffff:ffff",
+   "python": true
+  },
+  {
+   "addr": "2001:db8::",
+   "python": false
+  },
+  {
+   "addr": "2001:db8::1",
+   "python": false
+  },
+  {
+   "addr": "2001:db8:7fff:ffff:ffff:ffff:ffff:ffff",
+   "python": false
+  },
+  {
+   "addr": "2001:db8:ffff:ffff:ffff:ffff:ffff:fffe",
+   "python": false
+  },
+  {
+   "addr": "2001:db8:ffff:ffff:ffff:ffff:ffff:ffff",
+   "python": false
+  },
+  {
+   "addr": "2001:db9::",
+   "python": true
+  },
+  {
+   "addr": "2001:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+   "python": true
+  },
+  {
+   "addr": "2002::",
+   "python": false
+  },
+  {
+   "addr": "2002::1",
+   "python": false
+  },
+  {
+   "addr": "2002:7fff:ffff:ffff:ffff:ffff:ffff:ffff",
+   "python": false
+  },
+  {
+   "addr": "2002:ffff:ffff:ffff:ffff:ffff:ffff:fffe",
+   "python": false
+  },
+  {
+   "addr": "2002:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+   "python": false
+  },
+  {
+   "addr": "2003::",
+   "python": true
+  },
+  {
+   "addr": "3ffe:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+   "python": true
+  },
+  {
+   "addr": "3fff::",
+   "python": false
+  },
+  {
+   "addr": "3fff::1",
+   "python": false
+  },
+  {
+   "addr": "3fff:7ff:ffff:ffff:ffff:ffff:ffff:ffff",
+   "python": false
+  },
+  {
+   "addr": "3fff:fff:ffff:ffff:ffff:ffff:ffff:fffe",
+   "python": false
+  },
+  {
+   "addr": "3fff:fff:ffff:ffff:ffff:ffff:ffff:ffff",
+   "python": false
+  },
+  {
+   "addr": "3fff:1000::",
+   "python": true
+  },
+  {
+   "addr": "5eff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+   "python": false
+  },
+  {
+   "addr": "5f00::",
+   "python": false
+  },
+  {
+   "addr": "5f00::1",
+   "python": false
+  },
+  {
+   "addr": "5f00:7fff:ffff:ffff:ffff:ffff:ffff:ffff",
+   "python": false
+  },
+  {
+   "addr": "5f00:ffff:ffff:ffff:ffff:ffff:ffff:fffe",
+   "python": false
+  },
+  {
+   "addr": "5f00:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+   "python": false
+  },
+  {
+   "addr": "5f01::",
+   "python": false
+  },
+  {
+   "addr": "fbff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+   "python": false
+  },
+  {
+   "addr": "fc00::",
+   "python": false
+  },
+  {
+   "addr": "fc00::1",
+   "python": false
+  },
+  {
+   "addr": "fcff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+   "python": false
+  },
+  {
+   "addr": "fdff:ffff:ffff:ffff:ffff:ffff:ffff:fffe",
+   "python": false
+  },
+  {
+   "addr": "fdff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+   "python": false
+  },
+  {
+   "addr": "fe00::",
+   "python": false
+  },
+  {
+   "addr": "fe7f:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+   "python": false
+  },
+  {
+   "addr": "fe80::",
+   "python": false
+  },
+  {
+   "addr": "fe80::1",
+   "python": false
+  },
+  {
+   "addr": "fe9f:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+   "python": false
+  },
+  {
+   "addr": "febf:ffff:ffff:ffff:ffff:ffff:ffff:fffe",
+   "python": false
+  },
+  {
+   "addr": "febf:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+   "python": false
+  },
+  {
+   "addr": "fec0::",
+   "python": false
+  },
+  {
+   "addr": "fec0::1",
+   "python": false
+  },
+  {
+   "addr": "fedf:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+   "python": false
+  },
+  {
+   "addr": "feff:ffff:ffff:ffff:ffff:ffff:ffff:fffe",
+   "python": false
+  },
+  {
+   "addr": "feff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+   "python": false
+  },
+  {
+   "addr": "ff00::",
+   "python": false
+  },
+  {
+   "addr": "ff00::1",
+   "python": false
+  },
+  {
+   "addr": "ff7f:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+   "python": false
+  },
+  {
+   "addr": "ffff:ffff:ffff:ffff:ffff:ffff:ffff:fffe",
+   "python": false
+  },
+  {
+   "addr": "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+   "python": false
+  },
+  {
+   "addr": "1fff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+   "python": false
+  },
+  {
+   "addr": "2000::",
+   "python": true
+  },
+  {
+   "addr": "2000::1",
+   "python": true
+  },
+  {
+   "addr": "2fff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+   "python": true
+  },
+  {
+   "addr": "3fff:ffff:ffff:ffff:ffff:ffff:ffff:fffe",
+   "python": true
+  },
+  {
+   "addr": "3fff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+   "python": true
+  },
+  {
+   "addr": "4000::",
+   "python": false
+  },
+  {
+   "addr": "4000::1",
+   "python": false
+  },
+  {
+   "addr": "4fff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+   "python": false
+  },
+  {
+   "addr": "5fff:ffff:ffff:ffff:ffff:ffff:ffff:fffe",
+   "python": false
+  },
+  {
+   "addr": "5fff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+   "python": false
+  },
+  {
+   "addr": "6000::",
+   "python": false
+  },
+  {
+   "addr": "7f:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+   "python": false
+  },
+  {
+   "addr": "ff:ffff:ffff:ffff:ffff:ffff:ffff:fffe",
+   "python": false
+  },
+  {
+   "addr": "7fff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+   "python": false
+  },
+  {
+   "addr": "8000::",
+   "python": false
+  },
+  {
+   "addr": "8000::1",
+   "python": false
+  },
+  {
+   "addr": "bfff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+   "python": false
+  },
+  {
+   "addr": "2001:485f:ffff:ffff:ffff:ffff:ffff:ffff",
+   "python": true
+  },
+  {
+   "addr": "2001:4860::",
+   "python": true
+  },
+  {
+   "addr": "2001:4860::1",
+   "python": true
+  },
+  {
+   "addr": "2001:4860:7fff:ffff:ffff:ffff:ffff:ffff",
+   "python": true
+  },
+  {
+   "addr": "2001:4860:ffff:ffff:ffff:ffff:ffff:fffe",
+   "python": true
+  },
+  {
+   "addr": "2001:4860:ffff:ffff:ffff:ffff:ffff:ffff",
+   "python": true
+  },
+  {
+   "addr": "2001:4861::",
+   "python": true
+  },
+  {
+   "addr": "29ff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+   "python": true
+  },
+  {
+   "addr": "2a00::",
+   "python": true
+  },
+  {
+   "addr": "2a00::1",
+   "python": true
+  },
+  {
+   "addr": "2a07:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+   "python": true
+  },
+  {
+   "addr": "2a0f:ffff:ffff:ffff:ffff:ffff:ffff:fffe",
+   "python": true
+  },
+  {
+   "addr": "2a0f:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+   "python": true
+  },
+  {
+   "addr": "2a10::",
+   "python": true
+  },
+  {
+   "addr": "8.8.8.8",
+   "python": true
+  },
+  {
+   "addr": "142.250.1.1",
+   "python": true
+  },
+  {
+   "addr": "203.0.113.9",
+   "python": false
+  },
+  {
+   "addr": "2607:f8b0::1",
+   "python": true
+  },
+  {
+   "addr": "2600:1700::9",
+   "python": true
+  },
+  {
+   "addr": "2a00:1450:4001::1",
+   "python": true
+  },
+  {
+   "addr": "1.1.1.1",
+   "python": true
+  },
+  {
+   "addr": "fe80::1%en0",
+   "python": false
+  },
+  {
+   "addr": "::ffff:10.0.0.1",
+   "python": false
+  },
+  {
+   "addr": "::ffff:142.250.1.1",
+   "python": false
+  },
+  {
+   "addr": "64:ff9b::a00:1",
+   "python": false
+  },
+  {
+   "addr": "2002:a00:1::1",
+   "python": false
+  }
+ ],
+ "queries": [
+  {
+   "family": 6,
+   "query": "ip=2600%3A1700%3A%3A9&x=1"
+  },
+  {
+   "family": 4,
+   "query": "x=1&ip=203.0.113.9"
+  },
+  {
+   "family": null,
+   "query": "x=1"
+  },
+  {
+   "family": null,
+   "query": "ip=junk"
+  },
+  {
+   "family": null,
+   "query": ""
+  },
+  {
+   "family": 6,
+   "query": "ip=2600::9"
+  },
+  {
+   "family": 6,
+   "query": "ip=::ffff:1.2.3.4"
+  },
+  {
+   "family": 6,
+   "query": "ip=%3A%3Affff%3A1.2.3.4"
+  },
+  {
+   "family": 6,
+   "query": "ip=fe80::1%25en0"
+  },
+  {
+   "family": 4,
+   "query": "ip=1.2.3.4&ip=2600::9"
+  },
+  {
+   "family": 6,
+   "query": "ip=&ip=2600::9"
+  },
+  {
+   "family": 6,
+   "query": "ip&ip=2600::9"
+  },
+  {
+   "family": null,
+   "query": "ip=junk&ip=1.2.3.4"
+  },
+  {
+   "family": 4,
+   "query": "%69p=1.2.3.4"
+  },
+  {
+   "family": 4,
+   "query": "i%70=1.2.3.4"
+  },
+  {
+   "family": null,
+   "query": "IP=1.2.3.4"
+  },
+  {
+   "family": null,
+   "query": "ip=01.2.3.4"
+  },
+  {
+   "family": null,
+   "query": "ip=1.2.3"
+  },
+  {
+   "family": null,
+   "query": "ip=256.1.1.1"
+  },
+  {
+   "family": null,
+   "query": "ip=+1.2.3.4"
+  },
+  {
+   "family": null,
+   "query": "ip=%201.2.3.4"
+  },
+  {
+   "family": null,
+   "query": "ip=1.2.3.4%00"
+  },
+  {
+   "family": null,
+   "query": "ip=1.2.3.4;x=1"
+  },
+  {
+   "family": null,
+   "query": "x=1;ip=1.2.3.4"
+  },
+  {
+   "family": null,
+   "query": "ip=%zz"
+  },
+  {
+   "family": null,
+   "query": "ip=%ff"
+  },
+  {
+   "family": null,
+   "query": "ip=::1%"
+  },
+  {
+   "family": null,
+   "query": "ip=::1%/x"
+  },
+  {
+   "family": null,
+   "query": "ip=::1%a%b"
+  },
+  {
+   "family": 4,
+   "query": "a=b=c&ip=1.2.3.4"
+  },
+  {
+   "family": 4,
+   "query": "&&ip=1.2.3.4&&"
+  },
+  {
+   "family": 4,
+   "query": "ip=1.2.3.4&"
+  },
+  {
+   "family": null,
+   "query": "ip=%2"
+  },
+  {
+   "family": null,
+   "query": "ip=%"
+  },
+  {
+   "family": 6,
+   "query": "ip=::1"
+  },
+  {
+   "family": 6,
+   "query": "ip=0:0:0:0:0:0:0:1"
+  },
+  {
+   "family": 6,
+   "query": "ip=2001:DB8::1"
+  },
+  {
+   "family": null,
+   "query": "ip=1.2.3.4/32"
+  },
+  {
+   "family": null,
+   "query": "ip= 1.2.3.4"
+  },
+  {
+   "family": null,
+   "query": "ip=1.2.3.4 "
+  },
+  {
+   "family": null,
+   "query": "ip=[::1]"
+  },
+  {
+   "family": null,
+   "query": "ip=1.2.3.4."
+  },
+  {
+   "family": 6,
+   "query": "ip=::1.2.3.4"
+  },
+  {
+   "family": 6,
+   "query": "ip=1::1.2.3.4"
+  },
+  {
+   "family": null,
+   "query": "ip=1::01.2.3.4"
+  }
+ ],
+ "redirects": [
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "location": "http://b.googlevideo.com/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "location": "https://evil.test/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "location": "https://googlevideo.com.evil/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "location": "https://u@b.googlevideo.com/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "location": "https://b.googlevideo.com:8443/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "location": "https://142.250.1.1/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "location": "//evil.test/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "location": "https://evil.test\\.googlevideo.com/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "location": "https://b.googlevideo.com/a b",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "location": "/a b",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "location": "",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "/next",
+   "ok": true,
+   "target": "/next"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "next",
+   "ok": true,
+   "target": "/a/b/next"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "./next",
+   "ok": true,
+   "target": "/a/b/next"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "../next",
+   "ok": true,
+   "target": "/a/next"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "../../../../x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "/../x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "/./x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "?q=1",
+   "ok": true,
+   "target": "/a/b/c?q=1"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": 6,
+   "host": "b.googlevideo.com",
+   "location": "?",
+   "ok": true,
+   "target": "/a/b/c?ip=2600::9&x=1"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": 6,
+   "host": "b.googlevideo.com",
+   "location": "#f",
+   "ok": true,
+   "target": "/a/b/c?ip=2600::9&x=1"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": 4,
+   "host": "b.googlevideo.com",
+   "location": "?ip=203.0.113.9",
+   "ok": true,
+   "target": "/a/b/c?ip=203.0.113.9"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": 4,
+   "host": "b.googlevideo.com",
+   "location": "/c?ip=203.0.113.9",
+   "ok": true,
+   "target": "/c?ip=203.0.113.9"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "//c.googlevideo.com/x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "//C.GOOGLEVIDEO.COM:443/x?y",
+   "ok": true,
+   "target": "/x?y"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com?z",
+   "ok": true,
+   "target": "/?z"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com/p/../q",
+   "ok": true,
+   "target": "/p/../q"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "x//y",
+   "ok": true,
+   "target": "/a/b/x/y"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "/x//y",
+   "ok": true,
+   "target": "/x//y"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "a/./b/../c",
+   "ok": true,
+   "target": "/a/b/a/c"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "a/..",
+   "ok": true,
+   "target": "/a/b/"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "a/.",
+   "ok": true,
+   "target": "/a/b/a/"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": ".",
+   "ok": true,
+   "target": "/a/b/"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "..",
+   "ok": true,
+   "target": "/a/"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "/",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "https:/x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "https:x",
+   "ok": true,
+   "target": "/a/b/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "HTTPS://c.googlevideo.com/x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "location": "http:x",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": 6,
+   "host": "b.googlevideo.com",
+   "location": "//",
+   "ok": true,
+   "target": "/a/b/c?ip=2600::9&x=1"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "///x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com#@evil.test",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com/x#frag",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "x;y=1",
+   "ok": true,
+   "target": "/a/b/x;y=1"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "x?a=b#c",
+   "ok": true,
+   "target": "/a/b/x?a=b"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": 6,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com/x?ip=::1",
+   "ok": true,
+   "target": "/x?ip=::1"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "%2e%2e/x",
+   "ok": true,
+   "target": "/a/b/%2e%2e/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "a%2Fb",
+   "ok": true,
+   "target": "/a/b/a%2Fb"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "a/%2e%2e/b",
+   "ok": true,
+   "target": "/a/b/a/%2e%2e/b"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com:443",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "location": "mailto:x",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "location": "javascript:x",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "1:x",
+   "ok": true,
+   "target": "/a/b/1:x"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "location": "a:b",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "//b.googlevideo.com",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "//b.googlevideo.com/",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "/a/b/../../../..",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "c/../../..",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com/a/./b/.",
+   "ok": true,
+   "target": "/a/./b/."
+  },
+  {
+   "base": "https://b.googlevideo.com/a/b/c?ip=2600::9&x=1#f",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com/a/b/..",
+   "ok": true,
+   "target": "/a/b/.."
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "location": "http://b.googlevideo.com/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "location": "https://evil.test/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "location": "https://googlevideo.com.evil/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "location": "https://u@b.googlevideo.com/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "location": "https://b.googlevideo.com:8443/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "location": "https://142.250.1.1/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "location": "//evil.test/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "location": "https://evil.test\\.googlevideo.com/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "location": "https://b.googlevideo.com/a b",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "location": "/a b",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "location": "",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "/next",
+   "ok": true,
+   "target": "/next"
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "next",
+   "ok": true,
+   "target": "/next"
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "./next",
+   "ok": true,
+   "target": "/next"
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "../next",
+   "ok": true,
+   "target": "/next"
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "../../../../x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "/../x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "/./x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "?q=1",
+   "ok": true,
+   "target": "/?q=1"
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "?",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "#f",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": 4,
+   "host": "b.googlevideo.com",
+   "location": "?ip=203.0.113.9",
+   "ok": true,
+   "target": "/?ip=203.0.113.9"
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": 4,
+   "host": "b.googlevideo.com",
+   "location": "/c?ip=203.0.113.9",
+   "ok": true,
+   "target": "/c?ip=203.0.113.9"
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "//c.googlevideo.com/x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "//C.GOOGLEVIDEO.COM:443/x?y",
+   "ok": true,
+   "target": "/x?y"
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com?z",
+   "ok": true,
+   "target": "/?z"
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com/p/../q",
+   "ok": true,
+   "target": "/p/../q"
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "x//y",
+   "ok": true,
+   "target": "/x/y"
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "/x//y",
+   "ok": true,
+   "target": "/x//y"
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "a/./b/../c",
+   "ok": true,
+   "target": "/a/c"
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "a/..",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "a/.",
+   "ok": true,
+   "target": "/a/"
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": ".",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "..",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "/",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "https:/x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "https:x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "HTTPS://c.googlevideo.com/x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "location": "http:x",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "//",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "///x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com#@evil.test",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com/x#frag",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "x;y=1",
+   "ok": true,
+   "target": "/x;y=1"
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "x?a=b#c",
+   "ok": true,
+   "target": "/x?a=b"
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": 6,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com/x?ip=::1",
+   "ok": true,
+   "target": "/x?ip=::1"
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "%2e%2e/x",
+   "ok": true,
+   "target": "/%2e%2e/x"
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "a%2Fb",
+   "ok": true,
+   "target": "/a%2Fb"
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "a/%2e%2e/b",
+   "ok": true,
+   "target": "/a/%2e%2e/b"
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com:443",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "location": "mailto:x",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "location": "javascript:x",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "1:x",
+   "ok": true,
+   "target": "/1:x"
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "location": "a:b",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "//b.googlevideo.com",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "//b.googlevideo.com/",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "/a/b/../../../..",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "c/../../..",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com/a/./b/.",
+   "ok": true,
+   "target": "/a/./b/."
+  },
+  {
+   "base": "https://b.googlevideo.com",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com/a/b/..",
+   "ok": true,
+   "target": "/a/b/.."
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "location": "http://b.googlevideo.com/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "location": "https://evil.test/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "location": "https://googlevideo.com.evil/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "location": "https://u@b.googlevideo.com/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "location": "https://b.googlevideo.com:8443/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "location": "https://142.250.1.1/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "location": "//evil.test/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "location": "https://evil.test\\.googlevideo.com/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "location": "https://b.googlevideo.com/a b",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "location": "/a b",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "location": "",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "/next",
+   "ok": true,
+   "target": "/next"
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "next",
+   "ok": true,
+   "target": "/next"
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "./next",
+   "ok": true,
+   "target": "/next"
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "../next",
+   "ok": true,
+   "target": "/next"
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "../../../../x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "/../x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "/./x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "?q=1",
+   "ok": true,
+   "target": "/?q=1"
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "?",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "#f",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": 4,
+   "host": "b.googlevideo.com",
+   "location": "?ip=203.0.113.9",
+   "ok": true,
+   "target": "/?ip=203.0.113.9"
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": 4,
+   "host": "b.googlevideo.com",
+   "location": "/c?ip=203.0.113.9",
+   "ok": true,
+   "target": "/c?ip=203.0.113.9"
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "//c.googlevideo.com/x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "//C.GOOGLEVIDEO.COM:443/x?y",
+   "ok": true,
+   "target": "/x?y"
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com?z",
+   "ok": true,
+   "target": "/?z"
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com/p/../q",
+   "ok": true,
+   "target": "/p/../q"
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "x//y",
+   "ok": true,
+   "target": "/x/y"
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "/x//y",
+   "ok": true,
+   "target": "/x//y"
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "a/./b/../c",
+   "ok": true,
+   "target": "/a/c"
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "a/..",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "a/.",
+   "ok": true,
+   "target": "/a/"
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": ".",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "..",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "/",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "https:/x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "https:x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "HTTPS://c.googlevideo.com/x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "location": "http:x",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "//",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "///x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com#@evil.test",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com/x#frag",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "x;y=1",
+   "ok": true,
+   "target": "/x;y=1"
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "x?a=b#c",
+   "ok": true,
+   "target": "/x?a=b"
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": 6,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com/x?ip=::1",
+   "ok": true,
+   "target": "/x?ip=::1"
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "%2e%2e/x",
+   "ok": true,
+   "target": "/%2e%2e/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "a%2Fb",
+   "ok": true,
+   "target": "/a%2Fb"
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "a/%2e%2e/b",
+   "ok": true,
+   "target": "/a/%2e%2e/b"
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com:443",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "location": "mailto:x",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "location": "javascript:x",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "1:x",
+   "ok": true,
+   "target": "/1:x"
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "location": "a:b",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "//b.googlevideo.com",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "//b.googlevideo.com/",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "/a/b/../../../..",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "c/../../..",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com/a/./b/.",
+   "ok": true,
+   "target": "/a/./b/."
+  },
+  {
+   "base": "https://b.googlevideo.com/",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com/a/b/..",
+   "ok": true,
+   "target": "/a/b/.."
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "location": "http://b.googlevideo.com/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "location": "https://evil.test/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "location": "https://googlevideo.com.evil/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "location": "https://u@b.googlevideo.com/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "location": "https://b.googlevideo.com:8443/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "location": "https://142.250.1.1/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "location": "//evil.test/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "location": "https://evil.test\\.googlevideo.com/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "location": "https://b.googlevideo.com/a b",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "location": "/a b",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "location": "",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "/next",
+   "ok": true,
+   "target": "/next"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "next",
+   "ok": true,
+   "target": "/a/next"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "./next",
+   "ok": true,
+   "target": "/a/next"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "../next",
+   "ok": true,
+   "target": "/next"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "../../../../x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "/../x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "/./x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "?q=1",
+   "ok": true,
+   "target": "/a/?q=1"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "?",
+   "ok": true,
+   "target": "/a/"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "#f",
+   "ok": true,
+   "target": "/a/"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": 4,
+   "host": "b.googlevideo.com",
+   "location": "?ip=203.0.113.9",
+   "ok": true,
+   "target": "/a/?ip=203.0.113.9"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": 4,
+   "host": "b.googlevideo.com",
+   "location": "/c?ip=203.0.113.9",
+   "ok": true,
+   "target": "/c?ip=203.0.113.9"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "//c.googlevideo.com/x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "//C.GOOGLEVIDEO.COM:443/x?y",
+   "ok": true,
+   "target": "/x?y"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com?z",
+   "ok": true,
+   "target": "/?z"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com/p/../q",
+   "ok": true,
+   "target": "/p/../q"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "x//y",
+   "ok": true,
+   "target": "/a/x/y"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "/x//y",
+   "ok": true,
+   "target": "/x//y"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "a/./b/../c",
+   "ok": true,
+   "target": "/a/a/c"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "a/..",
+   "ok": true,
+   "target": "/a/"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "a/.",
+   "ok": true,
+   "target": "/a/a/"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": ".",
+   "ok": true,
+   "target": "/a/"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "..",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "/",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "https:/x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "https:x",
+   "ok": true,
+   "target": "/a/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "HTTPS://c.googlevideo.com/x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "location": "http:x",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "//",
+   "ok": true,
+   "target": "/a/"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "///x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com#@evil.test",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com/x#frag",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "x;y=1",
+   "ok": true,
+   "target": "/a/x;y=1"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "x?a=b#c",
+   "ok": true,
+   "target": "/a/x?a=b"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": 6,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com/x?ip=::1",
+   "ok": true,
+   "target": "/x?ip=::1"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "%2e%2e/x",
+   "ok": true,
+   "target": "/a/%2e%2e/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "a%2Fb",
+   "ok": true,
+   "target": "/a/a%2Fb"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "a/%2e%2e/b",
+   "ok": true,
+   "target": "/a/a/%2e%2e/b"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com:443",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "location": "mailto:x",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "location": "javascript:x",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "1:x",
+   "ok": true,
+   "target": "/a/1:x"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "location": "a:b",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "//b.googlevideo.com",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "//b.googlevideo.com/",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "/a/b/../../../..",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "c/../../..",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com/a/./b/.",
+   "ok": true,
+   "target": "/a/./b/."
+  },
+  {
+   "base": "https://b.googlevideo.com/a/",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com/a/b/..",
+   "ok": true,
+   "target": "/a/b/.."
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "location": "http://b.googlevideo.com/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "location": "https://evil.test/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "location": "https://googlevideo.com.evil/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "location": "https://u@b.googlevideo.com/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "location": "https://b.googlevideo.com:8443/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "location": "https://142.250.1.1/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "location": "//evil.test/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "location": "https://evil.test\\.googlevideo.com/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "location": "https://b.googlevideo.com/a b",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "location": "/a b",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "location": "",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "/next",
+   "ok": true,
+   "target": "/next"
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "next",
+   "ok": true,
+   "target": "/next"
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "./next",
+   "ok": true,
+   "target": "/next"
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "../next",
+   "ok": true,
+   "target": "/next"
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "../../../../x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "/../x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "/./x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "?q=1",
+   "ok": true,
+   "target": "/x?q=1"
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "?",
+   "ok": true,
+   "target": "/x?y=1"
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "#f",
+   "ok": true,
+   "target": "/x?y=1"
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": 4,
+   "host": "b.googlevideo.com",
+   "location": "?ip=203.0.113.9",
+   "ok": true,
+   "target": "/x?ip=203.0.113.9"
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": 4,
+   "host": "b.googlevideo.com",
+   "location": "/c?ip=203.0.113.9",
+   "ok": true,
+   "target": "/c?ip=203.0.113.9"
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "//c.googlevideo.com/x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "//C.GOOGLEVIDEO.COM:443/x?y",
+   "ok": true,
+   "target": "/x?y"
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com?z",
+   "ok": true,
+   "target": "/?z"
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com/p/../q",
+   "ok": true,
+   "target": "/p/../q"
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "x//y",
+   "ok": true,
+   "target": "/x/y"
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "/x//y",
+   "ok": true,
+   "target": "/x//y"
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "a/./b/../c",
+   "ok": true,
+   "target": "/a/c"
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "a/..",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "a/.",
+   "ok": true,
+   "target": "/a/"
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": ".",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "..",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "/",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "https:/x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "https:x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "HTTPS://c.googlevideo.com/x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "location": "http:x",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "//",
+   "ok": true,
+   "target": "/x?y=1"
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "///x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com#@evil.test",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com/x#frag",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "x;y=1",
+   "ok": true,
+   "target": "/x;y=1"
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "x?a=b#c",
+   "ok": true,
+   "target": "/x?a=b"
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": 6,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com/x?ip=::1",
+   "ok": true,
+   "target": "/x?ip=::1"
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "%2e%2e/x",
+   "ok": true,
+   "target": "/%2e%2e/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "a%2Fb",
+   "ok": true,
+   "target": "/a%2Fb"
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "a/%2e%2e/b",
+   "ok": true,
+   "target": "/a/%2e%2e/b"
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com:443",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "location": "mailto:x",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "location": "javascript:x",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "1:x",
+   "ok": true,
+   "target": "/1:x"
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "location": "a:b",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "//b.googlevideo.com",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "//b.googlevideo.com/",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "/a/b/../../../..",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "c/../../..",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com/a/./b/.",
+   "ok": true,
+   "target": "/a/./b/."
+  },
+  {
+   "base": "https://b.googlevideo.com/x?y=1",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com/a/b/..",
+   "ok": true,
+   "target": "/a/b/.."
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "location": "http://b.googlevideo.com/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "location": "https://evil.test/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "location": "https://googlevideo.com.evil/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "location": "https://u@b.googlevideo.com/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "location": "https://b.googlevideo.com:8443/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "location": "https://142.250.1.1/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "location": "//evil.test/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "location": "https://evil.test\\.googlevideo.com/v",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "location": "https://b.googlevideo.com/a b",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "location": "/a b",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "location": "",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "/next",
+   "ok": true,
+   "target": "/next"
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "next",
+   "ok": true,
+   "target": "/a;p/next"
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "./next",
+   "ok": true,
+   "target": "/a;p/next"
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "../next",
+   "ok": true,
+   "target": "/next"
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "../../../../x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "/../x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "/./x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "?q=1",
+   "ok": true,
+   "target": "/a;p/b?q=1"
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "?",
+   "ok": true,
+   "target": "/a;p/b"
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "#f",
+   "ok": true,
+   "target": "/a;p/b"
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": 4,
+   "host": "b.googlevideo.com",
+   "location": "?ip=203.0.113.9",
+   "ok": true,
+   "target": "/a;p/b?ip=203.0.113.9"
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": 4,
+   "host": "b.googlevideo.com",
+   "location": "/c?ip=203.0.113.9",
+   "ok": true,
+   "target": "/c?ip=203.0.113.9"
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "//c.googlevideo.com/x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "//C.GOOGLEVIDEO.COM:443/x?y",
+   "ok": true,
+   "target": "/x?y"
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com?z",
+   "ok": true,
+   "target": "/?z"
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com/p/../q",
+   "ok": true,
+   "target": "/p/../q"
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "x//y",
+   "ok": true,
+   "target": "/a;p/x/y"
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "/x//y",
+   "ok": true,
+   "target": "/x//y"
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "a/./b/../c",
+   "ok": true,
+   "target": "/a;p/a/c"
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "a/..",
+   "ok": true,
+   "target": "/a;p/"
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "a/.",
+   "ok": true,
+   "target": "/a;p/a/"
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": ".",
+   "ok": true,
+   "target": "/a;p/"
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "..",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "/",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "https:/x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "https:x",
+   "ok": true,
+   "target": "/a;p/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "HTTPS://c.googlevideo.com/x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "location": "http:x",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "//",
+   "ok": true,
+   "target": "/a;p/b"
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "///x",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com#@evil.test",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com/x#frag",
+   "ok": true,
+   "target": "/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "x;y=1",
+   "ok": true,
+   "target": "/a;p/x;y=1"
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "x?a=b#c",
+   "ok": true,
+   "target": "/a;p/x?a=b"
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": 6,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com/x?ip=::1",
+   "ok": true,
+   "target": "/x?ip=::1"
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "%2e%2e/x",
+   "ok": true,
+   "target": "/a;p/%2e%2e/x"
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "a%2Fb",
+   "ok": true,
+   "target": "/a;p/a%2Fb"
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "a/%2e%2e/b",
+   "ok": true,
+   "target": "/a;p/a/%2e%2e/b"
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com:443",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "location": "mailto:x",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "location": "javascript:x",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "1:x",
+   "ok": true,
+   "target": "/a;p/1:x"
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "location": "a:b",
+   "ok": false
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "//b.googlevideo.com",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "//b.googlevideo.com/",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "/a/b/../../../..",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": null,
+   "host": "b.googlevideo.com",
+   "location": "c/../../..",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com/a/./b/.",
+   "ok": true,
+   "target": "/a/./b/."
+  },
+  {
+   "base": "https://b.googlevideo.com/a;p/b",
+   "family": null,
+   "host": "c.googlevideo.com",
+   "location": "https://c.googlevideo.com/a/b/..",
+   "ok": true,
+   "target": "/a/b/.."
+  }
+ ],
+ "urls": [
+  {
+   "family": 6,
+   "host": "r1---sn-abc.googlevideo.com",
+   "in": "https://r1---sn-abc.googlevideo.com/videoplayback?expire=1&ip=2600::9",
+   "ok": true,
+   "target": "/videoplayback?expire=1&ip=2600::9"
+  },
+  {
+   "family": null,
+   "host": "b.googlevideo.com",
+   "in": "https://b.googlevideo.com",
+   "ok": true,
+   "target": "/"
+  },
+  {
+   "family": null,
+   "host": "b.googlevideo.com",
+   "in": "https://b.googlevideo.com?x=1",
+   "ok": true,
+   "target": "/?x=1"
+  },
+  {
+   "family": null,
+   "host": "b.googlevideo.com",
+   "in": "https://b.googlevideo.com:443/v",
+   "ok": true,
+   "target": "/v"
+  },
+  {
+   "family": null,
+   "host": "b.googlevideo.com",
+   "in": "HTTPS://B.GoogleVideo.COM/v",
+   "ok": true,
+   "target": "/v"
+  },
+  {
+   "family": null,
+   "host": "a.b.c.googlevideo.com",
+   "in": "https://a.b.c.googlevideo.com/v#frag",
+   "ok": true,
+   "target": "/v"
+  },
+  {
+   "family": null,
+   "host": "b.googlevideo.com",
+   "in": "https://b.googlevideo.com/v?",
+   "ok": true,
+   "target": "/v"
+  },
+  {
+   "in": "http://b.googlevideo.com/v",
+   "ok": false
+  },
+  {
+   "in": "https://evil.test/v",
+   "ok": false
+  },
+  {
+   "in": "https://googlevideo.com.evil/v",
+   "ok": false
+  },
+  {
+   "in": "https://evilgooglevideo.com/v",
+   "ok": false
+  },
+  {
+   "in": "https://googlevideo.com/v",
+   "ok": false
+  },
+  {
+   "in": "https://u@b.googlevideo.com/v",
+   "ok": false
+  },
+  {
+   "in": "https://b.googlevideo.com:8443/v",
+   "ok": false
+  },
+  {
+   "in": "https://b.googlevideo.com:/v",
+   "ok": false
+  },
+  {
+   "in": "https://142.250.1.1/v",
+   "ok": false
+  },
+  {
+   "in": "https://[::1]/v",
+   "ok": false
+  },
+  {
+   "in": "//evil.test/v",
+   "ok": false
+  },
+  {
+   "in": "/v",
+   "ok": false
+  },
+  {
+   "in": "https://evil.test\\.googlevideo.com/v",
+   "ok": false
+  },
+  {
+   "in": "https://b.googlevideo.com/a b",
+   "ok": false
+  },
+  {
+   "in": "https://b.googlevideo.com/\u00e9",
+   "ok": false
+  },
+  {
+   "in": "https://b.googlevideo.com./v",
+   "ok": false
+  },
+  {
+   "in": "https://-a.googlevideo.com/v",
+   "ok": false
+  },
+  {
+   "in": "https://a_b.googlevideo.com/v",
+   "ok": false
+  },
+  {
+   "in": "https://evil.test#@b.googlevideo.com/v",
+   "ok": false
+  },
+  {
+   "in": "https:/b.googlevideo.com/v",
+   "ok": false
+  },
+  {
+   "in": "https:b.googlevideo.com/v",
+   "ok": false
+  },
+  {
+   "in": "https://b.googlevideo.com:443:443/v",
+   "ok": false
+  },
+  {
+   "in": "https://b.googlevideo.com/\u007f",
+   "ok": false
+  },
+  {
+   "in": "",
+   "ok": false
+  },
+  {
+   "in": "ftp://b.googlevideo.com/v",
+   "ok": false
+  },
+  {
+   "in": "https://b.googlevideo.com:0443/v",
+   "ok": false
+  },
+  {
+   "in": "https://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.googlevideo.com/v",
+   "ok": false
+  },
+  {
+   "family": null,
+   "host": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.googlevideo.com",
+   "in": "https://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.googlevideo.com/v",
+   "ok": true,
+   "target": "/v"
+  }
+ ]
+}

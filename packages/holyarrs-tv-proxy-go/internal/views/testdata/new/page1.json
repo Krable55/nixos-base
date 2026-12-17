@@ -1,0 +1,604 @@
+{
+ "building": false,
+ "more": false,
+ "rail": [
+  {
+   "day": "2026-01-16",
+   "items": [
+    {
+     "tmdb_id": "900",
+     "kind": "show",
+     "name": "Example Show 900",
+     "what": "New episode",
+     "following": true
+    }
+   ]
+  }
+ ],
+ "services_set": false,
+ "rows": [
+  {
+   "id": "np_series",
+   "title": "First seasons",
+   "items": [
+    {
+     "tmdb_id": "400",
+     "kind": "show",
+     "name": "Example Show 400",
+     "year": 2024,
+     "poster": "https://image.tmdb.org/t/p/w342/p400.jpg",
+     "backdrop": "https://image.tmdb.org/t/p/w1280/b400.jpg",
+     "overview": "Generic summary 400.",
+     "genres": [
+      "Drama"
+     ],
+     "in_library": false,
+     "ask": null,
+     "card_art": "https://image.tmdb.org/t/p/w780/c400.jpg",
+     "card_logo": "https://image.tmdb.org/t/p/w500/l400.png",
+     "trailer_key": "SENTINELTRAILER400",
+     "title_id": 4000,
+     "tmdb_vote": 7.5,
+     "imdb_id": "tt000400",
+     "following": false
+    },
+    {
+     "tmdb_id": "401",
+     "kind": "show",
+     "name": "Example Show 401",
+     "year": 2025,
+     "poster": "https://image.tmdb.org/t/p/w342/p401.jpg",
+     "backdrop": "https://image.tmdb.org/t/p/w1280/b401.jpg",
+     "overview": "Generic summary 401.",
+     "genres": [
+      "Drama",
+      "Comedy"
+     ],
+     "in_library": false,
+     "ask": null,
+     "card_art": "https://image.tmdb.org/t/p/w780/c401.jpg",
+     "card_logo": "https://image.tmdb.org/t/p/w500/l401.png",
+     "trailer_key": "SENTINELTRAILER401",
+     "title_id": 4010,
+     "tmdb_vote": 7.5,
+     "imdb_id": "tt000401",
+     "following": false
+    },
+    {
+     "tmdb_id": "402",
+     "kind": "show",
+     "name": "Example Show 402",
+     "year": 2020,
+     "poster": "https://image.tmdb.org/t/p/w342/p402.jpg",
+     "backdrop": "https://image.tmdb.org/t/p/w1280/b402.jpg",
+     "overview": "Generic summary 402.",
+     "genres": [
+      "Drama"
+     ],
+     "in_library": false,
+     "ask": null,
+     "card_art": "https://image.tmdb.org/t/p/w780/c402.jpg",
+     "card_logo": "https://image.tmdb.org/t/p/w500/l402.png",
+     "trailer_key": "SENTINELTRAILER402",
+     "title_id": 4020,
+     "tmdb_vote": 7.5,
+     "imdb_id": "tt000402",
+     "following": false
+    },
+    {
+     "tmdb_id": "403",
+     "kind": "show",
+     "name": "Example Show 403",
+     "year": 2021,
+     "poster": "https://image.tmdb.org/t/p/w342/p403.jpg",
+     "backdrop": "https://image.tmdb.org/t/p/w1280/b403.jpg",
+     "overview": "Generic summary 403.",
+     "genres": [
+      "Drama",
+      "Comedy"
+     ],
+     "in_library": false,
+     "ask": null,
+     "card_art": "https://image.tmdb.org/t/p/w780/c403.jpg",
+     "card_logo": "https://image.tmdb.org/t/p/w500/l403.png",
+     "trailer_key": "SENTINELTRAILER403",
+     "title_id": 4030,
+     "tmdb_vote": 7.5,
+     "imdb_id": "tt000403",
+     "following": false
+    },
+    {
+     "tmdb_id": "404",
+     "kind": "show",
+     "name": "Example Show 404",
+     "year": 2022,
+     "poster": "https://image.tmdb.org/t/p/w342/p404.jpg",
+     "backdrop": "https://image.tmdb.org/t/p/w1280/b404.jpg",
+     "overview": "Generic summary 404.",
+     "genres": [
+      "Drama"
+     ],
+     "in_library": false,
+     "ask": null,
+     "card_art": "https://image.tmdb.org/t/p/w780/c404.jpg",
+     "card_logo": "https://image.tmdb.org/t/p/w500/l404.png",
+     "trailer_key": "SENTINELTRAILER404",
+     "title_id": 4040,
+     "tmdb_vote": 7.5,
+     "imdb_id": "tt000404",
+     "following": false
+    },
+    {
+     "tmdb_id": "405",
+     "kind": "show",
+     "name": "Example Show 405",
+     "year": 2023,
+     "poster": "https://image.tmdb.org/t/p/w342/p405.jpg",
+     "backdrop": "https://image.tmdb.org/t/p/w1280/b405.jpg",
+     "overview": "Generic summary 405.",
+     "genres": [
+      "Drama",
+      "Comedy"
+     ],
+     "in_library": false,
+     "ask": null,
+     "card_art": "https://image.tmdb.org/t/p/w780/c405.jpg",
+     "card_logo": "https://image.tmdb.org/t/p/w500/l405.png",
+     "trailer_key": "SENTINELTRAILER405",
+     "title_id": 4050,
+     "tmdb_vote": 7.5,
+     "imdb_id": "tt000405",
+     "following": false
+    },
+    {
+     "tmdb_id": "406",
+     "kind": "show",
+     "name": "Example Show 406",
+     "year": 2024,
+     "poster": "https://image.tmdb.org/t/p/w342/p406.jpg",
+     "backdrop": "https://image.tmdb.org/t/p/w1280/b406.jpg",
+     "overview": "Generic summary 406.",
+     "genres": [
+      "Drama"
+     ],
+     "in_library": false,
+     "ask": null,
+     "card_art": "https://image.tmdb.org/t/p/w780/c406.jpg",
+     "card_logo": "https://image.tmdb.org/t/p/w500/l406.png",
+     "trailer_key": "SENTINELTRAILER406",
+     "title_id": 4060,
+     "tmdb_vote": 7.5,
+     "imdb_id": "tt000406",
+     "following": false
+    }
+   ]
+  },
+  {
+   "id": "np_cinema",
+   "title": "In cinemas now",
+   "items": [
+    {
+     "tmdb_id": "420",
+     "kind": "movie",
+     "name": "Example Movie 420",
+     "year": 2020,
+     "poster": "https://image.tmdb.org/t/p/w342/p420.jpg",
+     "backdrop": "https://image.tmdb.org/t/p/w1280/b420.jpg",
+     "overview": "Generic summary 420.",
+     "genres": [
+      "Drama"
+     ],
+     "in_library": false,
+     "ask": null,
+     "card_art": "https://image.tmdb.org/t/p/w780/c420.jpg",
+     "card_logo": "https://image.tmdb.org/t/p/w500/l420.png",
+     "trailer_key": "SENTINELTRAILER420",
+     "title_id": 4200,
+     "tmdb_vote": 7.5,
+     "imdb_id": "tt000420",
+     "following": false
+    },
+    {
+     "tmdb_id": "421",
+     "kind": "movie",
+     "name": "Example Movie 421",
+     "year": 2021,
+     "poster": "https://image.tmdb.org/t/p/w342/p421.jpg",
+     "backdrop": "https://image.tmdb.org/t/p/w1280/b421.jpg",
+     "overview": "Generic summary 421.",
+     "genres": [
+      "Drama",
+      "Comedy"
+     ],
+     "in_library": false,
+     "ask": null,
+     "card_art": "https://image.tmdb.org/t/p/w780/c421.jpg",
+     "card_logo": "https://image.tmdb.org/t/p/w500/l421.png",
+     "trailer_key": "SENTINELTRAILER421",
+     "title_id": 4210,
+     "tmdb_vote": 7.5,
+     "imdb_id": "tt000421",
+     "following": false
+    },
+    {
+     "tmdb_id": "422",
+     "kind": "movie",
+     "name": "Example Movie 422",
+     "year": 2022,
+     "poster": "https://image.tmdb.org/t/p/w342/p422.jpg",
+     "backdrop": "https://image.tmdb.org/t/p/w1280/b422.jpg",
+     "overview": "Generic summary 422.",
+     "genres": [
+      "Drama"
+     ],
+     "in_library": false,
+     "ask": null,
+     "card_art": "https://image.tmdb.org/t/p/w780/c422.jpg",
+     "card_logo": "https://image.tmdb.org/t/p/w500/l422.png",
+     "trailer_key": "SENTINELTRAILER422",
+     "title_id": 4220,
+     "tmdb_vote": 7.5,
+     "imdb_id": "tt000422",
+     "following": false
+    },
+    {
+     "tmdb_id": "423",
+     "kind": "movie",
+     "name": "Example Movie 423",
+     "year": 2023,
+     "poster": "https://image.tmdb.org/t/p/w342/p423.jpg",
+     "backdrop": "https://image.tmdb.org/t/p/w1280/b423.jpg",
+     "overview": "Generic summary 423.",
+     "genres": [
+      "Drama",
+      "Comedy"
+     ],
+     "in_library": false,
+     "ask": null,
+     "card_art": "https://image.tmdb.org/t/p/w780/c423.jpg",
+     "card_logo": "https://image.tmdb.org/t/p/w500/l423.png",
+     "trailer_key": "SENTINELTRAILER423",
+     "title_id": 4230,
+     "tmdb_vote": 7.5,
+     "imdb_id": "tt000423",
+     "following": false
+    },
+    {
+     "tmdb_id": "424",
+     "kind": "movie",
+     "name": "Example Movie 424",
+     "year": 2024,
+     "poster": "https://image.tmdb.org/t/p/w342/p424.jpg",
+     "backdrop": "https://image.tmdb.org/t/p/w1280/b424.jpg",
+     "overview": "Generic summary 424.",
+     "genres": [
+      "Drama"
+     ],
+     "in_library": false,
+     "ask": null,
+     "card_art": "https://image.tmdb.org/t/p/w780/c424.jpg",
+     "card_logo": "https://image.tmdb.org/t/p/w500/l424.png",
+     "trailer_key": "SENTINELTRAILER424",
+     "title_id": 4240,
+     "tmdb_vote": 7.5,
+     "imdb_id": "tt000424",
+     "following": false
+    },
+    {
+     "tmdb_id": "425",
+     "kind": "movie",
+     "name": "Example Movie 425",
+     "year": 2025,
+     "poster": "https://image.tmdb.org/t/p/w342/p425.jpg",
+     "backdrop": "https://image.tmdb.org/t/p/w1280/b425.jpg",
+     "overview": "Generic summary 425.",
+     "genres": [
+      "Drama",
+      "Comedy"
+     ],
+     "in_library": false,
+     "ask": null,
+     "card_art": "https://image.tmdb.org/t/p/w780/c425.jpg",
+     "card_logo": "https://image.tmdb.org/t/p/w500/l425.png",
+     "trailer_key": "SENTINELTRAILER425",
+     "title_id": 4250,
+     "tmdb_vote": 7.5,
+     "imdb_id": "tt000425",
+     "following": false
+    },
+    {
+     "tmdb_id": "426",
+     "kind": "movie",
+     "name": "Example Movie 426",
+     "year": 2020,
+     "poster": "https://image.tmdb.org/t/p/w342/p426.jpg",
+     "backdrop": "https://image.tmdb.org/t/p/w1280/b426.jpg",
+     "overview": "Generic summary 426.",
+     "genres": [
+      "Drama"
+     ],
+     "in_library": false,
+     "ask": null,
+     "card_art": "https://image.tmdb.org/t/p/w780/c426.jpg",
+     "card_logo": "https://image.tmdb.org/t/p/w500/l426.png",
+     "trailer_key": "SENTINELTRAILER426",
+     "title_id": 4260,
+     "tmdb_vote": 7.5,
+     "imdb_id": "tt000426",
+     "following": false
+    }
+   ],
+   "subtitle": "Arriving soon"
+  },
+  {
+   "id": "np_genre",
+   "title": "Just out in drama",
+   "items": [
+    {
+     "tmdb_id": "440",
+     "kind": "show",
+     "name": "Example Show 440",
+     "year": 2022,
+     "poster": "https://image.tmdb.org/t/p/w342/p440.jpg",
+     "backdrop": "https://image.tmdb.org/t/p/w1280/b440.jpg",
+     "overview": "Generic summary 440.",
+     "genres": [
+      "Drama"
+     ],
+     "in_library": false,
+     "ask": null,
+     "card_art": "https://image.tmdb.org/t/p/w780/c440.jpg",
+     "card_logo": "https://image.tmdb.org/t/p/w500/l440.png",
+     "trailer_key": "SENTINELTRAILER440",
+     "title_id": 4400,
+     "tmdb_vote": 7.5,
+     "imdb_id": "tt000440",
+     "following": false
+    },
+    {
+     "tmdb_id": "441",
+     "kind": "movie",
+     "name": "Example Movie 441",
+     "year": 2023,
+     "poster": "https://image.tmdb.org/t/p/w342/p441.jpg",
+     "backdrop": "https://image.tmdb.org/t/p/w1280/b441.jpg",
+     "overview": "Generic summary 441.",
+     "genres": [
+      "Drama",
+      "Comedy"
+     ],
+     "in_library": false,
+     "ask": null,
+     "card_art": "https://image.tmdb.org/t/p/w780/c441.jpg",
+     "card_logo": "https://image.tmdb.org/t/p/w500/l441.png",
+     "trailer_key": "SENTINELTRAILER441",
+     "title_id": 4410,
+     "tmdb_vote": 7.5,
+     "imdb_id": "tt000441",
+     "following": false
+    },
+    {
+     "tmdb_id": "442",
+     "kind": "show",
+     "name": "Example Show 442",
+     "year": 2024,
+     "poster": "https://image.tmdb.org/t/p/w342/p442.jpg",
+     "backdrop": "https://image.tmdb.org/t/p/w1280/b442.jpg",
+     "overview": "Generic summary 442.",
+     "genres": [
+      "Drama"
+     ],
+     "in_library": false,
+     "ask": null,
+     "card_art": "https://image.tmdb.org/t/p/w780/c442.jpg",
+     "card_logo": "https://image.tmdb.org/t/p/w500/l442.png",
+     "trailer_key": "SENTINELTRAILER442",
+     "title_id": 4420,
+     "tmdb_vote": 7.5,
+     "imdb_id": "tt000442",
+     "following": false
+    },
+    {
+     "tmdb_id": "443",
+     "kind": "movie",
+     "name": "Example Movie 443",
+     "year": 2025,
+     "poster": "https://image.tmdb.org/t/p/w342/p443.jpg",
+     "backdrop": "https://image.tmdb.org/t/p/w1280/b443.jpg",
+     "overview": "Generic summary 443.",
+     "genres": [
+      "Drama",
+      "Comedy"
+     ],
+     "in_library": false,
+     "ask": null,
+     "card_art": "https://image.tmdb.org/t/p/w780/c443.jpg",
+     "card_logo": "https://image.tmdb.org/t/p/w500/l443.png",
+     "trailer_key": "SENTINELTRAILER443",
+     "title_id": 4430,
+     "tmdb_vote": 7.5,
+     "imdb_id": "tt000443",
+     "following": false
+    },
+    {
+     "tmdb_id": "444",
+     "kind": "show",
+     "name": "Example Show 444",
+     "year": 2020,
+     "poster": "https://image.tmdb.org/t/p/w342/p444.jpg",
+     "backdrop": "https://image.tmdb.org/t/p/w1280/b444.jpg",
+     "overview": "Generic summary 444.",
+     "genres": [
+      "Drama"
+     ],
+     "in_library": false,
+     "ask": null,
+     "card_art": "https://image.tmdb.org/t/p/w780/c444.jpg",
+     "card_logo": "https://image.tmdb.org/t/p/w500/l444.png",
+     "trailer_key": "SENTINELTRAILER444",
+     "title_id": 4440,
+     "tmdb_vote": 7.5,
+     "imdb_id": "tt000444",
+     "following": false
+    },
+    {
+     "tmdb_id": "445",
+     "kind": "movie",
+     "name": "Example Movie 445",
+     "year": 2021,
+     "poster": "https://image.tmdb.org/t/p/w342/p445.jpg",
+     "backdrop": "https://image.tmdb.org/t/p/w1280/b445.jpg",
+     "overview": "Generic summary 445.",
+     "genres": [
+      "Drama",
+      "Comedy"
+     ],
+     "in_library": false,
+     "ask": null,
+     "card_art": "https://image.tmdb.org/t/p/w780/c445.jpg",
+     "card_logo": "https://image.tmdb.org/t/p/w500/l445.png",
+     "trailer_key": "SENTINELTRAILER445",
+     "title_id": 4450,
+     "tmdb_vote": 7.5,
+     "imdb_id": "tt000445",
+     "following": false
+    }
+   ]
+  },
+  {
+   "id": "np_world",
+   "title": "New from abroad",
+   "items": [
+    {
+     "tmdb_id": "460",
+     "kind": "show",
+     "name": "Example Show 460",
+     "year": 2024,
+     "poster": "https://image.tmdb.org/t/p/w342/p460.jpg",
+     "backdrop": "https://image.tmdb.org/t/p/w1280/b460.jpg",
+     "overview": "Generic summary 460.",
+     "genres": [
+      "Drama"
+     ],
+     "in_library": false,
+     "ask": null,
+     "card_art": "https://image.tmdb.org/t/p/w780/c460.jpg",
+     "card_logo": "https://image.tmdb.org/t/p/w500/l460.png",
+     "trailer_key": "SENTINELTRAILER460",
+     "title_id": 4600,
+     "tmdb_vote": 7.5,
+     "imdb_id": "tt000460",
+     "following": false
+    },
+    {
+     "tmdb_id": "461",
+     "kind": "movie",
+     "name": "Example Movie 461",
+     "year": 2025,
+     "poster": "https://image.tmdb.org/t/p/w342/p461.jpg",
+     "backdrop": "https://image.tmdb.org/t/p/w1280/b461.jpg",
+     "overview": "Generic summary 461.",
+     "genres": [
+      "Drama",
+      "Comedy"
+     ],
+     "in_library": false,
+     "ask": null,
+     "card_art": "https://image.tmdb.org/t/p/w780/c461.jpg",
+     "card_logo": "https://image.tmdb.org/t/p/w500/l461.png",
+     "trailer_key": "SENTINELTRAILER461",
+     "title_id": 4610,
+     "tmdb_vote": 7.5,
+     "imdb_id": "tt000461",
+     "following": false
+    },
+    {
+     "tmdb_id": "462",
+     "kind": "show",
+     "name": "Example Show 462",
+     "year": 2020,
+     "poster": "https://image.tmdb.org/t/p/w342/p462.jpg",
+     "backdrop": "https://image.tmdb.org/t/p/w1280/b462.jpg",
+     "overview": "Generic summary 462.",
+     "genres": [
+      "Drama"
+     ],
+     "in_library": false,
+     "ask": null,
+     "card_art": "https://image.tmdb.org/t/p/w780/c462.jpg",
+     "card_logo": "https://image.tmdb.org/t/p/w500/l462.png",
+     "trailer_key": "SENTINELTRAILER462",
+     "title_id": 4620,
+     "tmdb_vote": 7.5,
+     "imdb_id": "tt000462",
+     "following": false
+    },
+    {
+     "tmdb_id": "463",
+     "kind": "movie",
+     "name": "Example Movie 463",
+     "year": 2021,
+     "poster": "https://image.tmdb.org/t/p/w342/p463.jpg",
+     "backdrop": "https://image.tmdb.org/t/p/w1280/b463.jpg",
+     "overview": "Generic summary 463.",
+     "genres": [
+      "Drama",
+      "Comedy"
+     ],
+     "in_library": false,
+     "ask": null,
+     "card_art": "https://image.tmdb.org/t/p/w780/c463.jpg",
+     "card_logo": "https://image.tmdb.org/t/p/w500/l463.png",
+     "trailer_key": "SENTINELTRAILER463",
+     "title_id": 4630,
+     "tmdb_vote": 7.5,
+     "imdb_id": "tt000463",
+     "following": false
+    },
+    {
+     "tmdb_id": "464",
+     "kind": "show",
+     "name": "Example Show 464",
+     "year": 2022,
+     "poster": "https://image.tmdb.org/t/p/w342/p464.jpg",
+     "backdrop": "https://image.tmdb.org/t/p/w1280/b464.jpg",
+     "overview": "Generic summary 464.",
+     "genres": [
+      "Drama"
+     ],
+     "in_library": false,
+     "ask": null,
+     "card_art": "https://image.tmdb.org/t/p/w780/c464.jpg",
+     "card_logo": "https://image.tmdb.org/t/p/w500/l464.png",
+     "trailer_key": "SENTINELTRAILER464",
+     "title_id": 4640,
+     "tmdb_vote": 7.5,
+     "imdb_id": "tt000464",
+     "following": false
+    },
+    {
+     "tmdb_id": "465",
+     "kind": "movie",
+     "name": "Example Movie 465",
+     "year": 2023,
+     "poster": "https://image.tmdb.org/t/p/w342/p465.jpg",
+     "backdrop": "https://image.tmdb.org/t/p/w1280/b465.jpg",
+     "overview": "Generic summary 465.",
+     "genres": [
+      "Drama",
+      "Comedy"
+     ],
+     "in_library": false,
+     "ask": null,
+     "card_art": "https://image.tmdb.org/t/p/w780/c465.jpg",
+     "card_logo": "https://image.tmdb.org/t/p/w500/l465.png",
+     "trailer_key": "SENTINELTRAILER465",
+     "title_id": 4650,
+     "tmdb_vote": 7.5,
+     "imdb_id": "tt000465",
+     "following": false
+    }
+   ]
+  }
+ ]
+}

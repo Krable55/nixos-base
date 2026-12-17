@@ -1,0 +1,115 @@
+{
+ "boot": "SENTINELBOOT",
+ "clients": [
+  {
+   "error": "http://192.168.1.5:8080 SENTINEL",
+   "id": 7,
+   "name": "SENTINEL qBit"
+  }
+ ],
+ "downloads": [
+  {
+   "active": true,
+   "can_act": true,
+   "category": "sentinel-movies",
+   "downloader": "SENTINEL qBit",
+   "downloader_id": 7,
+   "downloader_kind": "qbittorrent",
+   "hash": "5e471e1e0c0ffee0000000000000000000000027",
+   "id": 27,
+   "kind": "movie",
+   "label": "SENTINEL label",
+   "limits": {
+    "minutes": -2,
+    "ratio": -2
+   },
+   "live_key": "7:SENTINELLIVE27",
+   "name": "Blade:.Trinity.1080p.WEB.h264-SENTINELGRP",
+   "path": "/data/torrents/SENTINELPATH/27",
+   "peers": 9,
+   "phase": "waiting",
+   "progress": 0.0,
+   "protocol": "torrent",
+   "ratio": 0.4,
+   "requested_by": "SENTINEL person",
+   "seeds": 3,
+   "size": 4100000000,
+   "slot_state": "downloading",
+   "source_id": 3,
+   "source_name": "SENTINEL source",
+   "speed": 0,
+   "started_at": "2026-12-03T18:00:00.123456789Z",
+   "state": "queued",
+   "text": "The Downloader has it and will start it when there is room.",
+   "title": "Blade: Trinity",
+   "title_id": 4027,
+   "tracker": "tracker.sentinel.example",
+   "up_speed": 0,
+   "updated_at": "2026-12-03T19:59:00.123456789Z",
+   "version": "1080p",
+   "year": 2004
+  },
+  {
+   "active": true,
+   "can_act": true,
+   "category": "sentinel-movies",
+   "covers": "S01E05 Sacrifice",
+   "downloader": "SENTINEL qBit",
+   "downloader_id": 7,
+   "downloader_kind": "qbittorrent",
+   "episodes": [
+    {
+     "episode": 5,
+     "label": "S01E05",
+     "name": "SENTINEL ep",
+     "season": 1,
+     "slot_id": 900,
+     "state": "downloading"
+    }
+   ],
+   "hash": "5e471e1e0c0ffee0000000000000000000000026",
+   "id": 26,
+   "kind": "show",
+   "label": "SENTINEL label",
+   "limits": {
+    "minutes": -2,
+    "ratio": -2
+   },
+   "live_key": "7:SENTINELLIVE26",
+   "name": "Blade.1080p.WEB.h264-SENTINELGRP",
+   "path": "/data/torrents/SENTINELPATH/26",
+   "peers": 9,
+   "phase": "paused",
+   "progress": 0.0,
+   "protocol": "torrent",
+   "ratio": 0.4,
+   "requested_by": "SENTINEL person",
+   "seeds": 3,
+   "size": 1400000000,
+   "slot_state": "downloading",
+   "source_id": 3,
+   "source_name": "SENTINEL source",
+   "speed": 0,
+   "started_at": "2026-12-03T18:00:00.123456789Z",
+   "state": "paused",
+   "text": "Someone paused it in the Downloader. HolyArrs waits.",
+   "title": "Blade",
+   "title_id": 4026,
+   "tracker": "tracker.sentinel.example",
+   "up_speed": 0,
+   "updated_at": "2026-12-03T19:59:00.123456789Z",
+   "version": "1080p",
+   "year": 2011
+  }
+ ],
+ "next_cursor": "",
+ "outside_rest": {},
+ "outside_total": 1,
+ "revs": {
+  "7": 42
+ },
+ "totals": {
+  "speed": 7500000,
+  "up_speed": 12
+ }
+}

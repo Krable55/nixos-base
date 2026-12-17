@@ -1,0 +1,40 @@
+{
+ "titles": [
+  {
+   "artwork": [
+    "/api/v1/artwork/unrelated.jpg"
+   ],
+   "id": 1,
+   "kind": "movie",
+   "name": "Unrelated",
+   "slots": []
+  },
+  {
+   "artwork": [
+    "/api/v1/artwork/m00000780000000000000000000000000.jpg"
+   ],
+   "id": 4022,
+   "kind": "movie",
+   "name": "Blade Runner",
+   "slots": []
+  },
+  {
+   "artwork": [
+    "/api/v1/artwork/m00366470000000000000000000000000.jpg"
+   ],
+   "id": 4021,
+   "kind": "movie",
+   "name": "Blade",
+   "slots": []
+  },
+  {
+   "artwork": [
+    "/api/v1/artwork/m15539490000000000000000000000000.jpg"
+   ],
+   "id": 4020,
+   "kind": "movie",
+   "name": "Drunken Blade",
+   "slots": []
+  }
+ ]
+}

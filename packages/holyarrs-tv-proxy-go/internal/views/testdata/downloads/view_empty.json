@@ -1,0 +1,21 @@
+{
+ "boot": "SENTINELBOOT",
+ "clients": [
+  {
+   "error": "http://192.168.1.5:8080 SENTINEL",
+   "id": 7,
+   "name": "SENTINEL qBit"
+  }
+ ],
+ "downloads": [],
+ "next_cursor": "",
+ "outside_rest": {},
+ "outside_total": 1,
+ "revs": {
+  "7": 42
+ },
+ "totals": {
+  "speed": 7500000,
+  "up_speed": 12
+ }
+}

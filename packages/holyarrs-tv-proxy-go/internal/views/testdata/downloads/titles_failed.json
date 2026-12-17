@@ -1,0 +1,49 @@
+{
+ "titles": [
+  {
+   "artwork": [
+    "/api/v1/artwork/unrelated.jpg"
+   ],
+   "id": 1,
+   "kind": "movie",
+   "name": "Unrelated",
+   "slots": []
+  },
+  {
+   "artwork": [
+    "/api/v1/artwork/s00614150000000000000000000000000.jpg"
+   ],
+   "id": 4029,
+   "kind": "show",
+   "name": "Fate/stay night [Unlimited Blade Works]",
+   "slots": []
+  },
+  {
+   "artwork": [
+    "/api/v1/artwork/m00124980000000000000000000000000.jpg"
+   ],
+   "id": 4025,
+   "kind": "movie",
+   "name": "Sling Blade",
+   "slots": []
+  },
+  {
+   "artwork": [
+    "/api/v1/artwork/m03001680000000000000000000000000.jpg"
+   ],
+   "id": 4024,
+   "kind": "movie",
+   "name": "Dragon Blade",
+   "slots": []
+  },
+  {
+   "artwork": [
+    "/api/v1/artwork/m00428450000000000000000000000000.jpg"
+   ],
+   "id": 4023,
+   "kind": "movie",
+   "name": "The Blade",
+   "slots": []
+  }
+ ]
+}

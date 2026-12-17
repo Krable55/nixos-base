@@ -1,0 +1,25 @@
+{
+ "asks": [
+  {
+   "user": "SENTINELUSER"
+  }
+ ],
+ "folder_path": "/data/media/SENTINELFOLDER",
+ "id": 71,
+ "keep_up_to_date": true,
+ "kind": "movie",
+ "name": "x",
+ "pick_rules_name": "Standard",
+ "size_bytes": 5500000000,
+ "slots": [
+  {
+   "file": {
+    "RelativePath": "SENTINELFILE.mkv"
+   }
+  }
+ ],
+ "tags": [
+  "SENTINELTAG"
+ ],
+ "why_added": "SENTINELWHY"
+}

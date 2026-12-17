@@ -1,0 +1,154 @@
+{
+ "type": "movies",
+ "partial": false,
+ "genre": {
+  "id": 28,
+  "kind": "movie",
+  "name": "Example Genre"
+ },
+ "hero": [
+  {
+   "tmdb_id": "600",
+   "kind": "movie",
+   "name": "Example Title 600",
+   "year": 2020,
+   "poster": "https://image.tmdb.org/t/p/w342/poster600.jpg",
+   "backdrop": "https://image.tmdb.org/t/p/w1280/backdrop600.jpg",
+   "overview": "Generic summary 600.",
+   "genres": [
+    "Drama",
+    "Comedy"
+   ],
+   "in_library": false,
+   "ask": null,
+   "trailer_key": "SENTINELTRAILER600",
+   "card_art": "https://image.tmdb.org/t/p/w780/card600.jpg"
+  }
+ ],
+ "rows": [
+  {
+   "id": "g-popular",
+   "type": "popular",
+   "title": "Popular",
+   "items": [
+    {
+     "tmdb_id": "601",
+     "kind": "movie",
+     "name": "Example Title 601",
+     "year": 2020,
+     "poster": "https://image.tmdb.org/t/p/w342/poster601.jpg",
+     "backdrop": "https://image.tmdb.org/t/p/w1280/backdrop601.jpg",
+     "overview": "Generic summary 601.",
+     "genres": [
+      "Drama",
+      "Comedy"
+     ],
+     "in_library": false,
+     "ask": null
+    },
+    {
+     "tmdb_id": "602",
+     "kind": "movie",
+     "name": "Example Title 602",
+     "year": 2020,
+     "poster": "https://image.tmdb.org/t/p/w342/poster602.jpg",
+     "backdrop": "https://image.tmdb.org/t/p/w1280/backdrop602.jpg",
+     "overview": "Generic summary 602.",
+     "genres": [
+      "Drama",
+      "Comedy"
+     ],
+     "in_library": false,
+     "ask": null
+    },
+    {
+     "tmdb_id": "603",
+     "kind": "movie",
+     "name": "Example Title 603",
+     "year": 2020,
+     "poster": "https://image.tmdb.org/t/p/w342/poster603.jpg",
+     "backdrop": "https://image.tmdb.org/t/p/w1280/backdrop603.jpg",
+     "overview": "Generic summary 603.",
+     "genres": [
+      "Drama",
+      "Comedy"
+     ],
+     "in_library": false,
+     "ask": null
+    }
+   ]
+  },
+  {
+   "id": "g-top",
+   "type": "top_services",
+   "title": "Streaming",
+   "items": []
+  },
+  {
+   "id": "g-hidden",
+   "type": "hidden",
+   "title": "Hidden row",
+   "items": [
+    {
+     "tmdb_id": "609",
+     "kind": "movie",
+     "name": "Example Title 609",
+     "year": 2020,
+     "poster": "https://image.tmdb.org/t/p/w342/poster609.jpg",
+     "backdrop": "https://image.tmdb.org/t/p/w1280/backdrop609.jpg",
+     "overview": "Generic summary 609.",
+     "genres": [
+      "Drama",
+      "Comedy"
+     ],
+     "in_library": false,
+     "ask": null
+    }
+   ]
+  },
+  {
+   "id": "g-new",
+   "type": "new",
+   "title": "New releases",
+   "items": [
+    {
+     "tmdb_id": "602",
+     "kind": "movie",
+     "name": "Example Title 602",
+     "year": 2020,
+     "poster": "https://image.tmdb.org/t/p/w342/poster602.jpg",
+     "backdrop": "https://image.tmdb.org/t/p/w1280/backdrop602.jpg",
+     "overview": "Generic summary 602.",
+     "genres": [
+      "Drama",
+      "Comedy"
+     ],
+     "in_library": false,
+     "ask": null
+    },
+    {
+     "tmdb_id": "604",
+     "kind": "show",
+     "name": "Example Title 604",
+     "year": 2020,
+     "poster": "https://image.tmdb.org/t/p/w342/poster604.jpg",
+     "backdrop": "https://image.tmdb.org/t/p/w1280/backdrop604.jpg",
+     "overview": "Generic summary 604.",
+     "genres": [
+      "Drama",
+      "Comedy"
+     ],
+     "in_library": false,
+     "ask": null
+    }
+   ],
+   "subtitle": "Fresh"
+  },
+  {
+   "id": "g-empty",
+   "type": "popular",
+   "title": "Empty",
+   "items": []
+  }
+ ]
+}

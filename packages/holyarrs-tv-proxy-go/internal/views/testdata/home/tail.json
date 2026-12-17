@@ -1,0 +1,111 @@
+{
+ "type": "shows",
+ "page": 0,
+ "more": true,
+ "rows": [
+  {
+   "id": "genre:drama",
+   "type": "genre",
+   "title": "Drama for tonight",
+   "title_layer": "fixed",
+   "items": [
+    {
+     "tmdb_id": "106",
+     "kind": "show",
+     "name": "Example Show 106",
+     "year": 2020,
+     "poster": "https://image.tmdb.org/t/p/w342/poster106.jpg",
+     "backdrop": "https://image.tmdb.org/t/p/w1280/backdrop106.jpg",
+     "overview": "Generic summary 106.",
+     "genres": [
+      "Drama",
+      "Mystery"
+     ],
+     "in_library": false,
+     "ask": null,
+     "card_art": "https://image.tmdb.org/t/p/w780/card106.jpg",
+     "card_logo": "https://image.tmdb.org/t/p/w500/logo106.png",
+     "trailer_key": "SENTINELTRAILER106"
+    }
+   ]
+  },
+  {
+   "id": "returning",
+   "type": "returning",
+   "title": "Returning soon",
+   "title_layer": "fixed",
+   "items": [
+    {
+     "tmdb_id": "107",
+     "kind": "show",
+     "name": "Example Show 107",
+     "year": 2020,
+     "poster": "https://image.tmdb.org/t/p/w342/poster107.jpg",
+     "backdrop": "https://image.tmdb.org/t/p/w1280/backdrop107.jpg",
+     "overview": "Generic summary 107.",
+     "genres": [
+      "Drama",
+      "Mystery"
+     ],
+     "in_library": false,
+     "ask": null,
+     "card_art": "https://image.tmdb.org/t/p/w780/card107.jpg",
+     "card_logo": "https://image.tmdb.org/t/p/w500/logo107.png",
+     "trailer_key": "SENTINELTRAILER107"
+    }
+   ]
+  },
+  {
+   "id": "best",
+   "type": "best",
+   "title": "Best new releases",
+   "title_layer": "fixed",
+   "items": [
+    {
+     "tmdb_id": "108",
+     "kind": "show",
+     "name": "Example Show 108",
+     "year": 2020,
+     "poster": "https://image.tmdb.org/t/p/w342/poster108.jpg",
+     "backdrop": "https://image.tmdb.org/t/p/w1280/backdrop108.jpg",
+     "overview": "Generic summary 108.",
+     "genres": [
+      "Drama",
+      "Mystery"
+     ],
+     "in_library": false,
+     "ask": null,
+     "card_art": "https://image.tmdb.org/t/p/w780/card108.jpg",
+     "card_logo": "https://image.tmdb.org/t/p/w500/logo108.png",
+     "trailer_key": "SENTINELTRAILER108"
+    }
+   ]
+  },
+  {
+   "id": "mood:cozy",
+   "type": "mood",
+   "title": "Cozy evening",
+   "title_layer": "fixed",
+   "items": [
+    {
+     "tmdb_id": "109",
+     "kind": "show",
+     "name": "Example Show 109",
+     "year": 2020,
+     "poster": "https://image.tmdb.org/t/p/w342/poster109.jpg",
+     "backdrop": "https://image.tmdb.org/t/p/w1280/backdrop109.jpg",
+     "overview": "Generic summary 109.",
+     "genres": [
+      "Drama",
+      "Mystery"
+     ],
+     "in_library": false,
+     "ask": null,
+     "card_art": "https://image.tmdb.org/t/p/w780/card109.jpg",
+     "card_logo": "https://image.tmdb.org/t/p/w500/logo109.png",
+     "trailer_key": "SENTINELTRAILER109"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "type": "shows",
+ "partial": false,
+ "tiles": [
+  {
+   "kind": "show",
+   "genre": 1,
+   "genre_name": "Cozy",
+   "name": "Cozy",
+   "backdrop": "https://image.tmdb.org/t/p/w1280/tile1.jpg",
+   "from": "Example Show 1",
+   "category": "cozy",
+   "section": "moods",
+   "count": 10
+  },
+  {
+   "kind": "show",
+   "genre": 2,
+   "genre_name": "Family",
+   "name": "Family",
+   "backdrop": "https://image.tmdb.org/t/p/w1280/tile2.jpg",
+   "from": "Example Show 2",
+   "category": "",
+   "section": "genres",
+   "count": 10
+  }
+ ]
+}

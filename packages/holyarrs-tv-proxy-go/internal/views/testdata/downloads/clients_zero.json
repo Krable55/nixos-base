@@ -1,0 +1,25 @@
+{
+ "clients": [
+  {
+   "controls": true,
+   "id": 7,
+   "kind": "qbittorrent",
+   "name": "SENTINEL client 0",
+   "protocol": "torrent",
+   "status": {
+    "connection": "connected",
+    "free_space": 0,
+    "paused": false,
+    "speed": 1
+   },
+   "torrent_controls": true
+  },
+  {
+   "error": "dial tcp 10.0.0.9:8080: SENTINEL",
+   "id": 99,
+   "kind": "sabnzbd",
+   "name": "SENTINEL broken",
+   "protocol": "usenet"
+  }
+ ]
+}

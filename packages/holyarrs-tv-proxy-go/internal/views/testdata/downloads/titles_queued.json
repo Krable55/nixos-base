@@ -1,0 +1,31 @@
+{
+ "titles": [
+  {
+   "artwork": [
+    "/api/v1/artwork/unrelated.jpg"
+   ],
+   "id": 1,
+   "kind": "movie",
+   "name": "Unrelated",
+   "slots": []
+  },
+  {
+   "artwork": [
+    "/api/v1/artwork/m00366480000000000000000000000000.jpg"
+   ],
+   "id": 4027,
+   "kind": "movie",
+   "name": "Blade: Trinity",
+   "slots": []
+  },
+  {
+   "artwork": [
+    "/api/v1/artwork/s00627980000000000000000000000000.jpg"
+   ],
+   "id": 4026,
+   "kind": "show",
+   "name": "Blade",
+   "slots": []
+  }
+ ]
+}

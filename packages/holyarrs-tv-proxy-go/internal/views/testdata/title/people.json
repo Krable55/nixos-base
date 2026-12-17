@@ -1,0 +1,19 @@
+{
+ "known_for": [
+  {
+   "backdrop": "https://image.tmdb.org/t/p/w1280/b801.jpg",
+   "ids": {
+    "tmdb": "801"
+   },
+   "name": "Example Known",
+   "overview": "Example.",
+   "title_id": 5,
+   "year": 2000
+  }
+ ],
+ "movies": [],
+ "person": {
+  "biography": "SENTINELBIO",
+  "birthday": "1970-01-01"
+ }
+}

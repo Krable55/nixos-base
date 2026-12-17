@@ -1,0 +1,114 @@
+package server
+
+import (
+	"crypto/tls"
+	"io"
+	"net"
+	"net/http"
+	"regexp"
+	"strings"
+	"time"
+
+	"holyarrs-tv-proxy-go/internal/media/transport"
+	"holyarrs-tv-proxy-go/internal/upstream"
+)
+
+// deps are the network pieces every production client shares: the pure-Go resolver (no cgo,
+// no libc NSS under the unit's sandbox), a dialer that uses it, and the upstream transport.
+type deps struct {
+	resolver *net.Resolver
+	dialer   *net.Dialer
+	upstream *http.Transport
+}
+
+func productionDeps() deps {
+	r := &net.Resolver{PreferGo: true}
+	d := &net.Dialer{Resolver: r}
+	return deps{resolver: r, dialer: d, upstream: &http.Transport{
+		Proxy:               nil, // never an environment proxy
+		DialContext:         d.DialContext,
+		DisableCompression:  true,
+		DisableKeepAlives:   true, // Python opened one connection per call
+		ForceAttemptHTTP2:   false,
+		TLSHandshakeTimeout: upstream.DefaultTimeout,
+		TLSClientConfig:     &tls.Config{MinVersion: tls.VersionTLS12},
+	}}
+}
+
+// Wire builds the production Config (minus Log, AllowHosts and Timeouts): the upstream
+// client, the confined Googlevideo transport, the HolyArrs segment origin and the process
+// clock, all on the pure-Go resolver. Its error is ErrConfig and never echoes baseURL.
+func Wire(baseURL string, key func() string) (Config, error) {
+	if key == nil {
+		return Config{}, ErrConfig
+	}
+	d := productionDeps()
+	up, err := upstream.New(upstream.Config{BaseURL: baseURL, Key: key, Transport: d.upstream})
+	if err != nil {
+		return Config{}, ErrConfig
+	}
+	mp4, err := transport.New(transport.Config{Resolver: d.resolver, Dialer: d.dialer, TLS: &tls.Config{}})
+	if err != nil {
+		return Config{}, ErrConfig
+	}
+	origin, err := transport.NewHLSOrigin(transport.HLSOriginConfig{BaseURL: baseURL, Key: key,
+		Dial: d.dialer.DialContext, TLS: &tls.Config{}})
+	if err != nil {
+		return Config{}, ErrConfig
+	}
+	start := time.Now()
+	return Config{
+		Upstream: up,
+		Media:    mp4,
+		Segments: origin.Open,
+		Key:      key,
+		Clock: Clock{
+			Wall: time.Now,
+			Mono: func() time.Duration { return time.Since(start) },
+			AfterFunc: func(d time.Duration, f func()) func() bool {
+				return time.AfterFunc(d, f).Stop
+			},
+		},
+	}, nil
+}
+
+// keyPattern is Python's KEY_PATTERN: "hak_" + base64url of 32 bytes without padding.
+var keyPattern = regexp.MustCompile(`^hak_[A-Za-z0-9_-]{43}$`)
+
+// pythonSpace is what str.strip() removes from an ASCII string.
+const pythonSpace = " \t\n\v\f\r\x1c\x1d\x1e\x1f"
+
+// KeyReader is Python read_key: re-read $CREDENTIALS_DIRECTORY/api-key on every call, at most
+// 256 bytes, ASCII only, Python's whitespace stripped, then the key pattern; anything else is
+// "". A rotated credential is picked up on the next call.
+func KeyReader(lookup func(string) (string, bool), open func(name string) (io.ReadCloser, error)) func() string {
+	return func() string {
+		dir, ok := lookup("CREDENTIALS_DIRECTORY")
+		if !ok || dir == "" {
+			return ""
+		}
+		name := dir + "/api-key"
+		if strings.HasSuffix(dir, "/") {
+			name = dir + "api-key"
+		}
+		f, err := open(name)
+		if err != nil {
+			return ""
+		}
+		defer f.Close()
+		b, err := io.ReadAll(io.LimitReader(f, 256))
+		if err != nil {
+			return ""
+		}
+		for _, c := range b {
+			if c >= 0x80 {
+				return ""
+			}
+		}
+		key := strings.Trim(string(b), pythonSpace)
+		if !keyPattern.MatchString(key) {
+			return ""
+		}
+		return key
+	}
+}

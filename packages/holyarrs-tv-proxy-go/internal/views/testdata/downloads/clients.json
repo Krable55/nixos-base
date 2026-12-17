@@ -1,0 +1,39 @@
+{
+ "clients": [
+  {
+   "controls": true,
+   "id": 7,
+   "kind": "qbittorrent",
+   "name": "SENTINEL client 0",
+   "protocol": "torrent",
+   "status": {
+    "connection": "connected",
+    "free_space": 31885837205504,
+    "paused": false,
+    "speed": 1
+   },
+   "torrent_controls": true
+  },
+  {
+   "controls": true,
+   "id": 8,
+   "kind": "qbittorrent",
+   "name": "SENTINEL client 1",
+   "protocol": "torrent",
+   "status": {
+    "connection": "connected",
+    "free_space": 45079976738816,
+    "paused": false,
+    "speed": 1
+   },
+   "torrent_controls": true
+  },
+  {
+   "error": "dial tcp 10.0.0.9:8080: SENTINEL",
+   "id": 99,
+   "kind": "sabnzbd",
+   "name": "SENTINEL broken",
+   "protocol": "usenet"
+  }
+ ]
+}

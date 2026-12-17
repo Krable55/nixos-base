@@ -1,0 +1,67 @@
+{
+ "type": "movies",
+ "sections": [
+  {
+   "id": "genres",
+   "title": "Genres"
+  },
+  {
+   "id": "moods",
+   "title": "Moods"
+  },
+  {
+   "id": "stories",
+   "title": "Stories & themes"
+  },
+  {
+   "id": "worlds",
+   "title": "Worlds & settings"
+  },
+  {
+   "id": "eras",
+   "title": "Eras"
+  },
+  {
+   "id": "world",
+   "title": "Around the world"
+  },
+  {
+   "id": "collections",
+   "title": "Collections"
+  }
+ ],
+ "tiles": [
+  {
+   "kind": "movie",
+   "genre": 28,
+   "genre_name": "Action",
+   "name": "Action",
+   "backdrop": "https://image.tmdb.org/t/p/w1280/fast-action.jpg",
+   "from": "Example Title"
+  },
+  {
+   "kind": "movie",
+   "genre": 35,
+   "genre_name": "Comedy",
+   "name": "Comedy",
+   "backdrop": "https://image.tmdb.org/t/p/w1280/fast-comedy.jpg",
+   "from": "Example Title"
+  },
+  {
+   "kind": "show",
+   "genre": 18,
+   "genre_name": "Drama",
+   "name": "Drama",
+   "backdrop": "https://image.tmdb.org/t/p/w1280/fast-drama.jpg",
+   "from": "Example Title"
+  },
+  {
+   "kind": "movie",
+   "genre": 878,
+   "genre_name": "Science Fiction",
+   "name": "Science Fiction",
+   "backdrop": "https://image.tmdb.org/t/p/w1280/fast-scifi.jpg",
+   "from": "Example Title"
+  }
+ ]
+}

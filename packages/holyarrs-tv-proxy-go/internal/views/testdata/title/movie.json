@@ -1,0 +1,135 @@
+{
+ "ask": {
+  "id": 4,
+  "mine": true,
+  "people": 1,
+  "state": "approved",
+  "state_label": "SENTINELASK"
+ },
+ "backdrop": "https://image.tmdb.org/t/p/w1280/b501.jpg",
+ "backdrops": [
+  "https://image.tmdb.org/t/p/w1280/x1.jpg",
+  "https://image.tmdb.org/t/p/w1280/x2.jpg"
+ ],
+ "budget": 50000000,
+ "dates": {
+  "digital": "2016-08-09",
+  "theaters": "2016-05-20"
+ },
+ "genres": [
+  "Comedy",
+  "Crime"
+ ],
+ "in_library": true,
+ "kind": "movie",
+ "logo": "https://image.tmdb.org/t/p/w500/logo501.png",
+ "name": "Example Film",
+ "never_add": false,
+ "origin_country": [
+  "US"
+ ],
+ "original_language": "en",
+ "overview": "Example overview.",
+ "people": [
+  {
+   "character": "Lead Part",
+   "id": "1",
+   "name": "Example Person 1",
+   "profile": "https://image.tmdb.org/t/p/w185/f1.jpg",
+   "role": "actor"
+  },
+  {
+   "id": "2",
+   "name": "Example Person 2",
+   "profile": "https://image.tmdb.org/t/p/w185/f2.jpg",
+   "role": "actor"
+  },
+  {
+   "id": "3",
+   "name": "Example Person 3",
+   "profile": "https://image.tmdb.org/t/p/w185/f3.jpg",
+   "role": "director"
+  }
+ ],
+ "poster": "https://image.tmdb.org/t/p/w342/p501.jpg",
+ "quality": "HD",
+ "rating": "R",
+ "revenue": 71300000,
+ "runtime_minutes": 116,
+ "score": 7.1,
+ "similar": [
+  {
+   "ask": null,
+   "backdrop": "https://image.tmdb.org/t/p/w1280/b502.jpg",
+   "genres": [
+    "Drama"
+   ],
+   "in_library": true,
+   "kind": "movie",
+   "name": "Example movie 502",
+   "overview": "Example overview.",
+   "poster": "https://image.tmdb.org/t/p/w342/p502.jpg",
+   "title_id": 9,
+   "tmdb_id": "502",
+   "year": 2020
+  },
+  {
+   "ask": null,
+   "backdrop": "https://image.tmdb.org/t/p/w1280/b603.jpg",
+   "genres": [
+    "Drama"
+   ],
+   "in_library": false,
+   "kind": "show",
+   "name": "Example show 603",
+   "overview": "Example overview.",
+   "poster": "https://image.tmdb.org/t/p/w342/p603.jpg",
+   "tmdb_id": "603",
+   "year": 2020
+  },
+  {
+   "ask": null,
+   "backdrop": "https://image.tmdb.org/t/p/w1280/b501.jpg",
+   "genres": [
+    "Drama"
+   ],
+   "in_library": false,
+   "kind": "movie",
+   "name": "Example movie 501",
+   "overview": "Example overview.",
+   "poster": "https://image.tmdb.org/t/p/w342/p501.jpg",
+   "tmdb_id": "501",
+   "year": 2020
+  }
+ ],
+ "status": "Released",
+ "streaming": [
+  {
+   "id": 8,
+   "name": "SENTINELSERVICE"
+  }
+ ],
+ "studios": [
+  "Example Studio"
+ ],
+ "tagline": "An example line.",
+ "title_id": 71,
+ "tmdb_id": "501",
+ "videos": [
+  {
+   "key": "SENTINELyt1",
+   "language": "en",
+   "name": "Main Trailer",
+   "official": true,
+   "type": "Trailer"
+  },
+  {
+   "key": "SENTINELyt2",
+   "name": "Example Teaser",
+   "official": false,
+   "type": "Teaser"
+  }
+ ],
+ "votes": 9200,
+ "year": 2016
+}

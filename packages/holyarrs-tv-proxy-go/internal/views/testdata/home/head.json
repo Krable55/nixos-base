@@ -1,0 +1,242 @@
+{
+ "type": "shows",
+ "building": false,
+ "seeds": 2,
+ "tail_cap": 20,
+ "tail_rows": 8,
+ "taste": [
+  "Drama",
+  "Mystery",
+  "Comedy"
+ ],
+ "hero": [
+  {
+   "tmdb_id": "201",
+   "kind": "show",
+   "name": "Example Show 201",
+   "year": 2020,
+   "poster": "https://image.tmdb.org/t/p/w342/poster201.jpg",
+   "backdrop": "https://image.tmdb.org/t/p/w1280/backdrop201.jpg",
+   "overview": "Generic summary 201.",
+   "genres": [
+    "Drama",
+    "Mystery"
+   ],
+   "in_library": false,
+   "ask": null,
+   "card_art": "https://image.tmdb.org/t/p/w780/card201.jpg",
+   "card_logo": "https://image.tmdb.org/t/p/w500/logo201.png",
+   "trailer_key": "SENTINELTRAILER201"
+  },
+  {
+   "tmdb_id": "202",
+   "kind": "show",
+   "name": "Example Show 202",
+   "year": 2020,
+   "poster": "https://image.tmdb.org/t/p/w342/poster202.jpg",
+   "backdrop": "https://image.tmdb.org/t/p/w1280/backdrop202.jpg",
+   "overview": "Generic summary 202.",
+   "genres": [
+    "Comedy"
+   ],
+   "in_library": false,
+   "ask": null,
+   "card_art": "https://image.tmdb.org/t/p/w780/card202.jpg",
+   "card_logo": "https://image.tmdb.org/t/p/w500/logo202.png",
+   "trailer_key": "SENTINELTRAILER202"
+  }
+ ],
+ "head": [
+  {
+   "id": "top_picks",
+   "type": "top_picks",
+   "title": "Top picks for you",
+   "title_layer": "fixed",
+   "items": [
+    {
+     "tmdb_id": "101",
+     "kind": "show",
+     "name": "Example Show 101",
+     "year": 2020,
+     "poster": "https://image.tmdb.org/t/p/w342/poster101.jpg",
+     "backdrop": "https://image.tmdb.org/t/p/w1280/backdrop101.jpg",
+     "overview": "Generic summary 101.",
+     "genres": [
+      "Drama",
+      "Mystery"
+     ],
+     "in_library": true,
+     "ask": null,
+     "card_art": "https://image.tmdb.org/t/p/w780/card101.jpg",
+     "card_logo": "https://image.tmdb.org/t/p/w500/logo101.png",
+     "trailer_key": "SENTINELTRAILER101",
+     "title_id": 7,
+     "fresh": {
+      "kind": "new_episode",
+      "text": "New Episode"
+     },
+     "art_has_title": true
+    },
+    {
+     "tmdb_id": "102",
+     "kind": "show",
+     "name": "Example Show 102",
+     "year": 2020,
+     "poster": "https://image.tmdb.org/t/p/w342/poster102.jpg",
+     "backdrop": "https://image.tmdb.org/t/p/w1280/backdrop102.jpg",
+     "overview": "Generic summary 102.",
+     "genres": [
+      "Drama",
+      "Mystery"
+     ],
+     "in_library": false,
+     "ask": {
+      "id": 424242,
+      "state": "asked",
+      "state_label": "SENTINELLABEL",
+      "mine": true,
+      "people": 1,
+      "seasons": [
+       1
+      ]
+     },
+     "card_art": "https://image.tmdb.org/t/p/w780/card102.jpg",
+     "card_logo": "https://image.tmdb.org/t/p/w500/logo102.png",
+     "trailer_key": "SENTINELTRAILER102"
+    },
+    {
+     "tmdb_id": "103",
+     "kind": "show",
+     "name": "Example Show 103",
+     "year": 2020,
+     "poster": "https://image.tmdb.org/t/p/w342/poster103.jpg",
+     "backdrop": "https://image.tmdb.org/t/p/w1280/backdrop103.jpg",
+     "overview": "Generic summary 103.",
+     "genres": [
+      "Drama",
+      "Mystery"
+     ],
+     "in_library": false,
+     "ask": {
+      "id": 424242,
+      "state": "turned_down",
+      "state_label": "SENTINELLABEL",
+      "mine": true,
+      "people": 1,
+      "seasons": [
+       1
+      ]
+     },
+     "card_art": "https://image.tmdb.org/t/p/w780/card103.jpg",
+     "card_logo": "https://image.tmdb.org/t/p/w500/logo103.png",
+     "trailer_key": "SENTINELTRAILER103"
+    }
+   ],
+   "subtitle": "Generic subtitle",
+   "wide": true
+  },
+  {
+   "id": "top_services",
+   "type": "top_services",
+   "title": "Trending shows on streaming",
+   "title_layer": "fixed",
+   "items": []
+  },
+  {
+   "id": "because_have:show:101",
+   "type": "because_have",
+   "title": "Because you have Example Show 101",
+   "title_layer": "fixed",
+   "items": [
+    {
+     "tmdb_id": "104",
+     "kind": "show",
+     "name": "Example Show 104",
+     "year": 2020,
+     "poster": "https://image.tmdb.org/t/p/w342/poster104.jpg",
+     "backdrop": "https://image.tmdb.org/t/p/w1280/backdrop104.jpg",
+     "overview": "Generic summary 104.",
+     "genres": [
+      "Drama",
+      "Mystery"
+     ],
+     "in_library": false,
+     "ask": null,
+     "card_art": "https://image.tmdb.org/t/p/w780/card104.jpg",
+     "card_logo": "https://image.tmdb.org/t/p/w500/logo104.png",
+     "trailer_key": "SENTINELTRAILER104"
+    },
+    {
+     "tmdb_id": "101",
+     "kind": "show",
+     "name": "Example Show 101",
+     "year": 2020,
+     "poster": "https://image.tmdb.org/t/p/w342/poster101.jpg",
+     "backdrop": "https://image.tmdb.org/t/p/w1280/backdrop101.jpg",
+     "overview": "Generic summary 101.",
+     "genres": [
+      "Drama",
+      "Mystery"
+     ],
+     "in_library": false,
+     "ask": null,
+     "card_art": "https://image.tmdb.org/t/p/w780/card101.jpg",
+     "card_logo": "https://image.tmdb.org/t/p/w500/logo101.png",
+     "trailer_key": "SENTINELTRAILER101"
+    }
+   ]
+  },
+  {
+   "id": "hidden",
+   "type": "hidden",
+   "title": "Hidden row",
+   "title_layer": "fixed",
+   "items": [
+    {
+     "tmdb_id": "999",
+     "kind": "show",
+     "name": "Example Show 999",
+     "year": 2020,
+     "poster": "https://image.tmdb.org/t/p/w342/poster999.jpg",
+     "backdrop": "https://image.tmdb.org/t/p/w1280/backdrop999.jpg",
+     "overview": "Generic summary 999.",
+     "genres": [
+      "Drama",
+      "Mystery"
+     ],
+     "in_library": false,
+     "ask": null,
+     "card_art": "https://image.tmdb.org/t/p/w780/card999.jpg",
+     "card_logo": "https://image.tmdb.org/t/p/w500/logo999.png",
+     "trailer_key": "SENTINELTRAILER999"
+    }
+   ]
+  },
+  {
+   "id": "trending",
+   "type": "trending",
+   "title": "Trending shows this week",
+   "title_layer": "fixed",
+   "items": [
+    {
+     "tmdb_id": "105",
+     "kind": "show",
+     "name": "Example Show 105",
+     "year": 2020,
+     "poster": "https://image.tmdb.org/t/p/w342/poster105.jpg",
+     "backdrop": "https://image.tmdb.org/t/p/w1280/backdrop105.jpg",
+     "overview": "Generic summary 105.",
+     "genres": [
+      "Drama",
+      "Mystery"
+     ],
+     "in_library": false,
+     "ask": null,
+     "card_art": "https://image.tmdb.org/t/p/w780/card105.jpg",
+     "card_logo": "https://image.tmdb.org/t/p/w500/logo105.png",
+     "trailer_key": "SENTINELTRAILER105"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+# Live run of HolyArrs 7e279527 (cmd/holyarrs newOwnerRig: the real router with sign-in, gates and handlers).
+# Each KEY is a real API key; 'chosen' are the four capability gate probes, 'map' every probe of
+# upstream-map.v2.json. 'changed tables' lists DB tables whose rows differed after all 18 probes.
+KEY owner all                me=200 role=owner perms=[ask ask_four_k auto_approve auto_approve_four_k approve manage_library settings save_files] api_key_scope_sent=false
+  chosen allAllowed=true manage_library/write=400 ask/write=400 signed_in/write=400 users/admin=400
+  map    allAllowed=true downloads.pause=404 downloads.resume=404 downloads.remove=404 needs-decision=404 request.add_movie=400 request.add_show=400 request.ask=400 releases.search=404 releases.pick=404 releases.turn-down=404 title.follow=400 title.unfollow=400 title.hide=400 title.delete=404
+  changed tables: []
+KEY owner read+write+admin   me=200 role=owner perms=[ask ask_four_k auto_approve auto_approve_four_k approve manage_library settings save_files] api_key_scope_sent=false
+  chosen allAllowed=true manage_library/write=400 ask/write=400 signed_in/write=400 users/admin=400
+  map    allAllowed=true downloads.pause=404 downloads.resume=404 downloads.remove=404 needs-decision=404 request.add_movie=400 request.add_show=400 request.ask=400 releases.search=404 releases.pick=404 releases.turn-down=404 title.follow=400 title.unfollow=400 title.hide=400 title.delete=404
+  changed tables: []
+KEY owner read+write         me=200 role=owner perms=[ask ask_four_k auto_approve auto_approve_four_k approve manage_library settings save_files] api_key_scope_sent=false
+  chosen allAllowed=false manage_library/write=400 ask/write=400 signed_in/write=400 users/admin=403
+  map    allAllowed=false downloads.pause=404 downloads.resume=404 downloads.remove=404 needs-decision=404 request.add_movie=400 request.add_show=400 request.ask=400 releases.search=404 releases.pick=404 releases.turn-down=404 title.follow=400 title.unfollow=400 title.hide=403 title.delete=404
+  changed tables: []
+KEY owner write+admin        me=403 role=<nil> perms=<nil> api_key_scope_sent=false
+  chosen allAllowed=true manage_library/write=400 ask/write=400 signed_in/write=400 users/admin=400
+  map    allAllowed=true downloads.pause=404 downloads.resume=404 downloads.remove=404 needs-decision=404 request.add_movie=400 request.add_show=400 request.ask=400 releases.search=404 releases.pick=404 releases.turn-down=404 title.follow=400 title.unfollow=400 title.hide=400 title.delete=404
+  changed tables: []
+KEY owner write              me=403 role=<nil> perms=<nil> api_key_scope_sent=false
+  chosen allAllowed=false manage_library/write=400 ask/write=400 signed_in/write=400 users/admin=403
+  map    allAllowed=false downloads.pause=404 downloads.resume=404 downloads.remove=404 needs-decision=404 request.add_movie=400 request.add_show=400 request.ask=400 releases.search=404 releases.pick=404 releases.turn-down=404 title.follow=400 title.unfollow=400 title.hide=403 title.delete=404
+  changed tables: []
+KEY owner admin              me=403 role=<nil> perms=<nil> api_key_scope_sent=false
+  chosen allAllowed=false manage_library/write=403 ask/write=403 signed_in/write=403 users/admin=400
+  map    allAllowed=false downloads.pause=403 downloads.resume=403 downloads.remove=403 needs-decision=403 request.add_movie=403 request.add_show=403 request.ask=403 releases.search=403 releases.pick=403 releases.turn-down=403 title.follow=403 title.unfollow=403 title.hide=400 title.delete=403
+  changed tables: []
+KEY owner read               me=200 role=owner perms=[ask ask_four_k auto_approve auto_approve_four_k approve manage_library settings save_files] api_key_scope_sent=false
+  chosen allAllowed=false manage_library/write=403 ask/write=403 signed_in/write=403 users/admin=403
+  map    allAllowed=false downloads.pause=403 downloads.resume=403 downloads.remove=403 needs-decision=403 request.add_movie=403 request.add_show=403 request.ask=403 releases.search=403 releases.pick=403 releases.turn-down=403 title.follow=403 title.unfollow=403 title.hide=403 title.delete=403
+  changed tables: []
+KEY owner control            me=403 role=<nil> perms=<nil> api_key_scope_sent=false
+  chosen allAllowed=false manage_library/write=403 ask/write=403 signed_in/write=403 users/admin=403
+  map    allAllowed=false downloads.pause=403 downloads.resume=403 downloads.remove=403 needs-decision=403 request.add_movie=403 request.add_show=403 request.ask=403 releases.search=403 releases.pick=403 releases.turn-down=403 title.follow=403 title.unfollow=403 title.hide=403 title.delete=403
+  changed tables: []
+KEY admin ask+manage all     me=200 role=admin perms=[ask manage_library] api_key_scope_sent=false
+  chosen allAllowed=true manage_library/write=400 ask/write=400 signed_in/write=400 users/admin=400
+  map    allAllowed=true downloads.pause=404 downloads.resume=404 downloads.remove=404 needs-decision=404 request.add_movie=400 request.add_show=400 request.ask=400 releases.search=404 releases.pick=404 releases.turn-down=404 title.follow=400 title.unfollow=400 title.hide=400 title.delete=404
+  changed tables: []
+KEY admin manage all         me=200 role=admin perms=[manage_library] api_key_scope_sent=false
+  chosen allAllowed=false manage_library/write=400 ask/write=403 signed_in/write=400 users/admin=400
+  map    allAllowed=false downloads.pause=404 downloads.resume=404 downloads.remove=404 needs-decision=404 request.add_movie=400 request.add_show=400 request.ask=403 releases.search=404 releases.pick=404 releases.turn-down=404 title.follow=400 title.unfollow=400 title.hide=400 title.delete=404
+  changed tables: []
+KEY admin ask all            me=200 role=admin perms=[ask] api_key_scope_sent=false
+  chosen allAllowed=false manage_library/write=403 ask/write=400 signed_in/write=400 users/admin=400
+  map    allAllowed=false downloads.pause=403 downloads.resume=403 downloads.remove=403 needs-decision=403 request.add_movie=403 request.add_show=403 request.ask=400 releases.search=403 releases.pick=403 releases.turn-down=403 title.follow=400 title.unfollow=400 title.hide=400 title.delete=403
+  changed tables: []
+KEY member ask+manage all    me=200 role=member perms=[ask manage_library] api_key_scope_sent=false
+  chosen allAllowed=false manage_library/write=400 ask/write=400 signed_in/write=400 users/admin=403
+  map    allAllowed=false downloads.pause=404 downloads.resume=404 downloads.remove=404 needs-decision=404 request.add_movie=400 request.add_show=400 request.ask=400 releases.search=404 releases.pick=404 releases.turn-down=404 title.follow=400 title.unfollow=400 title.hide=403 title.delete=404
+  changed tables: []
+KEY member ask all           me=200 role=member perms=[ask] api_key_scope_sent=false
+  chosen allAllowed=false manage_library/write=403 ask/write=400 signed_in/write=400 users/admin=403
+  map    allAllowed=false downloads.pause=403 downloads.resume=403 downloads.remove=403 needs-decision=403 request.add_movie=403 request.add_show=403 request.ask=400 releases.search=403 releases.pick=403 releases.turn-down=403 title.follow=400 title.unfollow=400 title.hide=403 title.delete=403
+  changed tables: []
+KEY member none all          me=200 role=member perms=[] api_key_scope_sent=false
+  chosen allAllowed=false manage_library/write=403 ask/write=403 signed_in/write=400 users/admin=403
+  map    allAllowed=false downloads.pause=403 downloads.resume=403 downloads.remove=403 needs-decision=403 request.add_movie=403 request.add_show=403 request.ask=403 releases.search=403 releases.pick=403 releases.turn-down=403 title.follow=400 title.unfollow=400 title.hide=403 title.delete=403
+  changed tables: []
+KEY kid(after key) ask all   me=200 role=member perms=[ask] api_key_scope_sent=false
+  chosen allAllowed=false manage_library/write=403 ask/write=400 signed_in/write=400 users/admin=403
+  map    allAllowed=false downloads.pause=403 downloads.resume=403 downloads.remove=403 needs-decision=403 request.add_movie=403 request.add_show=403 request.ask=400 releases.search=403 releases.pick=403 releases.turn-down=403 title.follow=400 title.unfollow=400 title.hide=403 title.delete=403
+  changed tables: []

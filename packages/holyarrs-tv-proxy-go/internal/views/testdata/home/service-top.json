@@ -1,0 +1,72 @@
+{
+ "region": "US",
+ "attribution": "Generic attribution",
+ "services": [
+  {
+   "service": 8,
+   "key": "netflix",
+   "name": "Netflix",
+   "source": "streaming-availability",
+   "fetched_at": "2026-01-15T00:00:00Z",
+   "age_seconds": 3600,
+   "stale": false,
+   "ranked": true,
+   "items": [
+    {
+     "tmdb_id": "301",
+     "kind": "show",
+     "name": "Example Show 301",
+     "year": 2020,
+     "poster": "https://image.tmdb.org/t/p/w342/poster301.jpg",
+     "genres": [],
+     "in_library": false,
+     "ask": null,
+     "card_art": "https://image.tmdb.org/t/p/w780/card301.jpg",
+     "card_logo": "https://image.tmdb.org/t/p/w500/logo301.png",
+     "trailer_key": "SENTINELTRAILER301",
+     "rank": 1
+    },
+    {
+     "tmdb_id": "101",
+     "kind": "show",
+     "name": "Example Show 101",
+     "year": 2020,
+     "poster": "https://image.tmdb.org/t/p/w342/poster101.jpg",
+     "genres": [],
+     "in_library": false,
+     "ask": null,
+     "card_art": "https://image.tmdb.org/t/p/w780/card101.jpg",
+     "card_logo": "https://image.tmdb.org/t/p/w500/logo101.png",
+     "trailer_key": "SENTINELTRAILER101",
+     "rank": 2
+    }
+   ]
+  },
+  {
+   "service": 337,
+   "key": "disney",
+   "name": "Disney+",
+   "source": "streaming-availability",
+   "fetched_at": "2026-01-15T00:00:00Z",
+   "age_seconds": 3600,
+   "stale": false,
+   "ranked": true,
+   "items": [
+    {
+     "tmdb_id": "302",
+     "kind": "show",
+     "name": "Example Show 302",
+     "year": 2020,
+     "poster": "https://image.tmdb.org/t/p/w342/poster302.jpg",
+     "genres": [],
+     "in_library": false,
+     "ask": null,
+     "card_art": "https://image.tmdb.org/t/p/w780/card302.jpg",
+     "card_logo": "https://image.tmdb.org/t/p/w500/logo302.png",
+     "trailer_key": "SENTINELTRAILER302",
+     "rank": 1
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "titles": [
+  {
+   "artwork": [
+    "/api/v1/artwork/unrelated.jpg"
+   ],
+   "id": 1,
+   "kind": "movie",
+   "name": "Unrelated",
+   "slots": []
+  },
+  {
+   "artwork": [
+    "/api/v1/artwork/s01718020000000000000000000000000.jpg"
+   ],
+   "id": 4031,
+   "kind": "show",
+   "name": "Blade Runner 2099",
+   "slots": []
+  },
+  {
+   "artwork": [
+    "/api/v1/artwork/m03359840000000000000000000000000.jpg"
+   ],
+   "id": 4030,
+   "kind": "movie",
+   "name": "Blade Runner 2049",
+   "slots": []
+  },
+  {
+   "artwork": [
+    "/api/v1/artwork/m00365860000000000000000000000000.jpg"
+   ],
+   "id": 4028,
+   "kind": "movie",
+   "name": "Blade II",
+   "slots": []
+  }
+ ]
+}

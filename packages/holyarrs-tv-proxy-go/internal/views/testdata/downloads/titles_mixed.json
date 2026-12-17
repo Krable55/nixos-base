@@ -1,0 +1,130 @@
+{
+ "titles": [
+  {
+   "artwork": [
+    "/api/v1/artwork/unrelated.jpg"
+   ],
+   "id": 1,
+   "kind": "movie",
+   "name": "Unrelated",
+   "slots": []
+  },
+  {
+   "artwork": [
+    "/api/v1/artwork/s01718020000000000000000000000000.jpg"
+   ],
+   "id": 4031,
+   "kind": "show",
+   "name": "Blade Runner 2099",
+   "slots": []
+  },
+  {
+   "artwork": [
+    "/api/v1/artwork/m03359840000000000000000000000000.jpg"
+   ],
+   "id": 4030,
+   "kind": "movie",
+   "name": "Blade Runner 2049",
+   "slots": []
+  },
+  {
+   "artwork": [
+    "/api/v1/artwork/s00614150000000000000000000000000.jpg"
+   ],
+   "id": 4029,
+   "kind": "show",
+   "name": "Fate/stay night [Unlimited Blade Works]",
+   "slots": []
+  },
+  {
+   "artwork": [
+    "/api/v1/artwork/m00365860000000000000000000000000.jpg"
+   ],
+   "id": 4028,
+   "kind": "movie",
+   "name": "Blade II",
+   "slots": []
+  },
+  {
+   "artwork": [
+    "/api/v1/artwork/m00366480000000000000000000000000.jpg"
+   ],
+   "id": 4027,
+   "kind": "movie",
+   "name": "Blade: Trinity",
+   "slots": []
+  },
+  {
+   "artwork": [
+    "/api/v1/artwork/s00627980000000000000000000000000.jpg"
+   ],
+   "id": 4026,
+   "kind": "show",
+   "name": "Blade",
+   "slots": []
+  },
+  {
+   "artwork": [
+    "/api/v1/artwork/m00124980000000000000000000000000.jpg"
+   ],
+   "id": 4025,
+   "kind": "movie",
+   "name": "Sling Blade",
+   "slots": []
+  },
+  {
+   "artwork": [
+    "/api/v1/artwork/m03001680000000000000000000000000.jpg"
+   ],
+   "id": 4024,
+   "kind": "movie",
+   "name": "Dragon Blade",
+   "slots": []
+  },
+  {
+   "artwork": [
+    "/api/v1/artwork/m00428450000000000000000000000000.jpg"
+   ],
+   "id": 4023,
+   "kind": "movie",
+   "name": "The Blade",
+   "slots": []
+  },
+  {
+   "artwork": [
+    "/api/v1/artwork/m00000780000000000000000000000000.jpg"
+   ],
+   "id": 4022,
+   "kind": "movie",
+   "name": "Blade Runner",
+   "slots": []
+  },
+  {
+   "artwork": [
+    "/api/v1/artwork/m00366470000000000000000000000000.jpg"
+   ],
+   "id": 4021,
+   "kind": "movie",
+   "name": "Blade",
+   "slots": []
+  },
+  {
+   "artwork": [
+    "/api/v1/artwork/m15539490000000000000000000000000.jpg"
+   ],
+   "id": 4020,
+   "kind": "movie",
+   "name": "Drunken Blade",
+   "slots": []
+  },
+  {
+   "artwork": [
+    "/api/v1/artwork/m03359840000000000000000000000000.jpg"
+   ],
+   "id": 4000,
+   "kind": "movie",
+   "name": "Blade Runner 2049",
+   "slots": []
+  }
+ ]
+}

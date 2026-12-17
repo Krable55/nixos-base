@@ -1,0 +1,30 @@
+{
+ "episodes": [
+  {
+   "air_day": "2026-11-24",
+   "name": "Example Episode 1",
+   "number": 1,
+   "overview": "Example.",
+   "runtime": 51,
+   "still": "https://image.tmdb.org/t/p/w780/s1.jpg"
+  },
+  {
+   "air_day": "2026-11-24",
+   "name": "Example Episode 2",
+   "number": 2,
+   "overview": "Example.",
+   "runtime": 52,
+   "still": "https://image.tmdb.org/t/p/w780/s2.jpg"
+  },
+  {
+   "air_day": "2026-11-24",
+   "name": "Example Episode 3",
+   "number": 3,
+   "overview": "Example.",
+   "runtime": 53,
+   "still": "https://image.tmdb.org/t/p/w780/s3.jpg"
+  }
+ ],
+ "season": 1,
+ "tmdb_id": "601"
+}

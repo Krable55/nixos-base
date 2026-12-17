@@ -1,0 +1,44 @@
+{
+ "asks": [
+  {
+   "user": "SENTINELUSER"
+  }
+ ],
+ "folder_path": "/data/media/SENTINELFOLDER",
+ "id": 71,
+ "keep_up_to_date": true,
+ "kind": "show",
+ "name": "x",
+ "pick_rules_name": "Standard",
+ "show": {
+  "downloading": 0,
+  "episode_order": "aired",
+  "episodes": 3,
+  "in_library": 2,
+  "missing": 1,
+  "network": "Example Network",
+  "new_seasons": "all",
+  "season_choice": "all",
+  "seasons": [
+   {
+    "episodes": 3,
+    "in_library": 2,
+    "name": "Season 1",
+    "number": 1
+   }
+  ],
+  "status": "Ended"
+ },
+ "size_bytes": 5500000000,
+ "slots": [
+  {
+   "file": {
+    "RelativePath": "SENTINELFILE.mkv"
+   }
+  }
+ ],
+ "tags": [
+  "SENTINELTAG"
+ ],
+ "why_added": "SENTINELWHY"
+}

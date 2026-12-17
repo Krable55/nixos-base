@@ -1,0 +1,22 @@
+{
+ "logo": "https://assets.example.test/x.png",
+ "scores": [
+  {
+   "max": 100,
+   "source": "rt_critics",
+   "value": 91,
+   "votes": 300
+  },
+  {
+   "max": 10,
+   "source": "imdb",
+   "value": 7.4,
+   "votes": 400000
+  },
+  {
+   "max": 10,
+   "source": "other",
+   "value": 1
+  }
+ ]
+}
