@@ -46,13 +46,15 @@ func quietLog() *log.Logger { return log.New(io.Discard, "", 0) }
 
 // ---- protected manifest precondition (plan §7) ----
 
-const manifestPath = ".hermes/cache/scratch/holyarrs-old-proxy-baseline.json"
+// manifestPath is package-relative tracked test data, deliberately not $HOME scratch: the
+// manifest was lost once to scratch-directory pruning and had to be reconstructed from
+// session history before this test could run at all.
+const manifestPath = "testdata/protected-manifest.json"
 const manifestSHA = "8c2d1a3b6b41bcaa9524937cdfe2cac88eb06eaf8066119a0d9ea176ca7fd24b"
 
 func checkManifest(t testing.TB) {
 	t.Helper()
-	home, _ := os.UserHomeDir()
-	b, err := os.ReadFile(filepath.Join(home, manifestPath))
+	b, err := os.ReadFile(manifestPath)
 	if err != nil {
 		t.Fatalf("protected manifest: %v", err)
 	}
