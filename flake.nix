@@ -159,7 +159,7 @@
       pi4 = {
         imports = [ ./hosts/pi4.nix ./modules/pi4-secrets.nix ./modules/agenix.nix ./modules/pi4-paperclip.nix ./modules/pi4-holyarrs-tv-proxy.nix ];
         deployment = {
-          targetHost = "pi4.local";
+          targetHost = "192.168.50.238";
           targetUser = "kyle";
           privilegeEscalationCommand = [ "sudo" "-n" "-H" "--" ];
           buildOnTarget = true;
