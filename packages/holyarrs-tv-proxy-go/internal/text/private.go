@@ -30,8 +30,6 @@ func isTokenRune(r rune) bool {
 	return r == '_' || r == '-' || r >= '0' && r <= '9' || r >= 'a' && r <= 'z' || r >= 'A' && r <= 'Z'
 }
 
-func isLetterRune(r rune) bool { return isTokenRune(r) && !(r >= '0' && r <= '9') }
-
 // longToken is (?=[A-Za-z_-]*\d)[A-Za-z0-9_-]{40,}: RE2 has no lookahead. A match
 // is a start with 40 token characters ahead whose first non-letter is a digit
 // (any Unicode digit, as Python's \d).

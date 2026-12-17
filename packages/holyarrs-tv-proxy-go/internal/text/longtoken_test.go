@@ -9,6 +9,10 @@ import (
 	"unicode"
 )
 
+// isLetterRune lives here, not in private.go: the production scanner has no use for it and
+// only this reference implementation needs it.
+func isLetterRune(r rune) bool { return isTokenRune(r) && !(r >= '0' && r <= '9') }
+
 // oldLongToken is the pre-T8b quadratic longToken, kept verbatim as the reference
 // predicate. The linear longToken must agree with it on every input.
 func oldLongToken(s string) bool {
