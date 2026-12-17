@@ -4,6 +4,11 @@
 #   with-key [URL]    check the running service (default http://127.0.0.1:5410)
 #   hls [URL [ID]]    probe the HLS relay of the running service (default movie:1003596)
 # Tokens and the paths that carry them are never printed.
+# no-key starts the implementation named by HOLYARRS_TV_IMPL: python (default,
+# HOLYARRS_TV_SERVE=serve.py) or go (HOLYARRS_TV_BIN). The python mode exists for the frozen
+# oracle suite in tests/holyarrs-tv-proxy, which tests this script directly; the deployed
+# service always sets go.
+# with-key and hls speak HTTP only.
 set -u
 
 usage() { echo "Usage: $0 no-key | with-key [URL] | hls [URL [ID]]" >&2; exit 2; }
@@ -96,10 +101,20 @@ case ${1-} in
   no-key)
     [ $# -eq 1 ] || usage
     ready=false home=503
-    : "${HOLYARRS_TV_SERVE:?set it to the path of serve.py}"
     # The upstream is never contacted without a key.
-    env -u CREDENTIALS_DIRECTORY "${PYTHON:-python3}" -s -E -B "$HOLYARRS_TV_SERVE" \
-      --upstream http://127.0.0.1:9 --listen 127.0.0.1 --port 0 2> "$work/log" &
+    case ${HOLYARRS_TV_IMPL:-python} in
+      python)
+        : "${HOLYARRS_TV_SERVE:?set it to the path of serve.py}"
+        env -u CREDENTIALS_DIRECTORY "${PYTHON:-python3}" -s -E -B "$HOLYARRS_TV_SERVE" \
+          --upstream http://127.0.0.1:9 --listen 127.0.0.1 --port 0 2> "$work/log" &
+        ;;
+      go)
+        : "${HOLYARRS_TV_BIN:?set it to the path of holyarrs-tv-proxy-go}"
+        env -u CREDENTIALS_DIRECTORY \
+          "$HOLYARRS_TV_BIN" --upstream http://127.0.0.1:9 --listen 127.0.0.1 --port 0 2> "$work/log" &
+        ;;
+      *) usage ;;
+    esac
     child=$!
     url=
     for _ in $(seq 100); do
@@ -144,6 +159,11 @@ expect "search term too short" 400 '/tv/v2/search?type=all&q=a'
 expect "search extra query refused" 400 '/tv/v2/search?type=all&q=ab&x=1'
 expect "search order refused" 400 '/tv/v2/search?q=ab&type=all'
 expect "search plus refused" 400 '/tv/v2/search?type=all&q=a+b'
+# People by name. The Library shelf is not asked for: HolyArrs may need longer than the limit to build it.
+expect "search people" "$home" '/tv/v2/search?type=people&q=ab'
+body_lacks "search people" "$LEAKS"
+if [ "$home" = 200 ]; then body_has "search people envelope" '"people": ?\{'; fi
+expect "search people extra query refused" 400 '/tv/v2/search?type=people&x=1'
 
 # browse.v2. Fixed shapes only: a category the Pi cannot know is 404 or 503, never a body that is printed.
 expect "browse genre" "$home" '/tv/v2/browse?type=movies&genre=28' -H 'Origin: null' -D "$work/head"
@@ -167,6 +187,56 @@ expect "browse section order refused" 400 '/tv/v2/browse/section?section=genres&
 expect "browse section extra query refused" 400 '/tv/v2/browse/section?type=all&section=genres&x=1'
 expect "browse section upper case refused" 400 '/tv/v2/browse/section?type=all&section=Genres'
 expect "browse section without query" 404 /tv/v2/browse/section
+# new.v2 (New & Popular). Fixed targets only: status, schema and leaks, never a printed body.
+expect "new" "$home" '/tv/v2/new?type=all' -H 'Origin: null' -D "$work/head"
+body_lacks "new" "$LEAKS"
+if [ "$home" = 200 ]; then body_has "new envelope" '"schema_version": ?2'; fi
+if ! grep -qi '^access-control-allow-origin: null' "$work/head"; then echo "FAIL new: no CORS for null"; failed=1; fi
+expect "new rows" "$home" '/tv/v2/new/rows?type=all&page=1'
+body_lacks "new rows" "$LEAKS"
+expect "new extra query refused" 400 '/tv/v2/new?type=all&x=1'
+expect "new bad type refused" 400 '/tv/v2/new?type=ALL'
+expect "new order refused" 400 '/tv/v2/new/rows?page=1&type=all'
+expect "new page zero refused" 400 '/tv/v2/new/rows?type=all&page=0'
+expect "new page six refused" 400 '/tv/v2/new/rows?type=all&page=6'
+expect "new padded page refused" 400 '/tv/v2/new/rows?type=all&page=01'
+expect "new without query" 400 /tv/v2/new
+expect "new rows without query" 400 /tv/v2/new/rows
+expect "new trailing slash refused" 404 '/tv/v2/new/?type=all'
+expect "new rows trailing slash refused" 404 '/tv/v2/new/rows/?type=all&page=1'
+expect "new unknown path refused" 404 '/tv/v2/new/x?type=all'
+# title.v2. Fixed public titles: status, schema and leaks, never a printed body.
+LIBRARY_LEAKS="$LEAKS|\"(title_id|folder_path|RelativePath|ReleaseName|asks|tags)\"|/data/"
+expect "title movie" "$home" /tv/v2/title/movie:603 -H 'Origin: null' -D "$work/head"
+body_lacks "title movie" "$LIBRARY_LEAKS"
+if [ "$home" = 200 ]; then body_has "title movie envelope" '"schema_version": ?2'; fi
+if ! grep -qi '^access-control-allow-origin: null' "$work/head"; then echo "FAIL title: no CORS for null"; failed=1; fi
+expect "title show" "$home" /tv/v2/title/show:1399
+body_lacks "title show" "$LIBRARY_LEAKS"
+if [ "$home" = 200 ]; then body_has "title show envelope" '"seasons": ?\['; fi
+expect "title season" "$home" /tv/v2/title/show:1399/season/1
+body_lacks "title season" "$LIBRARY_LEAKS"
+if [ "$home" = 200 ]; then body_has "title season envelope" '"episodes": ?\['; fi
+expect "title query refused" 400 '/tv/v2/title/movie:603?x=1'
+expect "title bad id refused" 404 /tv/v2/title/movie:0
+expect "title movie season refused" 404 /tv/v2/title/movie:603/season/1
+expect "title bad Origin" 403 /tv/v2/title/movie:603 -H 'Origin: http://evil.test'
+# downloads.v2. What the household downloads: status, schema, headers and leaks, never a printed body.
+DOWNLOAD_LEAKS="$LEAKS|\"(name|path|hash|tracker|downloader|category|live_key|title_id|requested_by|source_name|refused_why|import_folder)\"|/data/|magnet:"
+expect "downloads" "$home" '/tv/v2/downloads?type=all' -H 'Origin: null' -D "$work/head"
+body_lacks "downloads" "$DOWNLOAD_LEAKS"
+if [ "$home" = 200 ]; then
+  body_has "downloads envelope" '"schema_version": ?2'
+  body_has "downloads groups" '"groups": ?\[\{"id": ?"downloading"'
+fi
+if ! grep -qi '^cache-control: no-store' "$work/head"; then echo "FAIL downloads: not no-store"; failed=1; fi
+if ! grep -qi '^access-control-allow-origin: null' "$work/head"; then echo "FAIL downloads: no CORS for null"; failed=1; fi
+expect "downloads shows" "$home" '/tv/v2/downloads?type=shows'
+body_lacks "downloads shows" "$DOWNLOAD_LEAKS"
+expect "downloads extra query refused" 400 '/tv/v2/downloads?type=all&x=1'
+expect "downloads bad type refused" 400 '/tv/v2/downloads?type=music'
+expect "downloads without query" 404 /tv/v2/downloads
+expect "downloads only GET" 405 '/tv/v2/downloads?type=all' -X POST
 
 [ "$failed" -eq 0 ] || exit 1
 echo "PASS $1"

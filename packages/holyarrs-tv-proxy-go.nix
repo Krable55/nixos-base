@@ -1,7 +1,8 @@
 # Go implementation of the HolyArrs TV proxy: the TV reads, and the TV writes when
 # services.holyarrs-tv-proxy.writes.enable is on. Pure Go (CGO_ENABLED=0), static.
-# Selected by services.holyarrs-tv-proxy.implementation = "go"; the separate Python package
-# stays the rollback. Nothing here reads the Python tree.
+# This is the only implementation the module deploys. The Python tree in
+# packages/holyarrs-tv-proxy is retained solely as the difftest behavioural oracle and is
+# never built or deployed. Nothing here reads the Python tree.
 { lib, stdenv, buildGoModule, file }:
 buildGoModule {
   pname = "holyarrs-tv-proxy-go";

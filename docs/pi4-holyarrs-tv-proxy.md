@@ -1,13 +1,14 @@
 # HolyArrs TV proxy on the Pi
 
-Read-only proxy so the TV can show titles, artwork and trailer previews without holding the
-HolyArrs API key.
+Proxy so the TV can show titles, artwork and trailer previews, and (Go, writes on) act on
+downloads, requests, releases and titles, without holding the HolyArrs API key.
 
 | Item | Value |
 | --- | --- |
 | Service | `holyarrs-tv-proxy.service` |
 | Listens | `0.0.0.0:5410`, firewall open on `end0` and `wlan0` only |
 | Upstream | `http://192.168.50.154:6262` |
+| Implementation | Go (the only deployed one), writes on (the module's Pi choice) |
 | Accepted `Host` | `pi4.local:5410`, `192.168.50.238:5410`, loopback |
 | Encrypted key | `secrets/pi4/holyarrs-tv/api-key.age`, recipients `kyle` and `pi4` |
 | Decrypted key | `/run/agenix/holyarrs-tv-api-key` on the Pi (root, `0400`) |
@@ -18,8 +19,11 @@ the service with `LoadCredential`.
 
 ## 1. Create the encrypted key (once, on your workstation)
 
-Create a **read-only** key in HolyArrs. The proxy does not check the key's role, so never use an
-admin key.
+Create one HolyArrs API key that can do every action in the TV write set, Hide included: an
+owner or admin account's key with `read`, `write` and `admin` scope. The Go proxy probes it and
+offers writes only if it allows all of them (see [Writes (Go only)](#writes-go-only)). A key short
+of any one action, Hide's admin role and scope included, enables no write at all; reads still work.
+This key can delete titles and remove downloads: treat it as an admin credential.
 
 In your own interactive terminal, from the repository root, run:
 
@@ -49,7 +53,7 @@ Until the file exists, that check and any `pi4` build fail.
     holyarrs-tv-runtime-check with-key
 
 `no-key` starts its own keyless proxy on a loopback port. `with-key` checks the running service.
-Both also check the two `home.v2` routes, `/tv/v2/browse` and `/tv/v2/search`, and print no body.
+Both also check the two `home.v2` routes, `/tv/v2/browse`, `/tv/v2/new`, `/tv/v2/new/rows`, `/tv/v2/search`, `/tv/v2/title/...` and `/tv/v2/downloads`, and print no body.
 From another LAN machine, in a repository checkout:
 
     tests/pi4-holyarrs-tv-proxy-runtime.sh with-key http://pi4.local:5410
@@ -310,7 +314,7 @@ Run the command from step 1 again. It needs your `kyle` private key to open the 
 A reinstalled Pi has a new SSH host key and cannot decrypt the old file.
 
 1. Replace the `pi4` public key in `secrets.nix`.
-2. Replace `pi4Key` in `tests/pi4-holyarrs-tv-proxy.nix` with the same key.
+2. Replace `pi4Key` in `tests/pi4-holyarrs-tv-proxy-go.nix` with the same key.
 3. In your own interactive terminal, from the repository root, rekey with your `kyle` private key:
 
        nix run --inputs-from . agenix -- -r -i ~/.ssh/id_ed25519
@@ -377,11 +381,54 @@ The empty Search screen's Browse grid, one section a request.
   key drops it. Errors, headers and CORS (`Origin: null` only) are those of browse.v2.
 - Answers stay under the TV's 32 KiB read cap (60 tiles with 32-character labels is about 11 KiB).
 
+## New & Popular (new.v2)
+
+Contract: `holyarrs-tv/contract/new.v2.md`. Code: `packages/holyarrs-tv-proxy/newpop.py`; tests:
+`tests/holyarrs-tv-proxy/test_new.py` with fixtures in `tests/holyarrs-tv-proxy/new/`.
+
+| Route | Upstream | Answer |
+| --- | --- | --- |
+| `GET /tv/v2/new?type={all\|movies\|shows}` | `explore/new?type=T&page=0` | `titles`, 0 to 6 `hero`, up to 5 `rows`, `building`, `more`; at most 256 KiB |
+| `GET /tv/v2/new/rows?type={all\|movies\|shows}&page={1..5}` | `page=0` first, then `explore/new?type=T&page=N` | `titles`, `page`, up to 4 `rows`, `building`, `more`; at most 128 KiB |
+
+- Only these exact targets take a query: `type` (and `page`, in that order), once each, case-sensitive,
+  not empty, not percent-encoded; `page` is `1` to `5` with no sign or padding. Anything else is 400
+  before any upstream call, and so is a bare `/tv/v2/new` or `/tv/v2/new/rows` (no query). A trailing slash or
+  another path under `/tv/v2/new/` is 404, with or without a query, and is never sent upstream. The cache key is
+  the validated `(T, N)`.
+- A later page reads page 0 first (from its cache if fresh), so HolyArrs applies its duplicate removal
+  in order. If page 0 cannot be read and has no copy, the later page is 503 and is not requested.
+- Rows are the upstream `np_*` ids. `np_top_shows` and `np_top_movies` are `ranked` (at most 10, one kind,
+  `rank` 1, 2, 3 ...); every other row is `wide` (at most 20). `type=movies` drops `np_top_shows`,
+  `type=shows` drops `np_top_movies`, and titles of the other kind are dropped from typed answers.
+- Only the named public Title fields are copied (as for home.v2). `rail`, `following`, `services_set`,
+  raw `ask` data, `owned_on`, `title_id`, trailer keys and any other upstream key are never read or sent.
+  Artwork stays `/img/...` paths.
+- Over the size limit, rows are dropped from the end, then titles no reference needs.
+- Cache: parts `explore new T N` in the browse cache, fresh 120 s, stale 24 h (`source: "stale"`, old
+  `generated_at`). A `building: true` answer, and page 0 with rows but an empty hero, are served with
+  `Cache-Control: no-store` and are never stored or served as stale; an older good copy is left alone.
+  An empty ready page (no rows, no hero, not building) is cached like any other.
+- Failures: timeout, 400, 404, 429 or 5xx serves the stale copy, else a retryable 503 `upstream_unavailable`. A refused key (401 or 403) drops the copy and is 503.
+  Errors, headers and CORS (`Origin: null` only) are those of home.v2.
+- Hero `badge` is derived, as HolyArrs @7e27952 `heroWhy` does (upstream sends none): "New season" (a show with
+  `fresh.kind` `new_season`), else `#{rank} on {name}` for `streaming.rank` 1 to 10 with a sanitized `streaming.name` (at
+  most 24 characters, the name cut to fit), else "New this week" for any `fresh` whose kind is not `coming`, else none.
+  The six `fresh` kinds are `new_episode`, `new_season`, `recently_added`, `coming`, `season_coming`, `new_release`.
+- Text (`title`, `summary`, `genres`, `fresh.text`, row `title` and `subtitle`) has markup and control characters
+  removed; text that may hold an address or credential is omitted whole (a title or row without a name is dropped).
+- A ready page with no rows and no hero is `source: live`.
+- Upstream row ids are `np_watching`, `np_acclaimed`, `np_services`, `np_episodes`, `np_picks`, `np_series`,
+  `np_cinema`, `np_genre`, `np_world` (all `wide`; `np_top_shows` and `np_top_movies` stay ranked). A hero item's chart place is
+  `streaming: {service, name, rank}`; `rank` is not a top-level ItemView field.
+
 ## Search (search.v2)
 
 | Route | Answer |
 | --- | --- |
 | `GET /tv/v2/search?type={all\|movies\|shows}&q={encodeURIComponent term}` | `q`, `titles`, `rows` (`top`, `movies`, `shows`), `more: false` |
+| `GET /tv/v2/search?type=people&q={encodeURIComponent term}` | `q`, `people`, `rows` (`people`), `more: false` |
+| `GET /tv/v2/search?type=people` | `people`, `rows` (`library`), `more: false` |
 
 - Shapes are those of home.v2: the same `titles` and Reference fields, `layout: poster`, artwork
   paths only (`poster` w342, `backdrop` w1280). No `card_art`, `trailer` or `fresh`.
@@ -403,14 +450,35 @@ The empty Search screen's Browse grid, one section a request.
 - The answer is cut to 90 KiB (contract limit 96 KiB), is `Cache-Control: no-store`, and has the
   same CORS rule as home.v2 (`Origin: null` only).
 
+### People (search.v2)
+
+- An addition: `schema_version` stays 2 and the other types are unchanged. `people` takes the place of
+  `titles`. `all` does not search people.
+- Upstream: `people/search?q=` (first page) with a term, `people/shelves/library` without one.
+- `people` maps `person:{tmdb id}` to `name` (at most 60), and if known `department` (at most 24, for
+  example `Acting` or `Sound`, for the Actors and Composers chips) and `portrait` (an `/img/...` path, `h632`).
+- One row, `layout: portrait`, at most 96 people: `library` ("From your Library") or `people` ("People").
+  A `library` item may carry `note`, the Library count (`30 titles`). No people is `rows: []`.
+- Biography, dates, birthplace and credits are never sent. A person without a numeric id or a usable name
+  is dropped. An answer at these caps is below 90 KiB, so it is never trimmed.
+- Term rules, limits, errors, `no-store` and CORS are those of the other types, except for the shelf's
+  call (below). The shelf's part is named `search people library` (it holds no term).
+- HolyArrs builds the shelf with many TMDB lookups and then keeps it for 12 h. If its caller leaves during the
+  build it keeps an incomplete shelf for 15 minutes, for its own web too. So the proxy's shelf call may last 60 s and
+  goes on after the request, which still waits at most 4 s: it gets the old copy as `stale`, else a retryable
+  503. Retries join the same call. It spends a token but takes none of the 4 fetch slots.
+- Not covered: if TMDB lookups fail, or the proxy stops or 60 s pass during a build, HolyArrs still keeps an incomplete
+  shelf for 15 minutes. Its answer does not say so, so the proxy serves it as `live`.
+
 ### Search cache, limits and privacy
 
 - Searches have a cache of their own, so they cannot push home parts out: one entry per part
-  (movies or shows) and term, fresh 300 s, stale for up to 1 h, at most 256 entries.
+  (movies, shows or people) and term, fresh 300 s, stale for up to 1 h, at most 256 entries. The Library shelf
+  has no term and is kept apart, as one entry with the same times.
   The key ignores case; HolyArrs gets the case that was asked first.
 - A request waits at most 4 s in all. One call per part is in flight and every request shares it.
 - A global token bucket (6 tokens, 1.5 refilled a second) is spent only when an upstream fetch
-  starts. At most 4 search fetches run at once (a fifth is 429). Cache hits and shared calls cost nothing. When
+  starts. At most 4 search fetches run at once, the shelf's call not counted (a fifth is 429). Cache hits and shared calls cost nothing. When
   neither a fetch nor a copy can be had the answer is 429 `rate_limited` with the message
   "Too many searches. Try again shortly." (a copy that is merely old is served stale instead).
 - The term is never logged. Cache and log names carry a keyed digest, new at each start (`search movie 0123456789abcdef`),
@@ -423,21 +491,227 @@ The empty Search screen's Browse grid, one section a request.
   bucket and the slots cap what it costs HolyArrs. A Kid key gets age-limited results. Its per-minute lookup limit (HolyArrs 429) is answered
   429 `rate_limited`.
 - Pi smoke test: `holyarrs-tv-runtime-check` checks one search, its headers and four refused
-  targets, prints no body and uses a fixed two-letter term.
+  targets, then one people search and one refused people target. It prints no body and uses a fixed two-letter term.
+
+## Title pages (title.v2)
+
+Code: `packages/holyarrs-tv-proxy/title.py`; tests: `tests/holyarrs-tv-proxy/test_title.py` with the upstream
+shapes of HolyArrs @7e27952 in `title_support.py`. **Not yet checked against a live HolyArrs.**
+
+| Route | Answer |
+| --- | --- |
+| `GET /tv/v2/title/{movie\|show}:{tmdb_id}` | one title page: facts, art, `trailers`, `cast`, `crew`, `scores`, `reviews`, `library`, `rows` with their `titles`; a show adds `seasons` |
+| `GET /tv/v2/title/show:{tmdb_id}/season/{0..999}` | one season: `season`, `count`, `episodes`, and `available` for a Library show |
+
+- Exact targets, no query. Any query is 400. Another kind, a padded or zero id, a movie's season or a trailing slash
+  is 404. Neither reaches HolyArrs. Host, Origin and CORS rules are those of home.v2.
+- Only `id`, `title` (home.v2's Title), `titles` and `rows` (and `seasons` for a show) are always there. Every other
+  field is left out when unknown.
+
+| Field | Content |
+| --- | --- |
+| `title`, `logo`, `backdrops` | Title; `w500` logo; at most 4 more `w780` backdrops |
+| `tagline`, `certification`, `runtime`, `status`, `released`, `ended` | text, minutes, `YYYY-MM-DD` |
+| `studios`, `countries`, `language`, `budget`, `revenue` | at most 3; ISO codes; whole US dollars (movies) |
+| `trailers` | at most 12 of `name`, `type`, `official`. **No key or URL**: `/tv/v2/preview` plays the main one |
+| `cast`, `crew` | at most 20 and 4 of `name`, `role`, `id` (`person:N`), `character`, `portrait` (`h632`) |
+| `members`, `scores` | TMDB `value` and `votes`; `imdb`, `rt_critics`, `rt_audience`, `metacritic` with `value` and `max` |
+| `reviews` | at most 3, no spoilers: `author`, `text` (320, cut between words), `rating`, `date` |
+| `library` | Library titles only: `quality` (`HD`, `4K`), `size_bytes`, `rules`, `keep_up_to_date`; a show adds `network`, `status`, `season_choice`, `new_seasons`, `episode_order`, counts and `seasons` counts |
+| `rows` | `similar`, `more_from` (director or creator), `more_with` (lead actor's movies); at most 18 each, `wide` |
+| `episodes` | at most 200 of `number`, `title`, `summary`, `runtime`, `aired`, `still` (`w780`), and for a Library show `state` (`available`, `downloading`, `missing`, `attention`, `upcoming`), `size_bytes`, `resolution`, `origin` |
+
+- Upstream: `metadata/{kind}/{id}?region=US` (required), then `extras`, `more-from`, `reviews`, the lead actor's
+  `people/{id}` and `titles/{title_id}`. A season reads the details, `seasons/{n}` (both required) and
+  `titles/{title_id}/episodes`. All are GET. An optional part that fails makes `source` `partial`.
+- **Never read or sent**: follows, asks, who asked, tags, streaming lists, folders, file and release names, Library ids,
+  YouTube keys, biographies. Title history and the Add panel's folders and rules are not served: history needs HolyArrs'
+  manage-library permission, and folders are private paths. Follow, Hide and Delete are Go write routes; see
+  [Writes (Go only)](#writes-go-only).
+- A title the key's owner has hidden is 404, as it is dropped from search.
+- HolyArrs 400 or 404 for the details or the season is 404 and drops the copy. Other failures serve the stale copy, else
+  503. A refused key drops the copy and is 503.
+- Cache: its own, 128 parts, fresh 120 s, stale 24 h. A request waits at most 5 s. Part names hold a keyed digest, new
+  at each start, so the log does not tell which titles were opened.
+- Limits: 24 tokens, 6 refilled a second, one per upstream call (a page costs up to 6), and 12 calls at once. Past them, and
+  for an upstream 429 on a required part, the answer is 429 "Too many titles. Try again shortly."
+- Size: above 120 KiB a page's rows keep fewer items, and a season loses trailing episodes (`partial`; `count` stays).
+- Known gaps: a show whose own episode order moves an episode to another season number can miss its `state`; only
+  the main trailer is playable.
+
+## Downloads (downloads.v2)
+
+Code: `packages/holyarrs-tv-proxy/downloads.py`; tests: `tests/holyarrs-tv-proxy/test_downloads.py` with the
+upstream shapes of HolyArrs @7e27952 in `downloads_support.py`. **Not yet checked against a live HolyArrs.**
+
+| Route | Answer |
+| --- | --- |
+| `GET /tv/v2/downloads?type={all\|movies\|shows}` | `active_count`, `free_bytes`, four `groups` (`id`, `heading`, `count`, `items`) |
+
+- Exact target only: `type` once, from the list. Anything else with a query (another value, order, an extra or
+  repeated parameter, an escape, a trailing slash) is 400 and **never reaches HolyArrs**. Without a query the path
+  is 404. GET only. Host and Origin rules are those of home.v2; `Origin: null` gets CORS.
+- `Cache-Control: no-store`: the list is live and says what the household downloads.
+- Writes off, this route is read only. With writes on the proxy adds the row actions (pause, remove, search
+  again, pick another release) and each row's title link (`to`, `go`, below); see [Writes (Go only)](#writes-go-only).
+
+| Group `id` | `heading` | Stages (the web's status tab) | Items |
+| --- | --- | --- | --- |
+| `downloading` | Downloading now | `downloading`, `stalled`, `checking`, `importing` (In progress) | 20 |
+| `queued` | Queued | `queued`, `paused` (Waiting) | 20 |
+| `attention` | Needs attention | `failed`, `decide` (Problems) | 20 |
+| `finished` | Recently finished | `done`, `seeding` (Done), newest `finished_at` first | 10 |
+
+- `stage` is the web's `stageOf()` and `label` its `statusWord()` (`Downloading`, `Stalled`, `Checking`, `Moving`,
+  `Importing`, `Queued`, `Paused`, `Review`, `Failed`, `Seeding`, `Done`, `Done · seeding`,
+  `Waiting for next episodes`). As on the web, a stalled download stays under In progress, an import refused is
+  `Failed`, and a failed copy HolyArrs already replaced is finished (its label stays `Failed`).
+- `count` is every matching row of the newest 100 HolyArrs downloads, before the item cap. Rows past the newest 100
+  are neither listed nor counted.
+- `type` narrows every group and count to movies or shows. `active_count` does not: it is the web's sidebar badge
+  for both kinds, the rows whose phase is waiting, downloading, stalled, paused, waiting to import or importing.
+- Music (kind `artist`) is dropped before anything is counted. So are torrents read from a Downloader's own list
+  (`client_item`, `outside`): they carry release names and, unmatched, no title.
+- `free_bytes`: the smallest free space a Downloader reports (the web's "free" in its status line). Left out when
+  none reports one. Used space is not served: HolyArrs Downloads has none.
+
+| Item field | Content |
+| --- | --- |
+| `id` | `dl-` and 16 hex: a keyed digest of the download id, new at each start. Not a HolyArrs id |
+| `kind`, `title`, `year` | `movie` or `show`; the Library title's name (200); 1870 to 2100 |
+| `covers` | shows: the episodes, as HolyArrs words them (`S01E04 Mirror Rain`, `S01E01-E12, 12 episodes`), 80 |
+| `version` | the Library version label (`1080p`), 32 |
+| `stage`, `label`, `progress` | see above; whole percent 0 to 100, rounded down |
+| `note` | the web's status hint (`No data coming in; still trying` for a stall), else HolyArrs' own fixed sentence for the row |
+| `size`, `speed`, `eta` | bytes; bytes a second and seconds, `downloading` only |
+| `finished_at` | `done` and `seeding` only: finish (else last change) time, UTC `YYYY-MM-DDTHH:MM:SSZ` |
+| `poster` | local `/img/c/...` or `/img/t/...` path of the Library title's first poster |
+
+- **Never sent**: release names, save paths, hashes, trackers, magnet links, Downloader names, kinds and ids,
+  sources, who asked, categories, live keys, refusal reasons, import folders, cleanup and clear reasons, slot
+  states, episode slot ids, HolyArrs download, title and slot ids, client totals and health. A row whose title is
+  empty or looks like an address or a credential is dropped, never named by its release.
+- `note` passes only HolyArrs' fixed sentences (`In the library.`, `62% done.`, `2 of 3 episodes in the library; S01E03
+  looks for another copy.` ...). Stall, failure and cleanup reasons can quote a Downloader or tracker, so they are
+  never sent.
+- Upstream, all GET with the key: `downloads/view?limit=100&outside_limit=1` (required), `titles?brief=1` (posters)
+  and `downloads/clients` (free space). Without posters or free space the answer is 200, `source: "partial"`.
+- Rows are those the key's account may see: a key of an account that may not manage the Library sees only the
+  downloads of titles it asked for, and `downloads/clients` refuses it (no `free_bytes`). Anyone on the home LAN can
+  read the list.
+- HolyArrs' background reader polls the Downloaders faster while someone reads the view: a TV left on this page
+  keeps it fast.
+- Cache: its own two. The view: fresh 5 s, stale 120 s, so a TV polling every few seconds asks HolyArrs at most every
+  5 s; one call at a time is shared by every request. Posters and free space: fresh 300 s, stale 24 h. Part names are
+  `downloads view`, `downloads titles`, `downloads clients`. A request waits at most 5 s.
+- Failures: no view and no copy within 120 s is 503, retryable. A refused key (401 or 403) drops the copy: 503.
+- Size: at most 30 KiB (the TV reads 32 KiB). Above it, items are dropped from the end, finished first, `count`
+  stays and `source` is `partial`.
+- Title link (G-05, Go with writes on only): a shown row whose Library title maps to a trusted TMDB id gets
+  `to: "movie:N"` or `"show:N"` and lists `go` (open the title page) in the stage order of downloads.v2. `go` is
+  navigation: it needs no capability probe and is listed even when every write probe is denied.
+  - Upstream: `GET /api/v1/titles/{id}` with the key, once per distinct title id among the shown rows (never the
+    whole Library). Kept: the title's `kind` and `ids.tmdb` only, when `id` is the asked id, `kind` is `movie` or
+    `show` and the row's kind, and `ids.tmdb` is a JSON integer or a digit string of 1 to 12 digits, first not 0,
+    and trusted: as HolyArrs' `TrustedTMDB`, a show whose `ids.tmdb` equals its own `ids.tvdb` or `ids.tvmaze` has
+    no usable TMDB id (that number names another show on TMDB). A title with `ids` null or missing has none either.
+  - Cache: its own, `downloads-title`, 128 entries, fresh 24 h, stale 7 d (served at 7 d after the read, gone 1 s
+    later). A valid title without a usable TMDB id is cached as no link; an outage, another failed status or a
+    wrong body is not cached (an older copy may be served). A refused key (401 or 403) drops the copy.
+  - At most 4 title reads at once across the proxy. They wait within the request's own 5 s, never longer: a read
+    still running then fills the cache for the next answer, and the row goes out without `to`.
+  - No link: no `to`, no `go`; the row, its other actions and `source` are unchanged. A link adds about 15 to
+    20 bytes per row before the 30 KiB size cap, so a page already near the cap can lose items to it and turn
+    `source` to `partial` where the same page without links would not. The HolyArrs title id and
+    the rest of the title read are never sent; logs name the reads `downloads title`, without the id.
+  - Writes off: no title read and the answer is byte-for-byte the read-only one.
+- Known gaps: without writes on (or without a link) a row cannot open its title page; "Next up" order inside
+  Queued is HolyArrs' newest first, not the Downloader's queue position.
+
+## Writes (Go only)
+
+`services.holyarrs-tv-proxy.writes.enable` (default `false`) lets the Go proxy offer the TV write
+actions: download pause, resume, search again, keep, cancel and remove; request (add a movie or show,
+ask); release search, pick, never and block group; title follow, unfollow, hide and delete. The module
+sets it on for this Pi, deliberately.
+
+- Off: no capability probe goes upstream and every write route answers 404, as if absent. The unit has
+  no `HOLYARRS_TV_WRITES` line and the log says `writes off`.
+- On: systemd passes `HOLYARRS_TV_WRITES=1` (not a secret) to the Go binary. Before it listens, the proxy
+  probes the key: `GET /api/v1/auth/me`, then four non-mutating write gate probes that HolyArrs answers 400
+  once its permission and scope gate passed.
+- All or nothing. The key must allow every action in the TV write set, Hide included (Hide needs an admin
+  role and `admin` scope). If any probe is refused or unclear, no write action is offered: the TV shows its
+  read-only screens and every write answers 403 `not_allowed` without an upstream call. Navigation is
+  not a write: a Downloads row's `go` (title link) is still listed.
+- Re-probe: every 10 minutes, and at once after any upstream 401 or 403 on the proxy's API calls. A
+  refusal closes writes before the next request; the new round reopens them only if every probe passes.
+  The reading changes without a restart.
+- Fail closed, no retry: a timeout (30 s a round), an outage or an unexpected answer closes writes until
+  the next round (the next tick or refusal). The probes' own 401 and 403 start no further round.
+- Write limits run before prerequisite upstream reads. One shared write budget allows six requests, refills
+  one token every six seconds, permits at most two writes in flight and one per target. Release searches
+  use a separate three-token budget that refills one every ten seconds and permits one search per title.
+- One eight-second deadline covers each write's prerequisite reads and mutation. Shutdown allows nine
+  seconds for accepted writes to finish. Title-delete plans pass the bounded `active_downloads` count to
+  the TV; successful download actions invalidate Downloads, releases and affected title views.
+- Log lines are fixed codes: `writes enabled`, or `writes disabled <reason>` (for example `probe_denied`,
+  `upstream_refused`, `upstream_timeout`). No upstream text, role or key is logged.
+
+Risk: pairing is variant A (proxy-only approval page, no human check beyond the page).
+Any device on the home LAN can pair itself: a LAN program can start pairing, open `/pair`, approve its own code and poll
+for a token, with no person involved. With the full-action key above, that device can then delete
+titles, remove or cancel downloads and hide titles. Other LAN-level effects: holding the pairing start
+limit blocks new pairing, filling the 32-token store evicts a TV's token, and every restart or deploy
+unpairs every TV. Accept this only on a trusted home LAN.
+
+Turn writes off (reads keep working) by adding this to the pi4 node in `flake.nix`, then deploying:
+
+    services.holyarrs-tv-proxy.writes.enable = false;
 
 ## Limits
 
 - Any device on `192.168.50.0/24` can read titles, artwork and previews. There is no client
   authentication.
+- With writes on, any such device can also pair itself and use every TV write. See
+  [Writes (Go only)](#writes-go-only).
   The `Host` and `Origin` checks block browser cross-site requests, not other LAN programs.
 - Requests with an `Origin` other than `null` get 403. GET `/tv/v1/home`, the two
-  `/tv/v2/home` routes, `/tv/v2/browse`, `/tv/v2/search`, `/healthz` and
+  `/tv/v2/home` routes, `/tv/v2/browse`, the two `/tv/v2/new` routes, `/tv/v2/search`, `/tv/v2/title/...`, `/tv/v2/downloads`, `/healthz` and
   `/tv/v1/preview/...`, `/tv/v2/preview/...` with `Origin: null` answer with `Access-Control-Allow-Origin: null`.
   Preflight (`OPTIONS`) is refused.
 - Pi to HolyArrs is plain HTTP, so the key crosses the LAN unencrypted.
 - Clients connect over IPv4 only. Tailscale clients are blocked by the firewall and by
   `IPAddressDeny`.
 - If the Pi's LAN address changes, update `hosts` in `modules/pi4-holyarrs-tv-proxy.nix`.
+
+## Go implementation
+
+`packages/holyarrs-tv-proxy-go.nix` builds the static, pure-Go proxy (`CGO_ENABLED=0`, fixed
+`vendorHash`, every Go package's tests in its `checkPhase`). It is the only implementation the
+module deploys: `modules/pi4-holyarrs-tv-proxy.nix` has no implementation switch, and
+`colmena apply --on pi4` always deploys Go (with `writes.enable = lib.mkDefault true`).
+
+The Go tree, its Nix package and its tests must be tracked (`git add`): the flake reads Git-tracked
+files only, and an untracked rollout file makes the pi4 evaluation fail.
+
+The Go binary gets `--upstream`, `--listen`, `--port` and `--allow-host` arguments, reads the key only
+from `$CREDENTIALS_DIRECTORY/api-key` (`LoadCredential`), and runs under the hardening, limits,
+`IPAddressDeny`/`IPAddressAllow` and firewall above. `tests/pi4-holyarrs-tv-proxy-go.nix` checks
+all of it.
+
+After a deploy, on the Pi:
+
+    holyarrs-tv-runtime-check no-key
+    holyarrs-tv-runtime-check with-key
+
+`no-key` starts the Go binary (`HOLYARRS_TV_IMPL=go`); `with-key` and `hls` speak HTTP to the running
+service. Then repeat the T6 live gate and the TV checks.
+
+There is no rollback to the Python proxy. `packages/holyarrs-tv-proxy/` and `tests/holyarrs-tv-proxy/`
+stay in the repository, unbuilt and undeployed, only as the behavioural oracle for the Go
+differential test (`packages/holyarrs-tv-proxy-go/difftest`). To turn writes off, see
+[Writes (Go only)](#writes-go-only).
 
 ## Troubleshooting
 
@@ -446,10 +720,11 @@ The empty Search screen's Browse grid, one section a request.
 
 ## Tests (in the repository, no Pi or real key needed)
 
-    python3 -B -m unittest discover -s tests/holyarrs-tv-proxy
-    nix eval --impure --json --file tests/pi4-holyarrs-tv-proxy.nix
+    nix eval --impure --json --file tests/pi4-holyarrs-tv-proxy-go.nix
+    tests/pi4-holyarrs-tv-proxy-go-runtime.sh
+    (cd packages/holyarrs-tv-proxy-go && go test -race ./cmd/... ./internal/capability/)
 
-The first two run without the encrypted key. `tests/pi4-holyarrs-tv-proxy-deploy.nix` requires it.
+The first runs without the encrypted key. `tests/pi4-holyarrs-tv-proxy-deploy.nix` requires it.
 The Nix gates read Git-tracked files only, so `git add` new files first. To prove that an
 untracked file stays out of the proxy, deploy and Couch gates (needs the encrypted key):
 
