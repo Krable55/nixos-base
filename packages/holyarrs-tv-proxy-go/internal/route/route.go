@@ -51,6 +51,10 @@ const (
 	KindTitleDelete
 	// actions.v2 read: the actions a TV may offer for one title.
 	KindTitleActions
+	// library.v2 reads: the media server's movies, one movie, and their artwork.
+	KindLibrary
+	KindLibraryItem
+	KindArtworkLibrary
 )
 
 // Result is the classification of one raw request target.
@@ -58,6 +62,7 @@ type Result struct {
 	Kind Kind
 	// Args are the matched groups, in order. Browse has (type, cat, genre) with
 	// the unused one empty. Search has (type, raw q); the Library shelf's q is "".
+	// Library has (type), LibraryItem (item id), ArtworkLibrary (size, item id, tag).
 	Args []string
 	// Status is 200 for a routed view, else the refusal status (400 or 404).
 	Status int
@@ -93,6 +98,8 @@ var queryRoutes = []pattern{
 	{KindNew, regexp.MustCompile(`^/tv/v2/new\?type=(all|movies|shows)$`)},
 	{KindNewPage, regexp.MustCompile(`^/tv/v2/new/rows\?type=(all|movies|shows)&page=([1-5])$`)},
 	{KindDownloads, regexp.MustCompile(`^/tv/v2/downloads\?type=(all|movies|shows)$`)},
+	// library.v2 L1: movies only.
+	{KindLibrary, regexp.MustCompile(`^/tv/v2/library\?type=(movies)$`)},
 }
 
 var titleRoutes = []pattern{
@@ -135,6 +142,12 @@ func writeRead(target string) bool {
 	return false
 }
 
+// libraryRead reports whether a path is library.v2's, which shows watch state: never kept, readable
+// by Origin null.
+func libraryRead(target string) bool {
+	return target == "/tv/v2/library" || strings.HasPrefix(target, "/tv/v2/library/")
+}
+
 const (
 	searchPrefix = "/tv/v2/search?type="
 	searchShelf  = "/tv/v2/search?type=people"
@@ -144,6 +157,7 @@ const (
 
 const tmdbArt = `(w92|w154|w185|w300|w342|w500|w780|w1280|h632|original)/([A-Za-z0-9_-]{1,75}\.(?:jpg|png|webp))`
 const cacheArt = `([A-Za-z0-9_-]{1,100}(?:\.[A-Za-z0-9_-]{1,20}){0,3}\.(?:jpg|jpeg|png|webp))`
+const libraryID = `([0-9a-f]{32})`
 const hlsPart = `(m\.m3u8|v\.m3u8|a\.m3u8|[va]/(?:i|0|[1-9][0-9]{0,3}))`
 
 // Plain-path routes, tried after the query routes and the title routes.
@@ -152,6 +166,8 @@ var plainRoutes = []pattern{
 	{KindPreviewV2, regexp.MustCompile(`^/tv/v2/preview/(movie|show)(?::|%3[Aa])([1-9][0-9]{0,9})$`)},
 	{KindArtworkTMDB, regexp.MustCompile(`^/img/t/` + tmdbArt + `$`)},
 	{KindArtworkCache, regexp.MustCompile(`^/img/c/` + cacheArt + `$`)},
+	{KindArtworkLibrary, regexp.MustCompile(`^/img/l/(w342|w1280)/` + libraryID + `/([A-Za-z0-9_-]{1,64})$`)},
+	{KindLibraryItem, regexp.MustCompile(`^/tv/v2/library/item/` + libraryID + `$`)},
 	{KindMedia, regexp.MustCompile(`^/tv/v1/media/([A-Za-z0-9_-]{32})$`)},
 	{KindHLS, regexp.MustCompile(`^/tv/v1/hls/([A-Za-z0-9_-]{32})/` + hlsPart + `$`)},
 }
@@ -294,8 +310,10 @@ func Classify(raw string) Result {
 	preview := strings.HasPrefix(target, "/tv/v1/preview/") || strings.HasPrefix(target, "/tv/v2/preview/")
 	bare := preview || strings.HasPrefix(target, "/tv/v1/media/") || strings.HasPrefix(target, "/tv/v1/hls/")
 	r := decide(raw, target, hasQuery, preview, bare)
-	r.NoStore = bare || target == "/tv/v2/search" || target == "/tv/v2/downloads" || writeRead(target)
-	r.CORSPath = preview || strings.HasPrefix(target, "/tv/v2/title/") || corsPaths[target] || writeRead(target)
+	r.NoStore = bare || target == "/tv/v2/search" || target == "/tv/v2/downloads" || writeRead(target) ||
+		libraryRead(target)
+	r.CORSPath = preview || strings.HasPrefix(target, "/tv/v2/title/") || corsPaths[target] || writeRead(target) ||
+		libraryRead(target)
 	r.PreviewShape = r.Kind == KindRefused && r.Status == 404 && preview
 	return r
 }

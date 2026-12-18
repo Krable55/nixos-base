@@ -100,6 +100,31 @@ func TestPreviewErrorTable(t *testing.T) {
 	}
 }
 
+// library.v2's eight codes, byte for byte as contract/library.v2.json gives them.
+func TestLibraryErrorTable(t *testing.T) {
+	want := map[int]string{
+		400: `{"code":"bad_request","message":"The request is not allowed.","retryable":false}`,
+		403: `{"code":"not_allowed","message":"The media server refused the request.","retryable":false}`,
+		404: `{"code":"not_found","message":"Not found.","retryable":false}`,
+		405: `{"code":"method_not_allowed","message":"Only GET is allowed.","retryable":false}`,
+		410: `{"code":"gone","message":"This title is no longer in the library.","retryable":false}`,
+		429: `{"code":"rate_limited","message":"Too many titles. Try again shortly.","retryable":true}`,
+		500: `{"code":"internal","message":"The proxy failed.","retryable":false}`,
+		503: `{"code":"upstream_unavailable","message":"The library is temporarily unavailable.","retryable":true}`,
+	}
+	for status, w := range want {
+		if body, ok := Library.Body(status); !ok || string(body) != `{"schema_version":1,"error":`+w+`}` {
+			t.Errorf("Library %d = %s, want %s", status, body, w)
+		}
+	}
+	if len(Library) != len(want) {
+		t.Errorf("Library holds %d statuses, want exactly %d", len(Library), len(want))
+	}
+	if _, ok := General.Body(410); ok || General[403].Code != "forbidden" {
+		t.Errorf("General changed: 410 present %v, 403 %+v", ok, General[403])
+	}
+}
+
 func TestErrorBodyHasRetryableEvenWhenFalse(t *testing.T) {
 	body, _ := General.Body(404)
 	if string(body) != `{"schema_version":1,"error":{"code":"not_found","message":"Not found.","retryable":false}}` {

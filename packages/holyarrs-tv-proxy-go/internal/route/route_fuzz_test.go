@@ -9,6 +9,7 @@ import (
 var queryKinds = map[Kind]bool{
 	KindHome: true, KindHomePage: true, KindBrowse: true, KindSection: true,
 	KindNew: true, KindNewPage: true, KindDownloads: true, KindSearch: true, KindPairPage: true,
+	KindLibrary: true,
 }
 
 var pairKinds = map[Kind]bool{KindPairStart: true, KindPairPoll: true, KindPairPage: true, KindPairApprove: true}
@@ -19,6 +20,7 @@ func FuzzClassify(f *testing.F) {
 		"/tv/v1/preview/movie%3A603", "/tv/v1/media/" + tok, "/tv/v1/hls/" + tok + "/v/1",
 		"/img/c/a.jpg", "/tv/v2/new/?x", "/tv/v2/title/show:1/season/2", "//", "?", "",
 		"/tv/v2/search?type=all&q=a%00b", "/tv/v2/home?type=all\n", "/tv/v2/home?type=all\x00",
+		"/tv/v2/library?type=movies", "/tv/v2/library/item/" + libID, "/img/l/w342/" + libID + "/a1",
 		"/tv/v2/pair/start", "/tv/v2/pair/poll/", "/pair?code=BKTRMWQZ", "/pair/approve", "/pair?code=BKTRMWQZ#",
 	}
 	for _, s := range seeds {
@@ -54,6 +56,7 @@ func FuzzClassify(f *testing.F) {
 		}
 		if got.NoStore != (strings.HasPrefix(raw, "/tv/v1/media/") || strings.HasPrefix(raw, "/tv/v1/hls/") ||
 			strings.Contains(raw, "/preview/") || got.Kind == KindSearch || got.Kind == KindDownloads ||
+			got.Kind == KindLibrary || got.Kind == KindLibraryItem ||
 			pairKinds[got.Kind]) {
 			t.Fatalf("%q: noStore %v for %v", raw, got.NoStore, got.Kind)
 		}

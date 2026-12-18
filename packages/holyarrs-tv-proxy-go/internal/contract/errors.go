@@ -75,6 +75,20 @@ var Preview = Table{
 	503: {"unavailable", "The preview cannot be resolved.", true},
 }
 
+// Library is library.v2's whole error set. It is not built on General: 403 is the media server's
+// refusal (not_allowed, where General's is a rejected Host or Origin), and 410 is a movie it no
+// longer has.
+var Library = Table{
+	400: {"bad_request", "The request is not allowed.", false},
+	403: {"not_allowed", "The media server refused the request.", false},
+	404: {"not_found", "Not found.", false},
+	405: {"method_not_allowed", "Only GET is allowed.", false},
+	410: {"gone", "This title is no longer in the library.", false},
+	429: {"rate_limited", "Too many titles. Try again shortly.", true},
+	500: {"internal", "The proxy failed.", false},
+	503: {"upstream_unavailable", "The library is temporarily unavailable.", true},
+}
+
 // Encode is the compact JSON of v, with no HTML escaping and no trailing newline.
 // Maps encode with sorted keys and slices keep their order, so the same value always
 // gives the same bytes.
