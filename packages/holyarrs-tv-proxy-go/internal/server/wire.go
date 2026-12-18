@@ -5,7 +5,6 @@ import (
 	"io"
 	"net"
 	"net/http"
-	"regexp"
 	"strings"
 	"time"
 
@@ -51,7 +50,7 @@ func Wire(baseURL string, key func() string) (Config, error) {
 	if err != nil {
 		return Config{}, ErrConfig
 	}
-	origin, err := transport.NewHLSOrigin(transport.HLSOriginConfig{BaseURL: baseURL, Key: key,
+	origin, err := transport.NewHLSOrigin(transport.HLSOriginConfig{BaseURL: baseURL, Key: onlyHolyArrs(key),
 		Dial: d.dialer.DialContext, TLS: &tls.Config{}})
 	if err != nil {
 		return Config{}, ErrConfig
@@ -72,8 +71,16 @@ func Wire(baseURL string, key func() string) (Config, error) {
 	}, nil
 }
 
-// keyPattern is Python's KEY_PATTERN: "hak_" + base64url of 32 bytes without padding.
-var keyPattern = regexp.MustCompile(`^hak_[A-Za-z0-9_-]{43}$`)
+// onlyHolyArrs is key with anything but a HolyArrs key read as "". The segment origin writes
+// X-Api-Key itself and checks no shape; with "" it opens no connection.
+func onlyHolyArrs(key func() string) func() string {
+	return func() string {
+		if k := key(); upstream.HolyArrs.Accepts(k) {
+			return k
+		}
+		return ""
+	}
+}
 
 // pythonSpace is what str.strip() removes from an ASCII string.
 const pythonSpace = " \t\n\v\f\r\x1c\x1d\x1e\x1f"
@@ -82,14 +89,25 @@ const pythonSpace = " \t\n\v\f\r\x1c\x1d\x1e\x1f"
 // 256 bytes, ASCII only, Python's whitespace stripped, then the key pattern; anything else is
 // "". A rotated credential is picked up on the next call.
 func KeyReader(lookup func(string) (string, bool), open func(name string) (io.ReadCloser, error)) func() string {
+	return credentialReader(upstream.HolyArrs, lookup, open)
+}
+
+// MediaKeyReader is KeyReader for the media server's key: $CREDENTIALS_DIRECTORY/media-api-key,
+// by the same rules but the media key's shape, so a HolyArrs key in that file reads as "".
+func MediaKeyReader(lookup func(string) (string, bool), open func(name string) (io.ReadCloser, error)) func() string {
+	return credentialReader(upstream.MediaServer, lookup, open)
+}
+
+// credentialReader reads cred's own file and returns only a key of cred's shape.
+func credentialReader(cred upstream.Credential, lookup func(string) (string, bool), open func(name string) (io.ReadCloser, error)) func() string {
 	return func() string {
 		dir, ok := lookup("CREDENTIALS_DIRECTORY")
 		if !ok || dir == "" {
 			return ""
 		}
-		name := dir + "/api-key"
+		name := dir + "/" + cred.File()
 		if strings.HasSuffix(dir, "/") {
-			name = dir + "api-key"
+			name = dir + cred.File()
 		}
 		f, err := open(name)
 		if err != nil {
@@ -106,7 +124,7 @@ func KeyReader(lookup func(string) (string, bool), open func(name string) (io.Re
 			}
 		}
 		key := strings.Trim(string(b), pythonSpace)
-		if !keyPattern.MatchString(key) {
+		if !cred.Accepts(key) {
 			return ""
 		}
 		return key

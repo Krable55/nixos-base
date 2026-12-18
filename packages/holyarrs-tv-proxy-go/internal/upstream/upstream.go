@@ -1,5 +1,5 @@
-// Package upstream is the bounded HolyArrs client of the proxy: GET only, no body,
-// one API-key header owned by this package, a base URL that requests cannot leave,
+// Package upstream is the bounded client of the proxy's two upstreams, HolyArrs and the media
+// server (see Credential): GET only, no body, one API-key header owned by this package, a base URL that requests cannot leave,
 // an explicit response-size cap, no redirects and errors that carry nothing from
 // the upstream, the request or the key. It ports proxy.fetch and its callers'
 // content checks from the Python proxy.
@@ -13,7 +13,6 @@ import (
 	"mime"
 	"net/http"
 	"net/url"
-	"regexp"
 	"strconv"
 	"strings"
 	"sync"
@@ -45,14 +44,10 @@ const (
 	// the rest of the process.
 	DefaultImageBudget = 32 << 20
 	jsonAccept         = "application/json"
-	keyHeader          = "X-Api-Key"
 )
 
 // ImageTypes are the artwork media types the proxy passes through.
 var ImageTypes = []string{"image/jpeg", "image/png", "image/webp"}
-
-// keyPattern is proxy.KEY_PATTERN: "hak_" and 43 base64url characters.
-var keyPattern = regexp.MustCompile(`\Ahak_[A-Za-z0-9_-]{43}\z`)
 
 // Error says what went wrong and nothing else. Its text is fixed: it never holds
 // the URL, a header, a body or the key. Unwrap exposes only a caller's own context
@@ -85,6 +80,9 @@ type Config struct {
 	BaseURL string
 	// Key returns the API key. It is called for every request so a rotated key is picked up.
 	Key func() string
+	// Credential says which key Key returns. A key of any other shape is never sent. The zero value
+	// is HolyArrs.
+	Credential Credential
 	// Transport sends requests. Nil means a dedicated transport with no environment
 	// proxy, no compression and no connection reuse (the Python proxy opened one
 	// connection per call).
@@ -94,16 +92,21 @@ type Config struct {
 	// ImageBudget bounds the artwork body bytes held at once, from the read until
 	// Response.Release. Zero means DefaultImageBudget; it must admit one capped image.
 	ImageBudget int64
+	// ShareImages, if set, makes the new client draw on that client's image budget instead of its
+	// own, so the two together hold no more than the one budget. ImageBudget must then be zero.
+	// A MediaServer client must set it.
+	ShareImages *Client
 }
 
 // String and GoString keep the key function and transport out of any log line.
 func (Config) String() string   { return "upstream.Config{}" }
 func (Config) GoString() string { return "upstream.Config{}" }
 
-// Client talks to one HolyArrs base URL.
+// Client talks to one base URL with one kind of credential.
 type Client struct {
 	scheme, host, prefix string
 	key                  func() string
+	credential           Credential
 	http                 *http.Client
 	transport            http.RoundTripper
 	timeout              time.Duration
@@ -115,6 +118,13 @@ func New(cfg Config) (*Client, error) {
 	scheme, host, prefix, ok := parseBase(cfg.BaseURL)
 	if !ok {
 		return nil, errors.New("upstream: not a usable http(s) base URL")
+	}
+	if cfg.Credential != HolyArrs && cfg.Credential != MediaServer {
+		return nil, errors.New("upstream: unknown credential")
+	}
+	images, err := imagesOf(cfg)
+	if err != nil {
+		return nil, err
 	}
 	tr := cfg.Transport
 	if tr == nil {
@@ -130,6 +140,27 @@ func New(cfg Config) (*Client, error) {
 	if timeout <= 0 {
 		timeout = DefaultTimeout
 	}
+	return &Client{
+		scheme: scheme, host: host, prefix: prefix, key: cfg.Key, credential: cfg.Credential,
+		transport: tr, timeout: timeout, imageBudget: images,
+		http: &http.Client{
+			Transport:     tr,
+			CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
+		},
+	}, nil
+}
+
+// imagesOf is the image budget of a new client: ShareImages' own, or one of its own.
+func imagesOf(cfg Config) (*imageBudget, error) {
+	if cfg.ShareImages != nil {
+		if cfg.ImageBudget != 0 || cfg.ShareImages.imageBudget == nil {
+			return nil, errors.New("upstream: unusable shared image budget")
+		}
+		return cfg.ShareImages.imageBudget, nil
+	}
+	if cfg.Credential == MediaServer { // a second budget of its own would double the total
+		return nil, errors.New("upstream: a media client needs a shared image budget")
+	}
 	budget := cfg.ImageBudget
 	if budget == 0 {
 		budget = DefaultImageBudget
@@ -137,14 +168,7 @@ func New(cfg Config) (*Client, error) {
 	if budget < ImageCap+1 {
 		return nil, errors.New("upstream: image budget below one capped image")
 	}
-	return &Client{
-		scheme: scheme, host: host, prefix: prefix, key: cfg.Key, transport: tr, timeout: timeout,
-		imageBudget: &imageBudget{max: budget},
-		http: &http.Client{
-			Transport:     tr,
-			CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
-		},
-	}, nil
+	return &imageBudget{max: budget}, nil
 }
 
 func visibleASCII(s string) bool {
@@ -265,7 +289,7 @@ func (c *Client) do(ctx context.Context, r Request, budget *imageBudget) (resp *
 		return nil, fail(KindUnavailable)
 	}
 	secret := key()
-	if !keyPattern.MatchString(secret) {
+	if !c.credential.Accepts(secret) {
 		return nil, fail(KindUnavailable)
 	}
 	accept := r.Accept
@@ -297,7 +321,8 @@ func (c *Client) do(ctx context.Context, r Request, budget *imageBudget) (resp *
 		return nil, fail(KindUnavailable)
 	}
 	// This package owns the header set: nothing a caller or a redirect adds survives.
-	req.Header = http.Header{keyHeader: {secret}, "Accept": {accept}, "User-Agent": {UserAgent}}
+	req.Header = http.Header{"Accept": {accept}, "User-Agent": {UserAgent}}
+	c.credential.authorize(req.Header, secret)
 	req.Host = target.Host
 
 	res, derr := c.http.Do(req)

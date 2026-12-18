@@ -119,7 +119,8 @@ const (
 
 // Send makes one write request to the configured HolyArrs origin with the write key. It never
 // follows a redirect, never retries, sends at most SendBodyCap bytes, reads at most
-// SendReplyCap bytes and ends within SendTimeout (or the caller's earlier deadline).
+// SendReplyCap bytes and ends within SendTimeout (or the caller's earlier deadline). Writes go to
+// HolyArrs only: a client of any other credential refuses without reading a key or sending.
 //
 // Any HTTP answer yields a result whatever its status. An error (*Error only) means there was
 // no usable answer: a refused request, a transport failure, a timeout, a cancelled caller
@@ -136,7 +137,7 @@ func (c *Client) Send(ctx context.Context, cred WriteKey, r SendRequest) (res *S
 	if ctx.Err() != nil {
 		return nil, c.ended(ctx, nil)
 	}
-	if !writeMethods[r.Method] || len(r.Body) > SendBodyCap {
+	if c.credential != HolyArrs || !writeMethods[r.Method] || len(r.Body) > SendBodyCap {
 		return nil, fail(KindUnavailable)
 	}
 	target, ok := c.target(r.Path)
@@ -147,7 +148,7 @@ func (c *Client) Send(ctx context.Context, cred WriteKey, r SendRequest) (res *S
 		return nil, fail(KindUnavailable)
 	}
 	secret := cred.key()
-	if !keyPattern.MatchString(secret) {
+	if !c.credential.Accepts(secret) {
 		return nil, fail(KindUnavailable)
 	}
 	timeout := SendTimeout
@@ -166,7 +167,8 @@ func (c *Client) Send(ctx context.Context, cred WriteKey, r SendRequest) (res *S
 		return nil, fail(KindUnavailable)
 	}
 	// This package owns the header set, as in Do.
-	req.Header = http.Header{keyHeader: {secret}, "Accept": {jsonAccept}, "User-Agent": {UserAgent}}
+	req.Header = http.Header{"Accept": {jsonAccept}, "User-Agent": {UserAgent}}
+	c.credential.authorize(req.Header, secret)
 	if body != nil {
 		req.Header.Set("Content-Type", jsonAccept)
 	}
