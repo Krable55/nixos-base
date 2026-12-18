@@ -1,0 +1,135 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "library.v2.schema.json",
+  "title": "HolyArrs TV media-server library, schema version 2",
+  "definitions": {
+    "artPath": {
+      "type": "string",
+      "pattern": "^/img/l/(w342|w1280)/[0-9a-f]{32}/[A-Za-z0-9_-]{1,64}$"
+    },
+    "movie": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "title", "resume_ticks", "played"],
+      "properties": {
+        "id": { "$ref": "play.v2.schema.json#/definitions/itemId" },
+        "kind": { "const": "movie" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "year": { "type": "integer", "minimum": 1870, "maximum": 2100 },
+        "runtime_ticks": { "allOf": [{ "$ref": "play.v2.schema.json#/definitions/ticks" }, { "minimum": 1 }] },
+        "resume_ticks": { "$ref": "play.v2.schema.json#/definitions/ticks" },
+        "played": { "type": "boolean" },
+        "poster": { "$ref": "#/definitions/artPath" },
+        "backdrop": { "$ref": "#/definitions/artPath" },
+        "to": { "$ref": "#/definitions/movieTitleId" }
+      }
+    },
+    "movieTitleId": {
+      "allOf": [{ "$ref": "pairing.v2.schema.json#/definitions/titleId" }, { "pattern": "^movie:" }]
+    },
+    "continueRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "heading", "items"],
+      "properties": {
+        "id": { "const": "continue" },
+        "heading": { "const": "Continue watching" },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "allOf": [{ "$ref": "#/definitions/movie" }, { "properties": { "resume_ticks": { "minimum": 1 } } }]
+          }
+        }
+      }
+    },
+    "recentRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "heading", "items"],
+      "properties": {
+        "id": { "const": "recent" },
+        "heading": { "const": "Recently added" },
+        "items": { "type": "array", "minItems": 1, "maxItems": 20, "items": { "$ref": "#/definitions/movie" } }
+      }
+    },
+    "libraryResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "generated_at", "source", "type", "total", "rows"],
+      "properties": {
+        "schema_version": { "const": 2 },
+        "generated_at": { "$ref": "pairing.v2.schema.json#/definitions/timestamp" },
+        "source": { "enum": ["live", "partial", "stale"] },
+        "type": { "const": "movies" },
+        "total": { "type": "integer", "minimum": 0, "maximum": 1000000 },
+        "rows": {
+          "type": "array",
+          "maxItems": 2,
+          "items": { "anyOf": [{ "$ref": "#/definitions/continueRow" }, { "$ref": "#/definitions/recentRow" }] }
+        }
+      }
+    },
+    "movieDetail": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "title", "resume_ticks", "played"],
+      "properties": {
+        "id": { "$ref": "play.v2.schema.json#/definitions/itemId" },
+        "kind": { "const": "movie" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "year": { "type": "integer", "minimum": 1870, "maximum": 2100 },
+        "runtime_ticks": { "allOf": [{ "$ref": "play.v2.schema.json#/definitions/ticks" }, { "minimum": 1 }] },
+        "resume_ticks": { "$ref": "play.v2.schema.json#/definitions/ticks" },
+        "played": { "type": "boolean" },
+        "poster": { "$ref": "#/definitions/artPath" },
+        "backdrop": { "$ref": "#/definitions/artPath" },
+        "to": { "$ref": "#/definitions/movieTitleId" },
+        "overview": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "genres": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": { "type": "string", "minLength": 1, "maxLength": 24 }
+        }
+      }
+    },
+    "libraryItemResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "generated_at", "source", "item"],
+      "properties": {
+        "schema_version": { "const": 2 },
+        "generated_at": { "$ref": "pairing.v2.schema.json#/definitions/timestamp" },
+        "source": { "const": "live" },
+        "item": { "$ref": "#/definitions/movieDetail" }
+      }
+    },
+    "errorEnvelope": {
+      "allOf": [
+        { "$ref": "pairing.v2.schema.json#/definitions/errorEnvelope" },
+        {
+          "properties": {
+            "error": {
+              "properties": {
+                "code": {
+                  "enum": [
+                    "bad_request",
+                    "method_not_allowed",
+                    "not_allowed",
+                    "not_found",
+                    "gone",
+                    "rate_limited",
+                    "upstream_unavailable",
+                    "internal"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

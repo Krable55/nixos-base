@@ -1,0 +1,111 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "play.v2.schema.json",
+  "title": "HolyArrs TV playback, schema version 2",
+  "definitions": {
+    "itemId": { "type": "string", "pattern": "^[0-9a-f]{32}$" },
+    "playSessionId": { "type": "string", "pattern": "^[0-9a-f]{32}$" },
+    "ticks": { "type": "integer", "minimum": 0, "maximum": 1000000000000 },
+    "event": { "enum": ["start", "progress", "stopped"] },
+    "playUrl": {
+      "type": "string",
+      "maxLength": 2048,
+      "pattern": "^/[A-Za-z0-9._~-]+(?:/[A-Za-z0-9._~-]+)*(?:\\?[A-Za-z0-9_.-]{1,64}=(?:[A-Za-z0-9._~,:@/!*'()=-]|%[0-9A-Fa-f]{2})*(?:&[A-Za-z0-9_.-]{1,64}=(?:[A-Za-z0-9._~,:@/!*'()=-]|%[0-9A-Fa-f]{2})*){0,63})?$",
+      "not": {
+        "anyOf": [
+          { "pattern": "^/(?:[^?]*/)?\\.{1,2}(?:[/?]|$)" },
+          { "pattern": "[?&][A-Za-z0-9_.-]*(?:[Tt][_.-]*[Oo][_.-]*[Kk][_.-]*[Ee][_.-]*[Nn]|[Aa][_.-]*[Pp][_.-]*[Ii][_.-]*[Kk][_.-]*[Ee][_.-]*[Yy]|[Aa][_.-]*[Uu][_.-]*[Tt][_.-]*[Hh]|[Ss][_.-]*[Ee][_.-]*[Cc][_.-]*[Rr][_.-]*[Ee][_.-]*[Tt]|[Pp][_.-]*[Aa][_.-]*[Ss][_.-]*[Ss][_.-]*[Ww][_.-]*[Oo][_.-]*[Rr][_.-]*[Dd]|[Pp][_.-]*[Aa][_.-]*[Ss][_.-]*[Ss][_.-]*[Ww][_.-]*[Dd]|[Pp][_.-]*[Aa][_.-]*[Ii][_.-]*[Rr][_.-]*[Ii][_.-]*[Nn][_.-]*[Gg]|[Dd][_.-]*[Ee][_.-]*[Vv][_.-]*[Ii][_.-]*[Cc][_.-]*[Ee][_.-]*[Cc][_.-]*[Oo][_.-]*[Dd][_.-]*[Ee])[A-Za-z0-9_.-]*=" }
+        ]
+      }
+    },
+    "playInfoRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["item", "start_ticks", "pairing_token"],
+      "properties": {
+        "item": { "$ref": "#/definitions/itemId" },
+        "start_ticks": { "$ref": "#/definitions/ticks" },
+        "pairing_token": { "$ref": "pairing.v2.schema.json#/definitions/pairingToken" }
+      }
+    },
+    "playInfoResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "ok", "state"],
+      "properties": {
+        "schema_version": { "const": 2 },
+        "ok": { "const": true },
+        "state": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["url", "play_session_id"],
+          "properties": {
+            "url": { "$ref": "#/definitions/playUrl" },
+            "play_session_id": { "$ref": "#/definitions/playSessionId" }
+          }
+        }
+      }
+    },
+    "playProgressRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["event", "item", "play_session_id", "position_ticks", "paused", "pairing_token"],
+      "properties": {
+        "event": { "$ref": "#/definitions/event" },
+        "item": { "$ref": "#/definitions/itemId" },
+        "play_session_id": { "$ref": "#/definitions/playSessionId" },
+        "position_ticks": { "$ref": "#/definitions/ticks" },
+        "paused": { "type": "boolean" },
+        "pairing_token": { "$ref": "pairing.v2.schema.json#/definitions/pairingToken" }
+      }
+    },
+    "playProgressResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "ok", "state"],
+      "properties": {
+        "schema_version": { "const": 2 },
+        "ok": { "const": true },
+        "state": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["event"],
+          "properties": {
+            "event": { "$ref": "#/definitions/event" }
+          }
+        }
+      }
+    },
+    "errorEnvelope": {
+      "allOf": [
+        { "$ref": "pairing.v2.schema.json#/definitions/errorEnvelope" },
+        {
+          "properties": {
+            "error": {
+              "properties": {
+                "code": {
+                  "enum": [
+                    "bad_request",
+                    "method_not_allowed",
+                    "length_required",
+                    "payload_too_large",
+                    "unsupported_media_type",
+                    "unpaired",
+                    "not_allowed",
+                    "not_found",
+                    "gone",
+                    "conflict",
+                    "rate_limited",
+                    "unsupported",
+                    "upstream_unavailable",
+                    "internal"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

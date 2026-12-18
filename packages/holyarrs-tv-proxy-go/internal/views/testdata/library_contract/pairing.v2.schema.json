@@ -1,0 +1,113 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "pairing.v2.schema.json",
+  "title": "HolyArrs TV pairing and write authentication, schema version 2",
+  "definitions": {
+    "titleId": { "type": "string", "pattern": "^(movie|show):[1-9][0-9]{0,11}$" },
+    "downloadId": { "type": "string", "pattern": "^dl-[0-9a-f]{16}$" },
+    "releaseId": { "type": "string", "pattern": "^rl-[0-9a-f]{16}$" },
+    "optionId": { "type": "string", "pattern": "^op-[0-9a-f]{16}$" },
+    "groupKey": { "type": "string", "pattern": "^gk-[0-9a-f]{16}$" },
+    "timestamp": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$" },
+    "pairingToken": { "type": "string", "pattern": "^[A-Za-z0-9_-]{43}$" },
+    "deviceCode": { "type": "string", "pattern": "^[A-Za-z0-9_-]{43}$" },
+    "userCode": { "type": "string", "pattern": "^[BCDFGHJKLMNPQRSTVWXZ]{8}$" },
+    "errorCode": {
+      "type": "string",
+      "enum": [
+        "bad_request",
+        "method_not_allowed",
+        "length_required",
+        "payload_too_large",
+        "unsupported_media_type",
+        "unpaired",
+        "not_allowed",
+        "not_found",
+        "gone",
+        "conflict",
+        "needs_force",
+        "already_in_library",
+        "folder_unavailable",
+        "feature_off",
+        "ask_limit",
+        "rate_limited",
+        "unsupported",
+        "upstream_unavailable",
+        "internal"
+      ]
+    },
+    "errorEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "error"],
+      "properties": {
+        "schema_version": { "const": 1 },
+        "error": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["code", "message", "retryable"],
+          "properties": {
+            "code": { "$ref": "#/definitions/errorCode" },
+            "message": { "type": "string", "minLength": 1, "maxLength": 200 },
+            "retryable": { "type": "boolean" }
+          }
+        }
+      }
+    },
+    "pairStartRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {}
+    },
+    "pairStartResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "user_code", "device_code", "verification_uri", "verification_uri_complete", "expires_in", "interval"],
+      "properties": {
+        "schema_version": { "const": 2 },
+        "user_code": { "$ref": "#/definitions/userCode" },
+        "device_code": { "$ref": "#/definitions/deviceCode" },
+        "verification_uri": { "type": "string", "pattern": "^http://[a-z0-9.-]{1,63}(:[0-9]{1,5})?/pair$" },
+        "verification_uri_complete": { "type": "string", "pattern": "^http://[a-z0-9.-]{1,63}(:[0-9]{1,5})?/pair\\?code=[BCDFGHJKLMNPQRSTVWXZ]{8}$" },
+        "expires_in": { "const": 600 },
+        "interval": { "const": 5 }
+      }
+    },
+    "pairPollRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["device_code"],
+      "properties": {
+        "device_code": { "$ref": "#/definitions/deviceCode" }
+      }
+    },
+    "pairPollResponse": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["schema_version", "status"],
+          "properties": {
+            "schema_version": { "const": 2 },
+            "status": { "enum": ["pending", "slow_down", "denied", "expired"] }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["schema_version", "status", "pairing_token"],
+          "properties": {
+            "schema_version": { "const": 2 },
+            "status": { "const": "approved" },
+            "pairing_token": { "$ref": "#/definitions/pairingToken" }
+          }
+        }
+      ]
+    },
+    "capability": {
+      "type": "string",
+      "enum": ["allowed", "denied", "unknown"]
+    }
+  }
+}
