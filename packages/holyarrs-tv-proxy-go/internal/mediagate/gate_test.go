@@ -8,6 +8,8 @@ import (
 	"sync/atomic"
 	"testing"
 	"time"
+
+	"holyarrs-tv-proxy-go/internal/upstream"
 )
 
 func TestGateStartsClosedAndMakesNoCall(t *testing.T) {
@@ -202,17 +204,112 @@ func TestRefusalsCoalesce(t *testing.T) {
 	}
 }
 
+// An open gate is good for the key its round checked and no other. With another key in the file every
+// way to ask reads closed and gives no key, a client on Gate.Key sends nothing, and a round is made at
+// once: here it finds a user's token.
+func TestOpenGateIsTiedToItsKey(t *testing.T) {
+	for name, ask := range map[string]func(*testing.T, *Gate, *upstream.Client){
+		"Current": func(t *testing.T, g *Gate, _ *upstream.Client) {
+			if r := g.Current(); r != closed(ReasonKeyChanged) || r.State != Down {
+				t.Errorf("reading %v", r)
+			}
+		},
+		"Key": func(t *testing.T, g *Gate, _ *upstream.Client) {
+			if g.Key() != "" {
+				t.Error("Key gave a key no round checked")
+			}
+		},
+		"client": func(t *testing.T, _ *Gate, c *upstream.Client) {
+			if _, err := c.JSON(context.Background(), "/Items"); err == nil {
+				t.Error("the read was answered")
+			}
+		},
+	} {
+		t.Run(name, func(t *testing.T) {
+			f, file, c := newServer(t), newKeyFile(testKey), &changes{ch: make(chan Reading, 64)}
+			raw := newClient(t, f, file.read, 5*time.Second)
+			g := New(raw, file.read, c.note)
+			tv := raw.WithKey(g.Key)
+			if _, err := tv.JSON(context.Background(), "/Items"); err == nil || len(f.requests()) != 0 {
+				t.Fatal("a read went out before the first round")
+			}
+			once(g)
+			c.next(t, ReasonOK)
+			if r := g.Current(); r != opened(testKey) || g.Key() != testKey {
+				t.Fatalf("with its own key: %v", r)
+			}
+			if _, err := tv.JSON(context.Background(), "/Items"); err != nil {
+				t.Fatal(err)
+			}
+			sent := len(f.requests())
+
+			file.Store(otherKey)
+			ask(t, g, tv)
+			if n := len(f.requests()); n != sent {
+				t.Fatalf("%d requests went out with the new key", n-sent)
+			}
+			c.next(t, ReasonKeyChanged)
+			file.Store(testKey) // back again: closed all the same until a round says otherwise
+			if r := g.Current(); r != closed(ReasonKeyChanged) || g.Key() != "" {
+				t.Fatalf("swapped back: %v", r)
+			}
+
+			file.Store(otherKey)
+			f.set(mePath, reply{status: 200, body: user(testUser, false)})
+			g.Current()
+			if n := len(g.kick); n != 1 {
+				t.Fatalf("%d rounds queued", n)
+			}
+			run(t, g, newClock())
+			c.next(t, ReasonUserToken)
+		})
+	}
+}
+
+// No file, or a reader that panics, is a different key too; and a nil gate has none.
+func TestUnreadableKeyClosesAnOpenGate(t *testing.T) {
+	for name, after := range map[string]func() string{
+		"gone":  func() string { return "" },
+		"panic": func() string { panic(testKey) },
+	} {
+		g, _ := newGate(t, newServer(t))
+		if once(g).State != Open {
+			t.Fatal("not open")
+		}
+		g.key = after
+		if g.Key() != "" || g.Current() != closed(ReasonKeyChanged) {
+			t.Errorf("%s: %v", name, g.Current())
+		}
+	}
+	if (*Gate)(nil).Key() != "" {
+		t.Error("a nil gate has a key")
+	}
+}
+
+// A key read that began before a refusal cannot replace the refusal's reading.
+func TestLateKeyReadLeavesTheRefusal(t *testing.T) {
+	g, _ := newGate(t, newServer(t))
+	once(g)
+	g.key = func() string { g.Refused(); return otherKey }
+	if r := g.Current(); r != closed(ReasonKeyChanged) {
+		t.Errorf("the asker got %v", r)
+	}
+	if r := g.Current(); r != closed(ReasonRefused) {
+		t.Errorf("the gate reads %v", r)
+	}
+}
+
 // For the race detector, and the same property under load: whenever the gate opens, no refusal has
 // come in since the round that opened it asked its first question.
 func TestRefusedRace(t *testing.T) {
-	g := New(nil, nil, nil)
+	g := New(nil, fixedKey, nil)
 	var began uint64 // written by a round and read when it is stored, both on Run's goroutine
 	g.eval = func(context.Context) Reading {
 		g.mu.Lock()
 		began = g.gen
 		g.mu.Unlock()
 		runtime.Gosched() // let refusals in
-		return Reading{Open, ReasonOK, testUser}
+		return opened(testKey)
 	}
 	g.onChange = func(r Reading) { // under g.mu
 		if r.State == Open && began != g.gen {

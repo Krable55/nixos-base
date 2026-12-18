@@ -151,6 +151,9 @@ func (s *Server) dispatch(p *reply, r *http.Request, res route.Result) {
 		s.artwork(p, r, "/api/v1/artwork/tmdb/"+res.Args[0]+"/"+res.Args[1])
 	case route.KindArtworkCache:
 		s.artwork(p, r, "/api/v1/artwork/"+res.Args[0])
+	case route.KindLibrary, route.KindLibraryItem, route.KindArtworkLibrary:
+		// No media server can be configured yet, so there is no Library. U6 and U8 replace this.
+		p.error(404, notFoundTable(res))
 	default:
 		s.log(Error, "internal error: kind")
 		p.error(500, contract.General)

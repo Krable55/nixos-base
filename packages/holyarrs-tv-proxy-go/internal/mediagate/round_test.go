@@ -1,9 +1,13 @@
 package mediagate
 
 import (
+	"bytes"
 	"context"
+	"crypto/sha256"
+	"encoding/json"
 	"errors"
 	"fmt"
+	"log/slog"
 	"net/http"
 	"reflect"
 	"slices"
@@ -17,7 +21,7 @@ import (
 func TestHealthyRoundOpens(t *testing.T) {
 	f := newServer(t)
 	g, _ := newGate(t, f)
-	if r := once(g); r != (Reading{State: Open, Reason: ReasonOK, UserID: testUser}) {
+	if r := once(g); r != opened(testKey) {
 		t.Fatalf("reading %v, user %q", r, r.UserID)
 	}
 	want := []string{"GET /System/Info", "GET /Users/Me", "GET /Users",
@@ -98,7 +102,7 @@ func TestEveryFailureMode(t *testing.T) {
 				timeout = 300 * time.Millisecond
 			}
 			g := New(newClient(t, f, fixedKey, timeout), fixedKey, nil)
-			g.now = Reading{Open, ReasonOK, testUser}
+			g.now = opened(testKey)
 			f.set(c.path, c.reply)
 			if r := once(g); r != (Reading{State: c.state, Reason: c.reason}) {
 				t.Errorf("reading %v (user %q), want %v %s", r, r.UserID, c.state, c.reason)
@@ -188,6 +192,39 @@ func TestKeyChangedDuringRound(t *testing.T) {
 	}
 }
 
+// A file that goes A, B, A during a round leaves nothing to see at either end of it. The round asks
+// all four questions with the key it read first, so B is never sent, and what opens is open for A.
+func TestRoundUsesOneKey(t *testing.T) {
+	for _, at := range []string{infoPath, mePath, usersPath, "/Items"} {
+		f, file := newServer(t), newKeyFile(testKey)
+		f.before = func(path string) {
+			file.Store(testKey)
+			if path == at {
+				file.Store(otherKey) // what a client that reads the file again would send next
+			}
+		}
+		rt := rtFunc(func(r *http.Request) (*http.Response, error) {
+			res, err := f.RoundTrip(r)
+			if r.URL.Path == "/Items" {
+				file.Store(testKey)
+			}
+			return res, err
+		})
+		g := New(newClient(t, rt, file.read, 5*time.Second), file.read, nil)
+		if r := once(g); r != opened(testKey) {
+			t.Errorf("swapped during %s: %v", at, r)
+		}
+		if len(f.auth) != 4 {
+			t.Errorf("swapped during %s: %d calls", at, len(f.auth))
+		}
+		for i, a := range f.auth {
+			if !strings.HasSuffix(a, `Token="`+testKey+`"`) {
+				t.Errorf("swapped during %s: call %d was sent with another key", at, i)
+			}
+		}
+	}
+}
+
 type rtFunc func(*http.Request) (*http.Response, error)
 
 func (f rtFunc) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }
@@ -245,15 +282,59 @@ func TestNothingPrivateIsKept(t *testing.T) {
 			}
 		}
 	}
-	// There is no field a name could be put in.
-	if n := reflect.TypeOf(Reading{}).NumField(); n != 3 {
-		t.Errorf("Reading has %d fields", n)
+}
+
+// There is no place a name, an answer or the key could be put: the fields are exact, and
+// TestPackageIsPure allows no package variable but states.
+func TestFieldsAreExact(t *testing.T) {
+	for typ, want := range map[reflect.Type][]string{
+		reflect.TypeFor[Reading](): {"State mediagate.State", "Reason mediagate.Reason", "UserID string",
+			"key unique.Handle[unique.Handle[[32]uint8]]"},
+		reflect.TypeFor[Gate](): {"eval func(context.Context) mediagate.Reading", "key func() string",
+			"onChange func(mediagate.Reading)", "mu sync.Mutex", "now mediagate.Reading", "gen uint64", "kick chan struct {}"},
+		reflect.TypeFor[prober](): {"client *upstream.Client", "key func() string"},
+	} {
+		var got []string
+		for i := range typ.NumField() {
+			got = append(got, typ.Field(i).Name+" "+typ.Field(i).Type.String())
+		}
+		if !slices.Equal(got, want) {
+			t.Errorf("%v has fields\n%q\nwant\n%q", typ, got, want)
+		}
+	}
+}
+
+// The digest that tells keys apart is in no format or encoding of an open reading or its gate.
+func TestKeyDigestIsNotShown(t *testing.T) {
+	g, _ := newGate(t, newServer(t))
+	r := once(g)
+	sum := sha256.Sum256([]byte(testKey))
+	if r.State != Open || r.key.Value().Value() != sum {
+		t.Fatalf("%v does not hold the digest, so this proves nothing", r)
+	}
+	var out bytes.Buffer
+	text, js := slog.New(slog.NewTextHandler(&out, nil)), slog.New(slog.NewJSONHandler(&out, nil))
+	for _, v := range []any{r, &r, g, struct{ r Reading }{r}, []Reading{r}} {
+		for _, verb := range []string{"%v", "%+v", "%#v", "%s", "%q", "%x", "%X", "%d"} {
+			fmt.Fprintf(&out, verb+"\n", v)
+		}
+		text.Info("x", "v", v)
+		js.Info("x", "v", v)
+		b, _ := json.Marshal(v)
+		out.Write(b)
+	}
+	list := strings.Trim(fmt.Sprint(sum[:4]), "[]") // as %d shows bytes
+	for _, shown := range []string{testKey, fmt.Sprintf("%x", sum[:4]), fmt.Sprintf("%X", sum[:4]), list,
+		strings.ReplaceAll(list, " ", ","), strings.Trim(fmt.Sprintf("%#v", sum[:4]), "[]byte{}"), string(sum[:4])} {
+		if strings.Contains(out.String(), shown) {
+			t.Errorf("the output holds %q", shown)
+		}
 	}
 }
 
 func TestReadingText(t *testing.T) {
 	for want, r := range map[string]Reading{
-		"media open":            {Open, ReasonOK, testUser},
+		"media open":            opened(testKey),
 		"media off user_token":  closed(ReasonUserToken),
 		"media down not_probed": closed(ReasonNotProbed),
 	} {

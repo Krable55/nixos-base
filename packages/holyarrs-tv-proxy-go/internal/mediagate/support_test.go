@@ -7,6 +7,7 @@ import (
 	"net/http/httptest"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -150,6 +151,22 @@ func newClient(t *testing.T, rt http.RoundTripper, key func() string, timeout ti
 }
 
 func fixedKey() string { return testKey }
+
+// opened is the reading of a healthy round that checked key.
+func opened(key string) Reading {
+	return Reading{State: Open, Reason: ReasonOK, UserID: testUser, key: identify(key)}
+}
+
+// keyFile is a key file a test may swap at any time.
+type keyFile struct{ atomic.Value }
+
+func newKeyFile(key string) *keyFile {
+	f := &keyFile{}
+	f.Store(key)
+	return f
+}
+
+func (f *keyFile) read() string { return f.Load().(string) }
 
 // newGate is a Gate on f, with its changes.
 func newGate(t *testing.T, f *fakeServer) (*Gate, *changes) {

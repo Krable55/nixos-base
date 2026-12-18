@@ -36,9 +36,15 @@ func IsProbe(ctx context.Context) bool {
 }
 
 // Gate is the live reading the server asks before every media-server call. It starts closed, is
-// replaced whole by each round and closes at once on a refusal. A nil Gate is Off: not configured.
+// replaced whole by each round and closes at once on a refusal or a changed key. A nil Gate is Off:
+// not configured.
+//
+// Current says whether to make a call, and Key supplies the key to make it with. Every media client
+// but the one given to New must read its key from Key (upstream.Client.WithKey(gate.Key)): one that
+// reads the file itself can send a key swapped in after Current was asked.
 type Gate struct {
 	eval     func(context.Context) Reading
+	key      func() string
 	onChange func(Reading)
 
 	mu   sync.Mutex
@@ -48,25 +54,64 @@ type Gate struct {
 }
 
 // New returns a closed Gate and makes no call: Run does, so nothing waits for the media server.
-// client is the MediaServer client, nil if none is configured, and key the function it reads its key
-// from. onChange, if not nil, gets each new reading in order; it runs under the Gate's lock, so it
+// client is the MediaServer client, nil if none is configured, and key reads the key file; rounds use
+// client with the key they read from key. onChange, if not nil, gets each new reading in order; it runs under the Gate's lock, so it
 // must not call the Gate.
 func New(client *upstream.Client, key func() string, onChange func(Reading)) *Gate {
-	g := &Gate{eval: prober{client, key}.round, onChange: onChange, now: closed(ReasonNotProbed), kick: make(chan struct{}, 1)}
+	g := &Gate{eval: prober{client, key}.round, key: key, onChange: onChange, now: closed(ReasonNotProbed), kick: make(chan struct{}, 1)}
 	if client == nil || key == nil {
 		g.now = closed(ReasonNotConfigured)
 	}
 	return g
 }
 
-// Current is the reading now. It never waits for a round.
+// Current is the reading now. While the gate is open it reads the key file, and a key other than the
+// one the round checked closes the gate and queues a round. It never waits for a round.
 func (g *Gate) Current() Reading {
+	r, _ := g.check()
+	return r
+}
+
+// Key is the media key if the gate is open and it is the very key the round checked, else "", which
+// no client sends. It is the key function for a client that reads for the TV.
+func (g *Gate) Key() string {
+	_, key := g.check()
+	return key
+}
+
+// check is the reading now, with the key it is about if it is Open. The file is read once, so the key
+// returned is the one compared, and outside g.mu, so a slow read holds up nobody else.
+func (g *Gate) check() (Reading, string) {
 	if g == nil {
-		return closed(ReasonNotConfigured)
+		return closed(ReasonNotConfigured), ""
 	}
 	g.mu.Lock()
-	defer g.mu.Unlock()
-	return g.now
+	r := g.now
+	g.mu.Unlock()
+	if r.State != Open {
+		return r, ""
+	}
+	key := g.readKey()
+	if identify(key) == r.key {
+		return r, key
+	}
+	changed := closed(ReasonKeyChanged)
+	g.mu.Lock()
+	same := g.now == r // otherwise a round or a refusal has replaced r, and that one stands
+	if same {
+		g.store(changed)
+	}
+	g.mu.Unlock()
+	if same {
+		g.queue()
+	}
+	return changed, ""
+}
+
+// readKey is the key in the file now, "" if reading it panics.
+func (g *Gate) readKey() (key string) {
+	defer func() { _ = recover() }()
+	return g.key()
 }
 
 // Refused closes the gate before it returns and queues one round. Call it for any media-server 401
@@ -79,13 +124,18 @@ func (g *Gate) Refused() {
 	g.gen++
 	g.store(closed(ReasonRefused))
 	g.mu.Unlock()
+	g.queue()
+}
+
+// queue asks Run for a round without waiting, unless one is queued already.
+func (g *Gate) queue() {
 	select {
 	case g.kick <- struct{}{}:
 	default:
 	}
 }
 
-// Run makes a round at once, then one after each wait or refusal, until ctx ends; the round in
+// Run makes a round at once, then one after each wait, refusal or changed key, until ctx ends; the round in
 // flight ends with it. tick starts a wait and returns the channel that ends it: time.After in
 // production. Run blocks, so give it its own goroutine, and only one.
 func (g *Gate) Run(ctx context.Context, tick func(time.Duration) <-chan time.Time) {

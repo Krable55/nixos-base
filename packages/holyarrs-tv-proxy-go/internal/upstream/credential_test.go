@@ -163,9 +163,13 @@ func TestNoErrorLogOrStringHoldsAKey(t *testing.T) {
 				"panic":     {panicValue: echo},
 				"short":     {body: []byte(echo), length: 500},
 				"encoded":   {body: []byte(echo), header: http.Header{"Content-Encoding": {"gzip"}}},
+				"timeout":   {block: true},
 			} {
 				cfg := Config{BaseURL: "http://h.test", Credential: cred, Transport: &cupTransport{reply: cupFixed(r)},
 					Key: func() string { return key }, ShareImages: shareFor(t, cred)}
+				if r.block {
+					cfg.Timeout = 5 * time.Millisecond
+				}
 				c, err := New(cfg)
 				if err != nil {
 					t.Fatal(err)
@@ -175,17 +179,34 @@ func TestNoErrorLogOrStringHoldsAKey(t *testing.T) {
 				write := NewWriteKey(func() string { return key })
 				_, e1 := c.JSON(cupCtx(), "/p")
 				_, e2 := c.Image(cupCtx(), "/p")
-				_, e3 := c.Send(cupCtx(), write, SendRequest{Method: "POST", Path: "/p"})
+				_, e3 := c.Send(cupCtx(), write, SendRequest{Method: "POST", Path: "/p", Timeout: cfg.Timeout})
+				if r.block && cred.Accepts(key) && (cupKindOf(t, e1).Kind != KindTimeout || cupKindOf(t, e2).Kind != KindTimeout ||
+					cred == HolyArrs && cupKindOf(t, e3).Kind != KindTimeout) {
+					t.Fatalf("%s: not timeouts: %v, %v, %v", cred, e1, e2, e3)
+				}
 				_, e4 := panics.JSON(cupCtx(), "/p")
 				gone, cancel := context.WithCancel(cupCtx())
 				cancel()
 				_, e5 := c.JSON(gone, "/p")
+				_, e6 := c.Send(gone, write, SendRequest{Method: "POST", Path: "/p"})
+				// Cancelled while the request is out, which is after the key was read.
+				mid, stop := context.WithCancel(cupCtx())
+				leaving, err := New(Config{BaseURL: "http://h.test", Credential: cred, ShareImages: shareFor(t, cred), Key: cfg.Key,
+					Transport: &cupTransport{reply: func(*http.Request) cupReply { stop(); return cupReply{err: errors.New(echo)} }}})
+				if err != nil {
+					t.Fatal(err)
+				}
+				_, e7 := leaving.Send(mid, write, SendRequest{Method: "POST", Path: "/p"})
+				stop()
+				if !errors.Is(e6, context.Canceled) || cred == HolyArrs && cred.Accepts(key) && !errors.Is(e7, context.Canceled) {
+					t.Fatalf("%s: not cancelled: %v, %v", cred, e6, e7)
+				}
 
 				var out bytes.Buffer
 				text, js := slog.New(slog.NewTextHandler(&out, nil)), slog.New(slog.NewJSONHandler(&out, nil))
 				values := []any{cred, c, *c, cfg, &cfg, write, struct{ C Config }{cfg}}
 				// An Error's own text is fixed, so what it wraps shows only link by link.
-				for _, err := range []error{e1, e2, e3, e4, e5} {
+				for _, err := range []error{e1, e2, e3, e4, e5, e6, e7} {
 					values = append(values, err)
 					for link := errors.Unwrap(err); link != nil; link = errors.Unwrap(link) {
 						values = append(values, link)
@@ -209,6 +230,30 @@ func TestNoErrorLogOrStringHoldsAKey(t *testing.T) {
 				}
 			}
 		}
+	}
+}
+
+// WithKey changes the key and nothing else, and leaves the client it was called on alone.
+func TestWithKey(t *testing.T) {
+	const second = "fedcba9876543210fedcba9876543210"
+	tr := &cupTransport{reply: cupFixed(cupJSONReply("{}"))}
+	c := credClient(t, MediaServer, tr, cupMediaKey)
+	w := c.WithKey(func() string { return second })
+	if w.imageBudget != c.imageBudget || w.credential != c.credential || w.timeout != c.timeout || w.String() != c.String() {
+		t.Fatal("WithKey changed more than the key")
+	}
+	for _, x := range []*Client{w, c} {
+		if _, err := x.JSON(cupCtx(), "/p"); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for i, key := range []string{second, cupMediaKey} {
+		if a := tr.Requests()[i].Header.Get("Authorization"); !strings.Contains(a, `Token="`+key+`"`) {
+			t.Errorf("request %d went out with another key", i)
+		}
+	}
+	if _, err := c.WithKey(func() string { return cupKey }).JSON(cupCtx(), "/p"); err == nil || len(tr.Requests()) != 2 {
+		t.Error("WithKey lifted the check of the key's shape")
 	}
 }
 

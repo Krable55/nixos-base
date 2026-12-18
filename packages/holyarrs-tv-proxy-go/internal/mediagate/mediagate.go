@@ -15,12 +15,17 @@
 // All four or nothing: every other outcome is a closed reading with a fixed Reason. Off means
 // somebody must change something; Down means the server may simply not be ready. No upstream text,
 // user name or key is kept, and no user name is ever read out of an answer.
+//
+// The four answers are about one key, read once per round, and an Open reading is good for that key
+// only: it holds the key's digest, and the Gate closes as soon as the key file holds another.
 package mediagate
 
 import (
 	"context"
+	"crypto/sha256"
 	"encoding/json"
 	"errors"
+	"unique"
 
 	"holyarrs-tv-proxy-go/internal/upstream"
 	"holyarrs-tv-proxy-go/internal/views"
@@ -68,7 +73,7 @@ const (
 	ReasonUnavailable Reason = "unavailable" // Down: no answer, or one the client will not read
 	ReasonStatus      Reason = "status"      // Down: any other status
 	ReasonMalformed   Reason = "malformed"   // Down: a 200 without the expected content
-	ReasonKeyChanged  Reason = "key_changed" // Down: the key file changed during the round
+	ReasonKeyChanged  Reason = "key_changed" // Down: the key is not the one the round checked; probing again
 	ReasonCanceled    Reason = "canceled"    // Down: the proxy is stopping
 )
 
@@ -83,11 +88,20 @@ var states = map[Reason]State{
 	ReasonMalformed: Down, ReasonKeyChanged: Down, ReasonCanceled: Down,
 }
 
-// Reading is the outcome of a round. UserID is set if and only if State is Open.
+// keyID tells one key from another without holding either: a handle to a handle to the key's SHA-256.
+// Handles compare by the digest but print as addresses. There are two because fmt follows one pointer
+// when the verb does not suit it, as %s does not. The zero keyID is no key's.
+type keyID = unique.Handle[unique.Handle[[sha256.Size]byte]]
+
+func identify(key string) keyID { return unique.Make(unique.Make(sha256.Sum256([]byte(key)))) }
+
+// Reading is the outcome of a round. UserID and key, which says which key the round checked, are set
+// if and only if State is Open.
 type Reading struct {
 	State  State
 	Reason Reason
 	UserID string
+	key    keyID
 }
 
 // String is "media open", "media off <reason>" or "media down <reason>": the user id is left out.
@@ -116,8 +130,8 @@ func countPath(userID string) string {
 	return "/Items?UserId=" + userID + "&Recursive=true&IncludeItemTypes=Movie&Limit=0"
 }
 
-// prober makes rounds. key is the function client reads its key from: the client reports an unusable
-// key as it does a dead network, and the two need different States.
+// prober makes rounds. key reads the key file, once for all the calls of a round; client's own key
+// function is never used.
 type prober struct {
 	client *upstream.Client
 	key    func() string
@@ -132,13 +146,14 @@ func (p prober) round(ctx context.Context) Reading {
 	if !upstream.MediaServer.Accepts(key) {
 		return closed(ReasonNoKey)
 	}
-	if _, err := p.client.JSON(ctx, infoPath); err != nil {
+	client := p.client.WithKey(func() string { return key })
+	if _, err := client.JSON(ctx, infoPath); err != nil {
 		return closed(callReason(err))
 	}
-	if reason := p.keyKind(ctx); reason != ReasonOK {
+	if reason := keyKind(ctx, client); reason != ReasonOK {
 		return closed(reason)
 	}
-	body, err := p.client.JSON(ctx, usersPath)
+	body, err := client.JSON(ctx, usersPath)
 	if err != nil {
 		return closed(callReason(err))
 	}
@@ -146,23 +161,23 @@ func (p prober) round(ctx context.Context) Reading {
 	if reason != ReasonOK {
 		return closed(reason)
 	}
-	if body, err = p.client.JSON(ctx, countPath(userID)); err != nil {
+	if body, err = client.JSON(ctx, countPath(userID)); err != nil {
 		return closed(callReason(err))
 	}
 	if reason := hasMovies(body); reason != ReasonOK {
 		return closed(reason)
 	}
-	// The client reads the key for each call. If it changed on the way, the four answers are not
-	// about one key, and nothing is known about the kind of the new one.
+	// The four answers are about key. If the file holds another by now, nothing is known about that
+	// one. Gate asks again at every use; this only saves opening for a key already gone.
 	if p.key() != key {
 		return closed(ReasonKeyChanged)
 	}
-	return Reading{State: Open, Reason: ReasonOK, UserID: userID}
+	return Reading{State: Open, Reason: ReasonOK, UserID: userID, key: identify(key)}
 }
 
 // keyKind is ReasonOK only if the server says the key belongs to no user.
-func (p prober) keyKind(ctx context.Context) Reason {
-	_, err := p.client.JSON(ctx, mePath)
+func keyKind(ctx context.Context, client *upstream.Client) Reason {
+	_, err := client.JSON(ctx, mePath)
 	if err == nil {
 		return ReasonUserToken
 	}

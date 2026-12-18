@@ -14,7 +14,7 @@ import (
 // allowedImports is everything the package may use. The network is reached only through
 // internal/upstream; there is no OS, environment, logging or formatting.
 var allowedImports = []string{
-	"context", "encoding/json", "errors", "sync", "time",
+	"context", "crypto/sha256", "encoding/json", "errors", "sync", "time", "unique",
 	"holyarrs-tv-proxy-go/internal/upstream", "holyarrs-tv-proxy-go/internal/views",
 }
 
@@ -42,14 +42,29 @@ func sources(t *testing.T) map[string]*ast.File {
 	return out
 }
 
+// Nothing is kept outside a Gate, and nothing is printed: the built-in print and println need no import.
 func TestPackageIsPure(t *testing.T) {
 	for name, file := range sources(t) {
+		for _, d := range file.Decls {
+			if gen, ok := d.(*ast.GenDecl); ok && gen.Tok == token.VAR {
+				for _, s := range gen.Specs {
+					for _, id := range s.(*ast.ValueSpec).Names {
+						if id.Name != "states" {
+							t.Errorf("%s has the package variable %s", name, id.Name)
+						}
+					}
+				}
+			}
+		}
 		for _, imp := range file.Imports {
 			if path := strings.Trim(imp.Path.Value, `"`); imp.Name != nil || !slices.Contains(allowedImports, path) {
 				t.Errorf("%s imports %s", name, path)
 			}
 		}
 		ast.Inspect(file, func(n ast.Node) bool {
+			if id, ok := n.(*ast.Ident); ok && (id.Name == "print" || id.Name == "println") {
+				t.Errorf("%s uses %s", name, id.Name)
+			}
 			if sel, ok := n.(*ast.SelectorExpr); ok {
 				if id, ok := sel.X.(*ast.Ident); ok && id.Name == "time" && !slices.Contains(allowedTime, sel.Sel.Name) {
 					t.Errorf("%s uses time.%s", name, sel.Sel.Name)
@@ -63,7 +78,7 @@ func TestPackageIsPure(t *testing.T) {
 // The exported surface is exact. There is no way to set a reading from outside.
 func TestExportedSurface(t *testing.T) {
 	want := []string{
-		"Down", "Gate", "Gate.Current", "Gate.Refused", "Gate.Run", "IsProbe", "New", "Off", "Open",
+		"Down", "Gate", "Gate.Current", "Gate.Key", "Gate.Refused", "Gate.Run", "IsProbe", "New", "Off", "Open",
 		"Reading", "Reading.GoString", "Reading.Reason", "Reading.State", "Reading.String", "Reading.UserID",
 		"Reason", "ReasonCanceled", "ReasonKeyChanged", "ReasonKeyRefused", "ReasonMalformed", "ReasonManyUsers",
 		"ReasonNoKey", "ReasonNoMovies", "ReasonNoUser", "ReasonNotConfigured", "ReasonNotProbed", "ReasonOK",

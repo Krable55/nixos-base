@@ -150,6 +150,14 @@ func New(cfg Config) (*Client, error) {
 	}, nil
 }
 
+// WithKey is c with key in place of Config.Key: the same origin, kind of credential, transport,
+// timeout and image budget. key is called for every request, as Config.Key is.
+func (c *Client) WithKey(key func() string) *Client {
+	out := *c
+	out.key = key
+	return &out
+}
+
 // imagesOf is the image budget of a new client: ShareImages' own, or one of its own.
 func imagesOf(cfg Config) (*imageBudget, error) {
 	if cfg.ShareImages != nil {

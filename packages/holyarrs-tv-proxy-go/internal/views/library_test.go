@@ -265,8 +265,9 @@ func TestLibraryItemRefusals(t *testing.T) {
 }
 
 func TestLibraryUserIsMandatory(t *testing.T) {
-	// Only this package can make a LibraryUser: the type has an unexported method, so neither a string
-	// nor a foreign type is one, and passing either does not compile.
+	// Leaving the user out by accident does not compile: a string is no LibraryUser, and the unexported
+	// method keeps a foreign type from being one unless it embeds one. A type that does embed one can
+	// replace its Specs, so this is no proof that every path names a user; U6 checks that when sending.
 	user := reflect.TypeFor[LibraryUser]()
 	sealed := false
 	for i := range user.NumMethod() {

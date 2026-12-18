@@ -32,9 +32,15 @@ var (
 
 // LibraryUser is the media-server user every library read is made for. An unscoped item query answers
 // 200 with a different, plausible count, so nothing in an answer reveals that the user was left out.
-// Hence the only library Specs are methods of this type, the unexported method keeps other packages
-// from implementing it, and ParseLibraryUser is the only source of one. Its zero value is nil, which
-// has no Specs at all.
+// Hence this package makes library Specs only as methods of this type, ParseLibraryUser refuses a
+// missing or malformed id, and the zero value is nil, which the views refuse.
+//
+// That guards against leaving the user out by accident, not against code that sets out to: another
+// package can embed a LibraryUser and replace its methods, and a Spec is plain data whose Path any
+// caller can rewrite.
+//
+// TODO(U6): check just before sending that the path names the gate's user. That is the real guard;
+// nothing here replaces it.
 type LibraryUser interface {
 	// String is a fixed word: the id is never logged.
 	String() string
