@@ -10,7 +10,9 @@ import (
 const (
 	searchCapacity, searchRate, searchSlots = 6, 1.5, 4
 	titleCapacity, titleRate, titleSlots    = 24, 6.0, 12
-	refusalsKept                            = 1024
+	// library.v2 Freshness: the detail's own limit. The list has none: its cache bounds its calls.
+	libraryCapacity, libraryRate, librarySlots = 24, 6.0, 12
+	refusalsKept                               = 1024
 )
 
 type limiter struct {

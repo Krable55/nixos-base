@@ -83,7 +83,17 @@ type Config struct {
 	Writes bool
 	// Allowed is the capability probe reading by upstream-map.v2 entry key; nil allows nothing.
 	Allowed func(entry string) bool
+
+	// MediaServer is the media server the Library (library.v2) is read from; nil means not configured,
+	// and every Library target is a 404. It is unrelated to Media, the preview relay's opener.
+	//
+	// Build its Client from this Config's final Upstream (upstream.Config.ShareImages), never from one
+	// that is replaced later: nothing here can tell whether the two share one image budget.
+	MediaServer *MediaServer
 }
+
+// MediaServer is the media server's client and the gate asked before each of its calls.
+type MediaServer = catalog.MediaServer
 
 // DownloadScope is the id-map scope of every dl- handle: a download id is global upstream.
 const DownloadScope = catalog.DownloadScope
@@ -181,6 +191,7 @@ func New(cfg Config) (*Server, error) {
 		IDs:         ids,
 		GroupKey:    s.groupKey,
 		WriteKey:    upstream.NewWriteKey(cfg.Key),
+		Media:       cfg.MediaServer,
 	})
 	if err != nil {
 		tokens.Close()
@@ -270,6 +281,9 @@ func (s *Server) down(ctx context.Context, graceful bool) error {
 		s.cat.Close()
 		s.handlers.wait(s.tm.Drain)
 		s.up.Close()
+		if m := s.cfg.MediaServer; m != nil {
+			m.Client.Close()
+		}
 		if graceful && err != nil && ctx.Err() != nil {
 			s.downErr = ctx.Err()
 		}

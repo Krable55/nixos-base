@@ -12,18 +12,22 @@ import (
 func TestPartitionTablePinned(t *testing.T) {
 	s, h := time.Second, time.Hour
 	want := [partCount]partition{
-		partHome:          {"home", cache.Policy{Fresh: 120 * s, Stale: 24 * h, Timeout: 5 * s}, 512},
-		partBrowse:        {"browse", cache.Policy{Fresh: 120 * s, Stale: 24 * h, Timeout: 5 * s}, 64},
-		partSearch:        {"search", cache.Policy{Fresh: 300 * s, Stale: 1 * h, Timeout: 5 * s}, 256},
-		partShelf:         {"shelf", cache.Policy{Fresh: 300 * s, Stale: 1 * h, Timeout: 60 * s}, 1},
-		partTitle:         {"title", cache.Policy{Fresh: 120 * s, Stale: 24 * h, Timeout: 5 * s}, 128},
-		partDownloadsLive: {"downloads-live", cache.Policy{Fresh: 5 * s, Stale: 120 * s, Timeout: 5 * s}, 1},
-		partDownloadsSlow: {"downloads-slow", cache.Policy{Fresh: 300 * s, Stale: 24 * h, Timeout: 5 * s}, 2},
+		partHome:          {"home", holyArrs, cache.Policy{Fresh: 120 * s, Stale: 24 * h, Timeout: 5 * s}, 512},
+		partBrowse:        {"browse", holyArrs, cache.Policy{Fresh: 120 * s, Stale: 24 * h, Timeout: 5 * s}, 64},
+		partSearch:        {"search", holyArrs, cache.Policy{Fresh: 300 * s, Stale: 1 * h, Timeout: 5 * s}, 256},
+		partShelf:         {"shelf", holyArrs, cache.Policy{Fresh: 300 * s, Stale: 1 * h, Timeout: 60 * s}, 1},
+		partTitle:         {"title", holyArrs, cache.Policy{Fresh: 120 * s, Stale: 24 * h, Timeout: 5 * s}, 128},
+		partDownloadsLive: {"downloads-live", holyArrs, cache.Policy{Fresh: 5 * s, Stale: 120 * s, Timeout: 5 * s}, 1},
+		partDownloadsSlow: {"downloads-slow", holyArrs, cache.Policy{Fresh: 300 * s, Stale: 24 * h, Timeout: 5 * s}, 2},
 		// Write-rollout reads (request.v2, releases.v2): briefly fresh, never stale.
-		partRequest:  {"request", cache.Policy{Fresh: 5 * s, Stale: 0, Timeout: 5 * s}, 64},
-		partReleases: {"releases", cache.Policy{Fresh: 2 * s, Stale: 0, Timeout: 5 * s}, 32},
+		partRequest:  {"request", holyArrs, cache.Policy{Fresh: 5 * s, Stale: 0, Timeout: 5 * s}, 64},
+		partReleases: {"releases", holyArrs, cache.Policy{Fresh: 2 * s, Stale: 0, Timeout: 5 * s}, 32},
 		// G-05: shown download rows' title mappings (writes on only).
-		partDownloadsTitle: {"downloads-title", cache.Policy{Fresh: 24 * h, Stale: 7 * 24 * h, Timeout: 5 * s}, 128},
+		partDownloadsTitle: {"downloads-title", holyArrs, cache.Policy{Fresh: 24 * h, Stale: 7 * 24 * h, Timeout: 5 * s}, 128},
+		// library.v2 Freshness: the only parts read from the media server.
+		partLibraryRecent:   {"library-recent", mediaServer, cache.Policy{Fresh: 120 * s, Stale: 24 * h, Timeout: 5 * s}, 1},
+		partLibraryContinue: {"library-continue", mediaServer, cache.Policy{Fresh: 5 * s, Stale: 0, Timeout: 5 * s}, 1},
+		partLibraryItem:     {"library-item", mediaServer, cache.Policy{Fresh: 0, Stale: 0, Timeout: 5 * s}, 1},
 	}
 	if partitions != want {
 		t.Fatalf("partitions = %+v\nwant %+v", partitions, want)

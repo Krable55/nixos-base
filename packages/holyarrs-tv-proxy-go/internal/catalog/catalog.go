@@ -46,13 +46,15 @@ type Config struct {
 	// WriteKey is the credential paired writes are sent with; the zero value makes every write an
 	// outage (503) without a call.
 	WriteKey upstream.WriteKey
+	// Media is the media server the Library is read from. nil: not configured, and there is no Library.
+	Media *MediaServer
 }
 
 // Answer is the reply to one view request.
 type Answer struct {
-	Status  int            // 200, or 400/404/429/500/503
+	Status  int            // 200, or 400/403/404/410/429/500/501/503
 	Body    []byte         // encoded 200 body
-	Errors  contract.Table // table for a non-200: General, Search or Title
+	Errors  contract.Table // table for a non-200: General, Search, Title, Releases or Library
 	NoStore bool           // a new.v2 answer that may not be kept
 }
 
@@ -71,6 +73,8 @@ type Catalog struct {
 	// titleLim is the one unauthenticated title budget: the title page and the title-scoped
 	// write-rollout reads (request panel, release list, title actions) all draw on it.
 	searchLim, titleLim *limiter
+
+	library library
 
 	epochs               epochs
 	writeLim, searchWLim *writeLimiter
@@ -99,14 +103,30 @@ func New(cfg Config) (*Catalog, error) {
 		}
 		cfg.GroupKey = views.NewGroupKeys(key[:])
 	}
-	c := &Catalog{cfg: cfg, titleSlots: make(chan struct{}, downloadTitleSlots)}
+	c := &Catalog{titleSlots: make(chan struct{}, downloadTitleSlots)}
+	clients := map[origin]*upstream.Client{holyArrs: cfg.Upstream, mediaServer: nil}
+	if m := cfg.Media; m != nil {
+		if m.Client == nil || m.Gate == nil {
+			return nil, ErrConfig
+		}
+		// Whatever key function the client came with, the Library is read with the gate's: the key the
+		// round checked or none. The client as given is not kept.
+		clients[mediaServer], c.library.gate = m.Client.WithKey(m.Gate.Key), m.Gate
+		cfg.Media = nil
+	}
+	c.cfg = cfg
 	for p := part(0); p < partCount; p++ {
 		spec := partitions[p]
-		c.parts[p] = &store{spec: spec, cache: cache.New[any](cache.Config{Policy: spec.policy, Entries: spec.entries,
+		up, ok := clients[spec.origin]
+		if !ok {
+			return nil, ErrConfig
+		}
+		c.parts[p] = &store{spec: spec, up: up, cache: cache.New[any](cache.Config{Policy: spec.policy, Entries: spec.entries,
 			Clock: cfg.Clock, OnTimeout: c.timedOut})}
 	}
 	c.searchLim = newLimiter(searchCapacity, searchRate, searchSlots, c)
 	c.titleLim = newLimiter(titleCapacity, titleRate, titleSlots, c)
+	c.library.lim = newLimiter(libraryCapacity, libraryRate, librarySlots, c)
 	c.writeLim = newWriteLimiter(writeBurst, writeRefill, writeInFlight, c)
 	c.searchWLim = newWriteLimiter(searchBurst, searchRefill, 0, c)
 	return c, nil

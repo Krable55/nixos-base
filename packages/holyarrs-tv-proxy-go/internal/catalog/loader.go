@@ -21,12 +21,15 @@ type request struct {
 	// readLimit limits the fetches of readLoader: set for the unauthenticated write-rollout reads,
 	// none for a paired write's own prerequisite reads (those have the write limits).
 	readLimit limit
+	// user is the media-server user a Library request reads for: the gate's when it began.
+	user string
 
 	mu     sync.Mutex
 	fault  error             // a cache failure that is not an upstream answer: the request is a 500
 	before map[string]uint64 // refusal counts of limited parts, when this request first asked for them
 	lim    *limiter          // the limiter those counts belong to
 	got    map[string]bool   // names a loader delivered to the builder
+	denied bool              // the media server refused a call this request waited for
 }
 
 func (q *request) delivered(name string) bool {
@@ -141,15 +144,18 @@ func (q *request) limited(p part, how mode, lim limit) views.Loader {
 		}
 		items := make([]cache.Item[any], len(specs))
 		for i, spec := range specs {
-			items[i] = cache.Item[any]{Key: q.c.cacheKey(p, spec.Name), Load: q.c.partLoad(s, spec, how, lim)}
+			items[i] = cache.Item[any]{Key: q.cacheKey(p, spec.Name), Load: q.c.partLoad(s, spec, how, lim, q.user)}
 		}
 		rows, err := s.cache.Get(q.ctx, items, q.until)
 		out := make(map[string]views.Part, len(rows))
 		if err != nil {
 			var u *unkept
-			if errors.As(err, &u) {
+			switch {
+			case errors.As(err, &u):
 				out[u.key] = views.Part{Fetched: q.c.cfg.Clock.Wall(), Value: u.value}
-			} else {
+			case errors.Is(err, errRefused):
+				q.deny()
+			default:
 				q.setFault(err)
 			}
 			return out // an unkept part is only Absent for a required part: 404 comes before any 429
@@ -163,8 +169,9 @@ func (q *request) limited(p part, how mode, lim limit) views.Loader {
 	}
 }
 
-// partLoad is one part's cache loader: one upstream call, decoded and parsed (Python Catalog.load).
-func (c *Catalog) partLoad(s *store, spec views.Spec, how mode, lim limit) cache.Loader[any] {
+// partLoad is one part's cache loader: one call by the partition's own client, decoded and parsed
+// (Python Catalog.load). user is the media-server user, for a media-server partition.
+func (c *Catalog) partLoad(s *store, spec views.Spec, how mode, lim limit, user string) cache.Loader[any] {
 	return func(ctx context.Context) (any, error) {
 		// Only a real fetch pays: Search.fetch takes a slot, then Search.load a token.
 		if l := lim.lim; l != nil {
@@ -178,9 +185,19 @@ func (c *Catalog) partLoad(s *store, spec views.Spec, how mode, lim limit) cache
 				return nil, l.refuse(spec.Name)
 			}
 		}
-		resp, err := c.cfg.Upstream.Do(ctx, upstream.Request{Path: spec.Path, Timeout: s.spec.policy.Timeout})
+		if s.spec.origin == mediaServer {
+			if err := c.library.maySend(spec.Path, user); err != nil {
+				return nil, err
+			}
+		}
+		resp, err := s.up.Do(ctx, upstream.Request{Path: spec.Path, Timeout: s.spec.policy.Timeout})
 		if err != nil {
 			ue := asUpstream(err)
+			if s.spec.origin == mediaServer && ue.Kind == upstream.KindAuth {
+				c.warn(spec.Name, ue.Kind)
+				c.libraryRefused()
+				return nil, errRefused
+			}
 			missing := ue.Status == 400 || ue.Status == 404
 			if how == known && missing {
 				c.cfg.Log(Info, "upstream "+spec.Name+": not_found")
@@ -210,6 +227,9 @@ func (c *Catalog) partLoad(s *store, spec views.Spec, how mode, lim limit) cache
 		case views.Absent: // hidden by the key's owner: Python raises explore.Missing from the parser
 			return nil, &unkept{key: spec.Name, value: value, verdict: cache.Gone}
 		case views.Unkept:
+			return nil, &unkept{key: spec.Name, value: value, verdict: cache.Propagate}
+		}
+		if s.spec.policy.Fresh == 0 {
 			return nil, &unkept{key: spec.Name, value: value, verdict: cache.Propagate}
 		}
 		return value, nil

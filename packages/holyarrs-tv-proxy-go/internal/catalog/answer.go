@@ -26,7 +26,7 @@ func deadline(kind route.Kind) time.Duration {
 }
 
 // Answer serves one routed view request: Home, HomePage, Browse, Section, New, NewPage, Downloads,
-// Search, Title, Season and HomeV1. Any other kind is a 500 (an invariant violation, logged).
+// Search, Title, Season, HomeV1, Library and LibraryItem. Any other kind is a 500 (an invariant violation, logged).
 // ctx is detached with context.WithoutCancel: cache flights outlive the TV, as in Python.
 func (c *Catalog) Answer(ctx context.Context, r route.Result) Answer {
 	q := c.newRequest(ctx, r.Kind)
@@ -95,6 +95,8 @@ func (c *Catalog) Answer(ctx context.Context, r route.Result) Answer {
 	case route.KindTitle, route.KindSeason:
 		table = contract.Title
 		body, needed, err = q.title(r.Kind, arg(r, 0), arg(r, 1))
+	case route.KindLibrary, route.KindLibraryItem:
+		return q.library(r)
 	default:
 		c.cfg.Log(Error, "internal error: kind")
 		return Answer{Status: 500, Errors: contract.General}
@@ -135,7 +137,7 @@ func (c *Catalog) finish(q *request, table contract.Table, body []byte, err erro
 	switch {
 	case err == nil:
 		return Answer{Status: 200, Body: body}
-	case errors.Is(err, errGone):
+	case errors.Is(err, errGone), errors.Is(err, views.ErrGone):
 		return Answer{Status: 410, Errors: table}
 	case errors.Is(err, errUnsupported):
 		return Answer{Status: 501, Errors: table}
@@ -158,6 +160,8 @@ func faultWord(err error) string {
 		return "panic"
 	case errors.Is(err, cache.ErrClosed):
 		return "closed"
+	case errors.Is(err, errUnscoped):
+		return "unscoped"
 	}
 	return "cache"
 }

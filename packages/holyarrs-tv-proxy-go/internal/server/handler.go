@@ -116,7 +116,8 @@ func (s *Server) dispatch(p *reply, r *http.Request, res route.Result) {
 		p.json(200, body)
 	case route.KindHome, route.KindHomePage, route.KindBrowse, route.KindSection, route.KindNew,
 		route.KindNewPage, route.KindDownloads, route.KindSearch, route.KindTitle, route.KindSeason,
-		route.KindHomeV1, route.KindRequest, route.KindReleases, route.KindTitleActions:
+		route.KindHomeV1, route.KindRequest, route.KindReleases, route.KindTitleActions,
+		route.KindLibrary, route.KindLibraryItem:
 		// The catalog detaches the request context itself: flights outlive the TV.
 		a := s.cat.Answer(r.Context(), res)
 		p.noStore = p.noStore || a.NoStore
@@ -151,8 +152,8 @@ func (s *Server) dispatch(p *reply, r *http.Request, res route.Result) {
 		s.artwork(p, r, "/api/v1/artwork/tmdb/"+res.Args[0]+"/"+res.Args[1])
 	case route.KindArtworkCache:
 		s.artwork(p, r, "/api/v1/artwork/"+res.Args[0])
-	case route.KindLibrary, route.KindLibraryItem, route.KindArtworkLibrary:
-		// No media server can be configured yet, so there is no Library. U6 and U8 replace this.
+	case route.KindArtworkLibrary:
+		// No Library answer names a poster yet, so there is none to serve. U8 replaces this.
 		p.error(404, notFoundTable(res))
 	default:
 		s.log(Error, "internal error: kind")
