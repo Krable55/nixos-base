@@ -137,6 +137,9 @@ type mediaRig struct {
 	key   atomic.Value // the key file
 	tick  chan time.Time
 	idle  chan struct{} // a round has ended and Run waits
+	// changed, if set, gets each new reading the gate stores, in the goroutine that stores it and under
+	// the gate's lock: a refusal's reading in the very goroutine that was refused.
+	changed atomic.Pointer[func(mediagate.Reading)]
 }
 
 // newMediaRig starts with no round made: the gate is Down.
@@ -153,7 +156,11 @@ func newMediaRig(t testing.TB) *mediaRig {
 	if err != nil {
 		t.Fatal(err)
 	}
-	m.gate = mediagate.New(client, func() string { return m.key.Load().(string) }, nil)
+	m.gate = mediagate.New(client, func() string { return m.key.Load().(string) }, func(r mediagate.Reading) {
+		if f := m.changed.Load(); f != nil {
+			(*f)(r)
+		}
+	})
 	m.cfg.Media = &MediaServer{Client: client, Gate: m.gate}
 	if m.cat, err = New(m.cfg); err != nil {
 		t.Fatal(err)
@@ -483,6 +490,34 @@ func TestLibraryRefusalMidRequestDropsWhatItRead(t *testing.T) {
 	m.want(listTarget, 200)
 	if n := m.media.count("DateCreated"); n != 2 {
 		t.Fatalf("%d recent calls, want 2: the dropped list is read again", n)
+	}
+}
+
+// The Library is dropped before the gate is closed for a refusal, not after: once the gate is closed a
+// round may open it again for the same user, and a request asked then, while the refused goroutine had
+// yet to drop anything, would find the epoch it read under unchanged and answer what was read before
+// the refusal. The gate tells of the refusal in the refused goroutine itself, so this is the moment.
+func TestLibraryRefusalDropsBeforeTheGateCloses(t *testing.T) {
+	m := openRig(t)
+	m.want(listTarget, 200)
+	before := m.cat.libraryEpoch()
+	seen := make(chan uint64, 1)
+	f := func(r mediagate.Reading) {
+		if r.Reason == mediagate.ReasonRefused {
+			seen <- m.cat.libraryEpoch()
+		}
+	}
+	m.changed.Store(&f)
+	m.media.edit(func() { m.media.item, m.media.probe = 403, 401 })
+	m.want(itemTarget, 403)
+	m.round()
+	select {
+	case at := <-seen:
+		if at == before {
+			t.Fatalf("the gate closed for the refusal with the Library still at epoch %d: not yet dropped", at)
+		}
+	default:
+		t.Fatal("the gate never told of the refusal")
 	}
 }
 

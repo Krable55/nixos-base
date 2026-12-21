@@ -157,11 +157,14 @@ func (c *Catalog) dropLibrary() {
 	c.epochs.bumpParts(partLibraryRecent, partLibraryContinue, partLibraryItem)
 }
 
-// libraryRefused closes the gate, which queues a new round, and drops every Library part. The calls
-// it is for are never a round's own: those do not go through the catalog.
+// libraryRefused drops every Library part, then closes the gate, which queues a new round. In that
+// order: once the gate is closed a round may open it again for the same user, and a request between
+// that and the drop would pass its epoch check with what it read before the refusal. A request between
+// the drop and the close reads under the new epoch, so only after the drop. The calls it is for are
+// never a round's own: those do not go through the catalog.
 func (c *Catalog) libraryRefused() {
-	c.library.gate.Refused()
 	c.dropLibrary()
+	c.library.gate.Refused()
 }
 
 // maySend is the last check before a media-server call: the path names user, and the gate is open for
