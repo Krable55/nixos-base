@@ -521,6 +521,30 @@ func TestLibraryRefusalDropsBeforeTheGateCloses(t *testing.T) {
 	}
 }
 
+// LibraryRefused, for a refusal the catalog did not see (library artwork), keeps the same order: the
+// Library is dropped before the gate closes.
+func TestLibraryRefusedFromOutsideDropsBeforeTheGateCloses(t *testing.T) {
+	m := openRig(t)
+	m.want(listTarget, 200)
+	before := m.cat.libraryEpoch()
+	seen := make(chan mediagate.Reading, 1)
+	f := func(r mediagate.Reading) {
+		if r.Reason == mediagate.ReasonRefused {
+			if m.cat.libraryEpoch() == before {
+				t.Errorf("the gate closed with the Library still at epoch %d: not yet dropped", before)
+			}
+			seen <- r
+		}
+	}
+	m.changed.Store(&f)
+	m.cat.LibraryRefused()
+	select {
+	case <-seen:
+	default:
+		t.Fatal("LibraryRefused did not close the gate")
+	}
+}
+
 // Everyone waiting for a refused call learns of it, not only the request that made it.
 func TestLibraryRefusalReachesEveryWaiter(t *testing.T) {
 	m := openRig(t)

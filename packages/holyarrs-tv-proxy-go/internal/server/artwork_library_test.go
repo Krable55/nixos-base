@@ -265,3 +265,42 @@ func TestLibraryArtworkLoadHeapIsBounded(t *testing.T) {
 		return "/img/c/big.jpg"
 	})
 }
+
+// A refused image drops the Library before the gate closes, as a refused list does: once the round
+// the refusal queues opens the gate again for the same user, a list is read anew, never answered from
+// what was read before the refusal.
+func TestLibraryArtworkRefusalDropsTheLibrary(t *testing.T) {
+	r, media := newArtRig(t, nil, []byte("JPEGDATA"))
+	media.open(t)
+	list := "/tv/v2/library?type=movies"
+	if got := r.get(list); got.status != 200 || !strings.Contains(string(got.body), `"title":"Film"`) {
+		t.Fatalf("seed: %d %s", got.status, got.body)
+	}
+	seeded := media.lists.Load()
+	if got := r.get(list); got.status != 200 || media.lists.Load() != seeded {
+		t.Fatalf("the seeded lists are not cached: %d, %d list calls since", got.status, media.lists.Load()-seeded)
+	}
+
+	renamed := "Renamed"
+	media.title.Store(&renamed)
+	media.status.Store(403) // images only: the round the refusal queues finds the key good
+	wantError(t, r.get("/img/l/w342/"+libraryID+"/"+artTag), 403, libraryErr)
+	deadline := time.After(5 * time.Second)
+	for reopened := false; !reopened; {
+		select {
+		case s := <-media.reading:
+			reopened = s == mediagate.Open
+		case <-deadline:
+			t.Fatal("the gate never opened again after the refusal")
+		}
+	}
+	if u := media.gate.Current(); u.State != mediagate.Open || u.UserID != libraryUserID {
+		t.Fatalf("reopened as %v", u.State)
+	}
+
+	got := r.get(list)
+	if got.status != 200 || strings.Contains(string(got.body), `"title":"Film"`) ||
+		!strings.Contains(string(got.body), `"title":"Renamed"`) || media.lists.Load() == seeded {
+		t.Fatalf("after the refusal the list answered what was read before it: %d %s", got.status, got.body)
+	}
+}

@@ -29,6 +29,8 @@ type libraryMedia struct {
 	gate    *mediagate.Gate
 	calls   atomic.Int64
 	refuse  atomic.Bool
+	title   atomic.Pointer[string] // the movie's name if set, else Film
+	lists   atomic.Int64           // list calls: /Items
 	reading chan mediagate.State
 }
 
@@ -37,7 +39,14 @@ func (f *libraryMedia) RoundTrip(req *http.Request) (*http.Response, error) {
 	if !strings.Contains(req.Header.Get("Authorization"), testMediaKey) || req.Header.Get("X-Api-Key") != "" {
 		f.t.Errorf("media call without exactly the media key: %q", req.URL.RequestURI())
 	}
-	movie := `{"Type":"Movie","Id":"` + libraryID + `","Name":"Film","UserData":{"PlaybackPositionTicks":7}}`
+	title := "Film"
+	if p := f.title.Load(); p != nil {
+		title = *p
+	}
+	if req.URL.Path == "/Items" {
+		f.lists.Add(1)
+	}
+	movie := `{"Type":"Movie","Id":"` + libraryID + `","Name":"` + title + `","UserData":{"PlaybackPositionTicks":7}}`
 	status, body := 200, `{"Items":[`+movie+`],"TotalRecordCount":1}`
 	switch req.URL.Path {
 	case "/System/Info":

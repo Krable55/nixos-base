@@ -167,6 +167,16 @@ func (c *Catalog) libraryRefused() {
 	c.library.gate.Refused()
 }
 
+// LibraryRefused is for a media-server call made outside the catalog for the TV, such as library
+// artwork, that the media server refused: it drops every Library part and then closes the gate, in
+// libraryRefused's order. It is a no-op while the media server is not configured.
+func (c *Catalog) LibraryRefused() {
+	if c.library.gate == nil {
+		return
+	}
+	c.libraryRefused()
+}
+
 // maySend is the last check before a media-server call: the path names user, and the gate is open for
 // that same user. An unscoped query answers 200 with a plausible count, so no later check could tell.
 func (l *library) maySend(path, user string) error {
