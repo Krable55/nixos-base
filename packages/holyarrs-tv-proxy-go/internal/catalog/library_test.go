@@ -654,7 +654,9 @@ func TestOnlyTheLibraryReadsTheMediaServer(t *testing.T) {
 		}
 	}
 	m.cat.newRequest(context.Background(), route.KindDownloads).downloadTitles([]int64{1})
-	m.cat.parts[partDownloadsTitle].cache.Wait()
+	for p := part(0); p < partCount; p++ {
+		m.cat.parts[p].cache.Wait()
+	}
 	if n := m.media.count(""); n != 0 {
 		t.Fatalf("%d media calls", n)
 	}
