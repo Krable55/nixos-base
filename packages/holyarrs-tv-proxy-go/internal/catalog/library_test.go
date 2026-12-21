@@ -653,8 +653,8 @@ func TestOnlyTheLibraryReadsTheMediaServer(t *testing.T) {
 			t.Errorf("%s made no HolyArrs call: it shows nothing here", target)
 		}
 	}
-	m.cat.parts[partDownloadsTitle].cache.Wait()
 	m.cat.newRequest(context.Background(), route.KindDownloads).downloadTitles([]int64{1})
+	m.cat.parts[partDownloadsTitle].cache.Wait()
 	if n := m.media.count(""); n != 0 {
 		t.Fatalf("%d media calls", n)
 	}
