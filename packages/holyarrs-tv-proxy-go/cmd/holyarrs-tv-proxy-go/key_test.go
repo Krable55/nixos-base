@@ -123,7 +123,7 @@ func TestKeyMissingStartsNotReady(t *testing.T) {
 				t.Fatalf("health %q ready=%v", s, ready)
 			}
 			for _, n := range env.names() {
-				if n != "CREDENTIALS_DIRECTORY" && n != writesSetting {
+				if n != "CREDENTIALS_DIRECTORY" && n != writesSetting && n != mediaSetting {
 					t.Errorf("looked up environment variable %q", n)
 				}
 			}
@@ -170,7 +170,7 @@ func TestKeyRotation(t *testing.T) {
 		t.Fatalf("upstream saw keys %q", keys)
 	}
 	for _, n := range env.names() {
-		if n != "CREDENTIALS_DIRECTORY" && n != writesSetting {
+		if n != "CREDENTIALS_DIRECTORY" && n != writesSetting && n != mediaSetting {
 			t.Errorf("looked up environment variable %q", n)
 		}
 	}

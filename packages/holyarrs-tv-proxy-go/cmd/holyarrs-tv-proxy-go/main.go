@@ -1,6 +1,7 @@
 // Command holyarrs-tv-proxy-go is the HolyArrs TV proxy process: serve.py's argv, the write
 // switch (writes.go), when on a startup write capability evaluation and a live re-probing gate,
-// one tcp4 listener, the frozen internal/server shell, and a graceful stop on SIGINT/SIGTERM.
+// the Library's media server and its probe loop when configured (media.go), one tcp4 listener,
+// the frozen internal/server shell, and a graceful stop on SIGINT/SIGTERM.
 package main
 
 import (
@@ -35,7 +36,8 @@ type startup struct {
 	check     writeCheck
 	wait      time.Duration
 	newServer func(server.Config) (*server.Server, error)
-	tick      <-chan time.Time // re-probe ticks; nil is a ticker of capability.ReprobeEvery
+	tick      <-chan time.Time                     // re-probe ticks; nil is a ticker of capability.ReprobeEvery
+	mediaTick func(time.Duration) <-chan time.Time // media gate waits; nil is time.After
 }
 
 // evaluateWrites is the all-or-nothing capability evaluation of the current read/write key,
@@ -133,20 +135,29 @@ func runWith(st startup, args []string, env func(string) (string, bool), listen 
 		cfg.Log(server.Error, "listen failed")
 		return 1
 	}
+	// The Library's media server, from the final Upstream (its image budget is shared). It never
+	// stops the process: a refused setting turns off only the Library, and no round runs yet.
+	cfg.MediaServer = wireMedia(env, openFile, cfg.Upstream, cfg.Log)
 	s, err := st.newServer(cfg)
 	if err != nil {
 		_ = l.Close()
+		if cfg.MediaServer != nil {
+			cfg.MediaServer.Client.Close()
+		}
 		cfg.Log(server.Error, "config refused")
 		return 1
 	}
 	cfg.Log(server.Info, "listening on "+l.Addr().String())
 	stopRefresh := startRefresh(st, gate)
 	defer stopRefresh()
+	stopMedia := startMedia(cfg.MediaServer, st.mediaTick)
+	defer stopMedia()
 	served := make(chan error, 1)
 	go func() { served <- s.Serve(l) }()
 	select {
 	case <-signals:
 		stopRefresh()
+		stopMedia()
 		// Shutdown drains for at most server Timeouts.Drain, force-closes, then waits at most
 		// Drain again for handlers; shutdownGrace only caps that drain from outside.
 		ctx, cancel := context.WithTimeout(context.Background(), shutdownGrace)
