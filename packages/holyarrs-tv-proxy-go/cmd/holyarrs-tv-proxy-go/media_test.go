@@ -49,6 +49,7 @@ type fakeMedia struct {
 	auth    []string
 	apiKeys []string
 	hold    bool
+	status  int // if set, every answer is this bare status (a refusal)
 	addr    string
 }
 
@@ -63,8 +64,12 @@ func startFakeMedia(t *testing.T, m *fakeMedia) *fakeMedia {
 		m.mu.Lock()
 		m.auth = append(m.auth, r.Header.Get("Authorization"))
 		m.apiKeys = append(m.apiKeys, r.Header.Get("X-Api-Key"))
-		hold := m.hold
+		hold, status := m.hold, m.status
 		m.mu.Unlock()
+		if status != 0 {
+			w.WriteHeader(status)
+			return
+		}
 		if hold {
 			<-r.Context().Done()
 			return
@@ -489,4 +494,59 @@ func TestMediaSharesFinalImageBudget(t *testing.T) {
 		t.Fatalf("media image after a release: %v", err)
 	}
 	r.Release()
+}
+
+// A media-server 401 or 403, and the gate refusal it causes, are the media gate's own: they send
+// HolyArrs no request, and so start no write capability re-probe (which reads /auth/me).
+func TestMediaRefusalDoesNotReprobeWrites(t *testing.T) {
+	for _, status := range []int{http.StatusUnauthorized, http.StatusForbidden} {
+		t.Run(strconv.Itoa(status), func(t *testing.T) {
+			u := startCapUpstream(t, &capUpstream{me: ownerMe(), meStatus: 200, probeStatus: 400})
+			m := startFakeMedia(t, &fakeMedia{})
+			env, _ := mediaEnv(t, "http://"+m.addr, testMediaKey, map[string]string{writesSetting: "1"})
+			var c captured
+			never := func(time.Duration) <-chan time.Time { return nil }
+			p := startWith(t, startup{newServer: c.newServer, tick: make(chan time.Time), mediaTick: never}, upArgs(u), env.lookup)
+			waitLine(t, p, "INFO media open")
+			cfg := c.get(t)
+			if !allowsAll(cfg) {
+				t.Fatal("writes not allowed at start")
+			}
+			before := u.seen()
+			if n := u.meCalls(); n != 1 {
+				t.Fatalf("%d capability rounds at start", n)
+			}
+
+			m.mu.Lock()
+			m.status = status
+			m.mu.Unlock()
+			art := "/img/l/w342/" + testMediaUser + "/tag"
+			if code, _ := get(t, p.addr(), "127.0.0.1:"+p.port, art); code != 403 {
+				t.Fatalf("artwork status %d, want 403", code)
+			}
+			// The refusal closed the gate; its queued round meets the same refusal and keeps it closed.
+			waitLine(t, p, "INFO media off refused")
+			waitFor(t, "the gate to stay refused", func() bool {
+				r := cfg.MediaServer.Gate.Current()
+				return r.State != mediagate.Open && r.Reason == mediagate.ReasonKeyRefused
+			})
+			if code, _ := get(t, p.addr(), "127.0.0.1:"+p.port, art); code == 200 {
+				t.Fatal("artwork served through a closed gate")
+			}
+			time.Sleep(300 * time.Millisecond)
+
+			if after := u.seen(); !slices.Equal(before, after) {
+				t.Fatalf("HolyArrs saw requests after the media refusal: before %q after %q", before, after)
+			}
+			if n := u.meCalls(); n != 1 {
+				t.Fatalf("%d capability rounds: a media refusal started a re-probe", n)
+			}
+			if !allowsAll(cfg) {
+				t.Fatal("writes closed by a media refusal")
+			}
+			if strings.Contains(p.stderr.String(), "INFO writes disabled") {
+				t.Fatalf("stderr %q", p.stderr.String())
+			}
+		})
+	}
 }
