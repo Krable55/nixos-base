@@ -461,6 +461,31 @@ func TestLibraryRefusalDropsAFreshList(t *testing.T) {
 	}
 }
 
+// A list in flight when a refusal drops every Library part is not answered from what it read before
+// the drop, even if the gate is open again for the same user by the time it is done.
+func TestLibraryRefusalMidRequestDropsWhatItRead(t *testing.T) {
+	m := openRig(t)
+	m.want(listTarget, 200)
+	m.clk.Advance(5 * time.Second) // continue is due, recent is still fresh: read from the cache
+	hold := make(chan struct{})
+	m.media.edit(func() { m.media.hold, m.media.starts = hold, make(chan string, 4) })
+	got := m.askAsync(context.Background(), listTarget)
+	if uri := <-m.media.starts; !strings.Contains(uri, "IsResumable") {
+		t.Fatalf("first read %q, want continue", uri)
+	}
+	m.media.edit(func() { m.media.hold, m.media.starts, m.media.item, m.media.probe = nil, nil, 403, 401 })
+	m.want(itemTarget, 403) // drops every Library part, the cached recent included
+	m.round()
+	m.media.edit(func() { m.media.item, m.media.probe = 0, 0 })
+	m.reprobe() // open again, for the same user
+	close(hold)
+	m.check(<-got, 503)
+	m.want(listTarget, 200)
+	if n := m.media.count("DateCreated"); n != 2 {
+		t.Fatalf("%d recent calls, want 2: the dropped list is read again", n)
+	}
+}
+
 // Everyone waiting for a refused call learns of it, not only the request that made it.
 func TestLibraryRefusalReachesEveryWaiter(t *testing.T) {
 	m := openRig(t)

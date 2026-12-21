@@ -63,6 +63,7 @@ func (q *request) library(r route.Result) Answer {
 	}
 	q.user = reading.UserID
 	c.libraryUser(q.user)
+	epoch := c.libraryEpoch() // every key this request builds is of this epoch, or of a later one
 
 	var body []byte
 	if r.Kind == route.KindLibraryItem {
@@ -80,6 +81,8 @@ func (q *request) library(r route.Result) Answer {
 		return closedAnswer(now.State)
 	case now.UserID != q.user:
 		return closedAnswer(mediagate.Down) // the next request reads for the new user
+	case c.libraryEpoch() != epoch:
+		return closedAnswer(mediagate.Down) // a drop since: some part may be from before it
 	}
 	if errors.Is(err, views.ErrUnavailable) && q.failed() == nil && q.refused(q.noted()...) {
 		return Answer{Status: 429, Errors: contract.Library}
@@ -141,6 +144,13 @@ func (c *Catalog) libraryUser(user string) {
 		l.user = user
 		c.dropLibrary()
 	}
+}
+
+// libraryEpoch is the Library parts' epoch: dropLibrary moves all three at once.
+func (c *Catalog) libraryEpoch() uint64 {
+	c.epochs.mu.Lock()
+	defer c.epochs.mu.Unlock()
+	return c.epochs.part[partLibraryRecent]
 }
 
 func (c *Catalog) dropLibrary() {
