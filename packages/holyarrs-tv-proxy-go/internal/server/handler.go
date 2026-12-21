@@ -153,8 +153,7 @@ func (s *Server) dispatch(p *reply, r *http.Request, res route.Result) {
 	case route.KindArtworkCache:
 		s.artwork(p, r, "/api/v1/artwork/"+res.Args[0])
 	case route.KindArtworkLibrary:
-		// No Library answer names a poster yet, so there is none to serve. U8 replaces this.
-		p.error(404, notFoundTable(res))
+		s.libraryArtwork(p, r, res.Args[0], res.Args[1], res.Args[2])
 	default:
 		s.log(Error, "internal error: kind")
 		p.error(500, contract.General)

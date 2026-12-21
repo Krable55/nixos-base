@@ -218,7 +218,8 @@ func libProcedural(v any) error {
 	return nil
 }
 
-// libCheck fails unless body is a valid answer of the named definition, without artwork.
+// libCheck fails unless body is a valid answer of the named definition: its art paths are checked by
+// the schema's pattern and libProcedural's id and size rule.
 func libCheck(t testing.TB, s *libSchema, body []byte, definition string) {
 	t.Helper()
 	v, err := Decode(body)
@@ -231,10 +232,8 @@ func libCheck(t testing.TB, s *libSchema, body []byte, definition string) {
 	if err := libProcedural(v); err != nil {
 		t.Fatalf("procedural: %v: %s", err, body)
 	}
-	for _, bad := range []string{`"poster"`, `"backdrop"`, libUserID} {
-		if strings.Contains(string(body), bad) {
-			t.Fatalf("body holds %s: %s", bad, body)
-		}
+	if strings.Contains(string(body), libUserID) {
+		t.Fatalf("body holds the user id: %s", body)
 	}
 }
 

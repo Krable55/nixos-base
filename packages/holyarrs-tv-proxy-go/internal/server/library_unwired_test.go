@@ -24,14 +24,3 @@ func TestLibraryIsNotFoundWithoutAMediaServer(t *testing.T) {
 		t.Errorf("%d upstream calls", n)
 	}
 }
-
-// Library artwork stays unwired until U8: 404 even with the gate open, and no call of either kind.
-func TestLibraryArtworkIsNotFoundUntilWired(t *testing.T) {
-	r, media := newLibraryRig(t)
-	media.open(t)
-	before := media.calls.Load()
-	wantError(t, r.get("/img/l/w342/"+libraryID+"/a1"), 404, general)
-	if n := media.calls.Load() - before; n != 0 || r.up.total() != 0 {
-		t.Errorf("%d media and %d HolyArrs calls", n, r.up.total())
-	}
-}

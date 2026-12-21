@@ -101,7 +101,8 @@ func TestLibraryAnswer(t *testing.T) {
 	want := `{"schema_version":2,"generated_at":"2026-12-01T18:10:00Z","source":"live","type":"movies","total":2082,"rows":[` +
 		`{"id":"continue","heading":"Continue watching","items":[{"id":"` + libA + `","kind":"movie","title":"Film A","year":2019,` +
 		`"runtime_ticks":108600000000,"resume_ticks":36000000000,"played":false,"to":"movie:299534"}]},` +
-		`{"id":"recent","heading":"Recently added","items":[{"id":"` + libB + `","kind":"movie","title":"Film B","resume_ticks":0,"played":false}]}]}`
+		`{"id":"recent","heading":"Recently added","items":[{"id":"` + libB + `","kind":"movie","title":"Film B","resume_ticks":0,"played":false,` +
+		`"poster":"/img/l/w342/` + libB + `/abc"}]}]}`
 	if body != want {
 		t.Errorf("got  %s\nwant %s", body, want)
 	}

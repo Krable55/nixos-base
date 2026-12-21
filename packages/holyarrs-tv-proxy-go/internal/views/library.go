@@ -59,6 +59,8 @@ type libraryUser string
 var (
 	libraryID  = regexp.MustCompile(`^[0-9a-f]{32}\z`)
 	libraryNil = regexp.MustCompile(`^0+\z`)
+	// libraryTag is an image tag /img/l/ can carry.
+	libraryTag = regexp.MustCompile(`^[A-Za-z0-9_-]{1,64}\z`)
 )
 
 // ParseLibraryUser is the user with this media-server id.
@@ -95,12 +97,24 @@ const libraryMovies = "&Recursive=true&IncludeItemTypes=Movie&SortOrder=Descendi
 
 func (u libraryUser) RecentSpec() Spec {
 	return Spec{Name: u.name("recent", ""), Path: u.path("", libraryMovies+"&SortBy=DateCreated"),
-		Parse: func(raw any) any { return nilless(parseLibraryRecent(raw)) }}
+		Parse: func(raw any) any {
+			v := parseLibraryRecent(raw)
+			if v != nil {
+				libraryListArt(raw, v.list)
+			}
+			return nilless(v)
+		}}
 }
 
 func (u libraryUser) ContinueSpec() Spec {
 	return Spec{Name: u.name("continue", ""), Path: u.path("", libraryMovies+"&Filters=IsResumable&SortBy=DatePlayed"),
-		Parse: func(raw any) any { return nilless(parseLibraryContinue(raw)) }}
+		Parse: func(raw any) any {
+			v := parseLibraryContinue(raw)
+			if v != nil {
+				libraryListArt(raw, v.list)
+			}
+			return nilless(v)
+		}}
 }
 
 func (u libraryUser) ItemSpec(id string) (Spec, error) {
@@ -108,11 +122,56 @@ func (u libraryUser) ItemSpec(id string) (Spec, error) {
 		return Spec{}, ErrBadID
 	}
 	return Spec{Name: u.name("item", id), Path: u.path(id, ""),
-		Parse: func(raw any) any { return parseLibraryItem(raw, id) }}, nil
+		Parse: func(raw any) any {
+			v := parseLibraryItem(raw, id)
+			if d, ok := v.(*LibraryDetail); ok {
+				item, _ := raw.(map[string]any)
+				libraryArt(&d.LibraryMovie, item)
+			}
+			return v
+		}}, nil
 }
 
-// LibraryMovie is library.v2's movie. Poster and backdrop are left out until the proxy serves
-// /img/l/.
+// libraryListArt gives each movie of list, parsed from the list answer raw, its art. A movie is the
+// first upstream movie with its id, as libraryList keeps it.
+func libraryListArt(raw any, list []LibraryMovie) {
+	obj, _ := raw.(map[string]any)
+	byID := map[string]map[string]any{}
+	for _, item := range objects(obj["Items"]) {
+		if id := str(item["Id"]); item["Type"] == "Movie" && byID[id] == nil {
+			byID[id] = item
+		}
+	}
+	for i := range list {
+		libraryArt(&list[i], byID[list[i].ID])
+	}
+}
+
+// libraryArt sets m's art paths from its upstream item: the poster from the primary image's tag, the
+// backdrop from the first backdrop's. A tag that /img/l/ could not carry leaves that path out alone.
+func libraryArt(m *LibraryMovie, item map[string]any) {
+	tags, _ := item["ImageTags"].(map[string]any)
+	if tag := str(tags["Primary"]); libraryTag.MatchString(tag) {
+		m.Poster = libraryArtPath(LibraryPoster, m.ID, tag)
+	}
+	if backdrops, _ := item["BackdropImageTags"].([]any); len(backdrops) > 0 {
+		if tag := str(backdrops[0]); libraryTag.MatchString(tag) {
+			m.Backdrop = libraryArtPath(LibraryBackdrop, m.ID, tag)
+		}
+	}
+}
+
+// The two art sizes library.v2 names: a poster is w342, a backdrop w1280.
+const (
+	LibraryPoster   = "w342"
+	LibraryBackdrop = "w1280"
+)
+
+// libraryArtPath is the proxy's path for the art of movie id at size, with the media server's tag.
+func libraryArtPath(size, id, tag string) string { return "/img/l/" + size + "/" + id + "/" + tag }
+
+// LibraryMovie is library.v2's movie. Poster and backdrop are /img/l/ paths, set only for a usable
+// image tag; neither is ever a media-server URL.
 type LibraryMovie struct {
 	ID           string `json:"id"`
 	Kind         string `json:"kind"`
@@ -121,6 +180,8 @@ type LibraryMovie struct {
 	RuntimeTicks int64  `json:"runtime_ticks,omitempty"`
 	ResumeTicks  int64  `json:"resume_ticks"`
 	Played       bool   `json:"played"`
+	Poster       string `json:"poster,omitempty"`
+	Backdrop     string `json:"backdrop,omitempty"`
 	To           string `json:"to,omitempty"`
 }
 

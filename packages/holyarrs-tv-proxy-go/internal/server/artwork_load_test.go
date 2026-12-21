@@ -63,6 +63,13 @@ func TestArtworkLoadHeapIsBounded(t *testing.T) {
 	// is its own source and only the global cap (MaxConns) applies.
 	r := newRigOn(t, distinctSources{tl}, func(c *Config) { c.Timeouts.ReplyWrite = 30 * time.Second })
 	r.up.set("/api/v1/artwork/big.jpg", answer{status: 200, body: strings.Repeat("J", loadImage), ctype: "image/jpeg"})
+	probeArtworkHeap(t, r, func(int) string { return "/img/c/big.jpg" })
+}
+
+// probeArtworkHeap has 32 and then 64 slow clients fetch a capped image at once, the i-th from
+// target(i), and fails unless each gets the whole image and live heap growth stays under heapBound.
+func probeArtworkHeap(t *testing.T, r *rig, target func(i int) string) {
+	t.Helper()
 	client := &http.Client{Timeout: 60 * time.Second, Transport: &http.Transport{
 		DisableKeepAlives: true, MaxConnsPerHost: 0,
 		DialContext: (&net.Dialer{Timeout: 5 * time.Second}).DialContext,
@@ -89,11 +96,11 @@ func TestArtworkLoadHeapIsBounded(t *testing.T) {
 	for _, n := range []int{32, 64} {
 		var wg sync.WaitGroup
 		var bad atomic.Int64
-		for range n {
+		for i := range n {
 			wg.Add(1)
 			go func() {
 				defer wg.Done()
-				res, err := client.Get("http://" + r.addr + "/img/c/big.jpg")
+				res, err := client.Get("http://" + r.addr + target(i))
 				if err != nil {
 					t.Logf("get: %v", err)
 					bad.Add(1)
