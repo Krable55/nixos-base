@@ -250,16 +250,6 @@ in
             };
           };
 
-          lidarr = {
-            rule       = "Host(`lidarr.goobtube.tv`) && PathPrefix(`/`)";
-            service    = "lidarr-backend";
-            middlewares = [ "oauth-errors" "oauth-auth-redirect" ];
-            tls = {
-              certResolver = "leresolver";
-              domains = [ { main = "goobtube.tv"; sans = [ "*.goobtube.tv" ]; } ];
-            };
-          };
-
           # mealie: no matching container/service anywhere -- removed, same
           # as code-server/immich/kavita above.
 
@@ -329,25 +319,8 @@ in
             };
           };
 
-          prowlarr = {
-            rule       = "Host(`prowlarr.goobtube.tv`) && PathPrefix(`/`)";
-            service    = "prowlarr-backend";
-            middlewares = [ "oauth-errors" "oauth-auth-redirect" ];
-            tls = {
-              certResolver = "leresolver";
-              domains = [ { main = "goobtube.tv"; sans = [ "*.goobtube.tv" ]; } ];
-            };
-          };
-
-          radarr = {
-            rule       = "Host(`radarr.goobtube.tv`) && PathPrefix(`/`)";
-            service    = "radarr-backend";
-            middlewares = [ "oauth-errors" "oauth-auth-redirect" ];
-            tls = {
-              certResolver = "leresolver";
-              domains = [ { main = "goobtube.tv"; sans = [ "*.goobtube.tv" ]; } ];
-            };
-          };
+          # sonarr, radarr, lidarr, prowlarr: routers and backends removed;
+          # HolyArrs (watch.goobtube.tv, above) is the one still exposed.
 
           # readarr: the container exists on the NAS (image
           # ghcr.io/hotio/readarr) but is currently stopped -- router
@@ -357,16 +330,6 @@ in
           sab = {
             rule       = "Host(`sab.goobtube.tv`) && PathPrefix(`/`)";
             service    = "sab-backend";
-            middlewares = [ "oauth-errors" "oauth-auth-redirect" ];
-            tls = {
-              certResolver = "leresolver";
-              domains = [ { main = "goobtube.tv"; sans = [ "*.goobtube.tv" ]; } ];
-            };
-          };
-
-          sonarr = {
-            rule       = "Host(`sonarr.goobtube.tv`) && PathPrefix(`/`)";
-            service    = "sonarr-backend";
             middlewares = [ "oauth-errors" "oauth-auth-redirect" ];
             tls = {
               certResolver = "leresolver";
@@ -461,11 +424,6 @@ in
               servers = [ { url = "http://192.168.50.154:5299"; } ];
             };
           };
-          "lidarr-backend" = {
-            loadBalancer = {
-              servers = [ { url = "http://192.168.50.154:8686"; } ];
-            };
-          };
           # n8n: native on the builder host -- this service was referenced
           # by the n8n router but never actually defined until now.
           "n8n-backend" = {
@@ -488,16 +446,6 @@ in
               servers = [ { url = "http://192.168.50.154:9000"; } ];
             };
           };
-          "prowlarr-backend" = {
-            loadBalancer = {
-              servers = [ { url = "http://192.168.50.154:9696"; } ];
-            };
-          };
-          "radarr-backend" = {
-            loadBalancer = {
-              servers = [ { url = "http://192.168.50.154:7878"; } ];
-            };
-          };
           # sabnzbd: native on the networking host, confirmed at :8090
           # ("SABnzbd - Log in"). The NAS also runs a Docker copy of
           # sabnzbd on the same port number (different host, no collision)
@@ -506,11 +454,6 @@ in
           "sab-backend" = {
             loadBalancer = {
               servers = [ { url = "http://192.168.50.69:8090"; } ];
-            };
-          };
-          "sonarr-backend" = {
-            loadBalancer = {
-              servers = [ { url = "http://192.168.50.154:8989"; } ];
             };
           };
           # Tautulli is native on media-center, confirmed at :8181
