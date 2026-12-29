@@ -35,7 +35,7 @@
   };
 
   custom.claude-code.enable = true;
-  environment.systemPackages = [ pkgs.codex ];
+  environment.systemPackages = [ pkgs.codex pkgs.chromium ];
 
   # The Jellyseerr/Sonarr/Radarr -> Signal workflow keys its message state by
   # media id in workflow static data, which n8n reads at execution start and
