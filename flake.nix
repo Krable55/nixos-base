@@ -174,7 +174,8 @@
       media-center = { config, pkgs, lib, ... }: {
         deployment = {
           targetHost    = "192.168.50.64";
-          targetUser    = "root";
+          targetUser    = "kyle";
+          privilegeEscalationCommand = [ "sudo" "-n" "-H" "--" ];
           buildOnTarget = true;
           tags = [ "media-center" "media" "infra-media" ];
         };
