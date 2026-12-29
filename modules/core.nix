@@ -1,7 +1,21 @@
 # core: CLI tools, aliases and shell integrations shared by every fleet host.
 # Mirrors the root profile on tower (Unraid).
-{ pkgs, ... }:
+{ pkgs, lib, inputs, ... }:
 {
+  # Take only these CLIs from the newer nixpkgs-cli pin; everything else stays
+  # on the host's own package set.
+  nixpkgs.overlays = [
+    (_final: prev:
+      let
+        cli = import inputs.nixpkgs-cli {
+          system = prev.stdenv.hostPlatform.system;
+          config.allowUnfreePredicate = p: lib.getName p == "claude-code";
+        };
+      in {
+        inherit (cli) claude-code herdr;
+      })
+  ];
+
   imports = [ ./claude-code.nix ];
 
   # Installs claude-code (unfree) the same way the existing hosts do.

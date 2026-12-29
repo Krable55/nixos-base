@@ -192,6 +192,22 @@
         "type": "github"
       }
     },
+    "nixpkgs-cli": {
+      "locked": {
+        "lastModified": 1798465808,
+        "narHash": "sha256-5MIUMnEVzI7fB5zVYtp7fVQCyDzDlwexov826oEZs/E=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "c4761e97a7a1219b83355ea42658cecc5f6d9b40",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nixpkgs-n8n": {
       "locked": {
         "lastModified": 1793238417,
@@ -261,6 +277,7 @@
         "colmena": "colmena",
         "nixos-generators": "nixos-generators",
         "nixpkgs": "nixpkgs_2",
+        "nixpkgs-cli": "nixpkgs-cli",
         "nixpkgs-n8n": "nixpkgs-n8n",
         "nixpkgs-pi": "nixpkgs-pi",
         "sops-nix": "sops-nix"

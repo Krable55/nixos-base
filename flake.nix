@@ -10,6 +10,10 @@
     # its pnpm dependency-hash fix; everything else stays on the main pin.
     nixpkgs-n8n.url = "github:NixOS/nixpkgs/63c387e843cb8747307f2a51e758a0e63a00958b";
 
+    # Isolated pin for fast-moving agent CLIs (claude-code, herdr), applied by
+    # modules/core.nix. Bump with `nix flake update nixpkgs-cli`.
+    nixpkgs-cli.url = "github:NixOS/nixpkgs/nixos-unstable";
+
     colmena = {
       url   = "github:zhaofengli/colmena";
       flake = true;
