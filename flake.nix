@@ -201,7 +201,8 @@
       auth = { config, pkgs, lib, ... }: {
         deployment = {
           targetHost    = "192.168.50.125";
-          targetUser    = "root";
+          targetUser    = "kyle";
+          privilegeEscalationCommand = [ "sudo" "-n" "-H" "--" ];
           buildOnTarget = true;
           tags = [ "auth" ];
         };
