@@ -53,6 +53,8 @@ in {
       description = "Generate oauth2-proxy runtime environment file";
       before = [ "oauth2-proxy.service" ];
       wantedBy = [ "oauth2-proxy.service" ];
+      # Re-run by every oauth2-proxy retry, so it must not hit a limit either.
+      startLimitIntervalSec = 0;
       # No RemainAfterExit: must re-run on every (re)start so a rotated
       # secret file is picked up, not just on first boot.
       serviceConfig.Type = "oneshot";
@@ -65,6 +67,16 @@ in {
         EOF
         chown oauth2-proxy:oauth2-proxy /run/oauth2-proxy/env
       '';
+    };
+
+    # oauth2-proxy exits if OIDC discovery fails, and discovery goes through
+    # the public issuer URL (Cloudflare -> Traefik -> Zitadel), so systemd
+    # ordering alone can't guarantee it is reachable at boot. The defaults
+    # (100ms delay, 5 tries in 10s) gave up within seconds and left every
+    # ForwardAuth route returning 500. Keep retrying until the issuer is up.
+    systemd.services.oauth2-proxy = {
+      startLimitIntervalSec = 0;
+      serviceConfig.RestartSec = "5s";
     };
 
     services.oauth2-proxy = {
