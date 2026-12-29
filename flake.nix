@@ -191,7 +191,8 @@
       networking = { config, pkgs, lib, ... }: {
         deployment = {
           targetHost    = "192.168.50.69";
-          targetUser    = "root";
+          targetUser    = "kyle";
+          privilegeEscalationCommand = [ "sudo" "-n" "-H" "--" ];
           buildOnTarget = true;
           tags = [ "network" "networking" "infra-networking" ];
         };
