@@ -9,6 +9,7 @@
     ../modules/n8n.nix
     ../modules/paperclip.nix
     ../modules/claude-code.nix
+    ../modules/herdr-server.nix
     ../modules/agenix.nix
     # ../modules/nfs.nix
     # ../modules/backup.nix
@@ -35,6 +36,7 @@
   };
 
   custom.claude-code.enable = true;
+  custom.herdr-server.enable = true;
   environment.systemPackages = [ pkgs.codex pkgs.chromium ];
 
   # The Jellyseerr/Sonarr/Radarr -> Signal workflow keys its message state by

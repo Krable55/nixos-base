@@ -7,9 +7,11 @@
     ../modules/create-ssh.nix
     ../modules/zitadel.nix
     ../modules/oauth2-proxy.nix
+    ../modules/herdr-server.nix
   ];
 
   networking.hostName = "auth";
+  custom.herdr-server.enable = true;
 
   age.secrets = {
     tailscale-authkey = {

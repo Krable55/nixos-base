@@ -9,6 +9,7 @@
     ../modules/qbittorrent.nix
     ../modules/traefik.nix
     ../modules/cloudflared.nix
+    ../modules/herdr-server.nix
     ../modules/agenix.nix
     ../modules/nuclio
     ../modules/nuclio/functions.nix
@@ -17,6 +18,7 @@
   networking.hostName = "network";
   custom.qbittorrent.enable = true;
   custom.cloudflared.enable = true;
+  custom.herdr-server.enable = true;
 
   # Agenix secret for Tailscale
   age.secrets.tailscale-authkey = {
