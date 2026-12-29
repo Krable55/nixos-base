@@ -91,6 +91,9 @@ in {
       # routes to the actual backend itself once this returns 200.
       upstream = "static://200";
       reverseProxy = true;
+      # Only Traefik (networking host) may supply X-Forwarded-* headers. If its
+      # address changes, update this or login redirects will break.
+      trustedProxyIP = [ "192.168.50.69" ];
       setXauthrequest = true;
       passAccessToken = true;
       # Without this, oauth2-proxy's own Basic-auth header (empty password)
